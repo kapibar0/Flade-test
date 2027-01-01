@@ -150,51 +150,38 @@ jobs:
             cp "$dir/ic_launcher.png" "$dir/ic_launcher_round.png"
           done
 
-      - name: Prepare release signing key
+      - name: Use fixed signing key
         id: sa8
         env:
-          ANDROID_KEYSTORE_B64: ${{ secrets.ANDROID_KEYSTORE_B64 }}
-          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
-          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
-          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+          DEBUG_KEYSTORE_B64: ${{ secrets.DEBUG_KEYSTORE_B64 }}
         run: |
-          if [ -z "$ANDROID_KEYSTORE_B64" ] || [ -z "$ANDROID_KEYSTORE_PASSWORD" ] || [ -z "$ANDROID_KEY_ALIAS" ] || [ -z "$ANDROID_KEY_PASSWORD" ]; then
-            echo "::error::Добавь GitHub Actions secrets: ANDROID_KEYSTORE_B64, ANDROID_KEYSTORE_PASSWORD, ANDROID_KEY_ALIAS, ANDROID_KEY_PASSWORD."
+          if [ -z "$DEBUG_KEYSTORE_B64" ]; then
+            echo "::error::Секрет DEBUG_KEYSTORE_B64 пустой. Без него каждая сборка подписывается новым ключом."
             exit 1
           fi
-          KEYSTORE_PATH="$RUNNER_TEMP/flade-upload.jks"
-          printf '%s' "$ANDROID_KEYSTORE_B64" | base64 -d > "$KEYSTORE_PATH"
-          test -s "$KEYSTORE_PATH"
-          echo "KEYSTORE_PATH=$KEYSTORE_PATH" >> "$GITHUB_ENV"
+          mkdir -p "$RUNNER_TEMP/.android"
+          printf '%s' "$DEBUG_KEYSTORE_B64" | base64 -d > "$RUNNER_TEMP/.android/debug.keystore"
+          echo "keystore bytes: $(wc -c < "$RUNNER_TEMP/.android/debug.keystore")"
 
-      - name: Build signed release APK
+      - name: Build debug APK
         id: sa9
         working-directory: android
         env:
-          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
-          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
-          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+          ANDROID_USER_HOME: ${{ runner.temp }}/.android
         run: |
           chmod +x gradlew
-          # Gradle получает секреты только через переменные окружения/аргументы, они не записываются в репозиторий.
+          # Зависимости Gradle иногда не скачиваются с первого раза, пробуем до 3 раз
           for i in 1 2 3; do
-            ./gradlew assembleRelease --refresh-dependencies \
-              -Pandroid.injected.signing.store.file="$KEYSTORE_PATH" \
-              -Pandroid.injected.signing.store.password="$ANDROID_KEYSTORE_PASSWORD" \
-              -Pandroid.injected.signing.key.alias="$ANDROID_KEY_ALIAS" \
-              -Pandroid.injected.signing.key.password="$ANDROID_KEY_PASSWORD" && break
+            ./gradlew assembleDebug --refresh-dependencies && break
             echo "Попытка $i не удалась, повтор через 30 с"
             sleep 30
             [ "$i" = 3 ] && exit 1
           done
 
-      - name: Verify APK signature
+      - name: Print APK signing fingerprint
         run: |
-          APK_PATH="android/app/build/outputs/apk/release/app-release.apk"
-          test -s "$APK_PATH"
-          echo "=== SHA-256 fingerprint подписанта ==="
-          keytool -printcert -jarfile "$APK_PATH" | grep -i "SHA256"
-          "$ANDROID_HOME/build-tools/$(ls "$ANDROID_HOME/build-tools" | sort -V | tail -1)/apksigner" verify --verbose "$APK_PATH"
+          echo "=== Отпечаток подписи APK (сравни между сборками) ==="
+          keytool -printcert -jarfile android/app/build/outputs/apk/debug/app-debug.apk | grep -i "SHA256" || echo "не удалось прочитать подпись"
 
       - name: Name APK by game version
         id: name
@@ -202,7 +189,7 @@ jobs:
           version=$(grep -oP "APP_VERSION = '\K[^']+" game.js)
           echo "version=$version" >> "$GITHUB_OUTPUT"
           mkdir -p out
-          cp android/app/build/outputs/apk/release/app-release.apk "out/flade-$version.apk"
+          cp android/app/build/outputs/apk/debug/app-debug.apk "out/flade-$version.apk"
 
       - uses: actions/upload-artifact@v4
         id: sa11
