@@ -1670,7 +1670,7 @@ const GAME_KEY_LABELS = {up:'Вверх',down:'Вниз',left:'Влево',right
 let gameKeybinds = (()=>{ try { return {...GAME_KEY_DEFAULTS,...JSON.parse(localStorage.getItem('flade-game-keybinds')||'{}')}; } catch(e) { return {...GAME_KEY_DEFAULTS}; } })();
 let gameKeyCapture = null;
 function gameKeyCodeLabel(code) {
-    const names={ArrowUp:'↑',ArrowDown:'↓',ArrowLeft:'←',ArrowRight:'→',Space:'Пробел',Escape:'Esc',Enter:'Enter',Backspace:'Backspace',PageUp:'Page Up',PageDown:'Page Down',End:'End',ShiftLeft:'Левый Shift',ShiftRight:'Правый Shift',ControlLeft:'Левый Ctrl',ControlRight:'Правый Ctrl'};
+    const names={ArrowUp:'↑',ArrowDown:'↓',ArrowLeft:'←',ArrowRight:'→',Space:'Пробел',Escape:'Esc',Enter:'Enter',Backspace:'Backspace',Home:'Home',PageUp:'Page Up',PageDown:'Page Down',End:'End',ShiftLeft:'Левый Shift',ShiftRight:'Правый Shift',ControlLeft:'Левый Ctrl',ControlRight:'Правый Ctrl'};
     if(names[code]) return names[code];
     if(/^Key[A-Z]$/.test(code)) return code.slice(3);
     if(/^Digit[0-9]$/.test(code)) return code.slice(5);
@@ -1699,7 +1699,7 @@ document.addEventListener('keydown',finishGameKeyCapture,true);
 function applyGameKeyPreset(preset) {
     const presets = {
         wasd: {up:'KeyW',down:'KeyS',left:'KeyA',right:'KeyD',pause:'End',action:'Space'},
-        pages: {up:'PageUp',down:'PageDown',left:'KeyA',right:'KeyD',pause:'End',action:'Backspace'},
+        pages: {up:'PageUp',down:'PageDown',left:'KeyA',right:'KeyD',pause:'End',action:'Home'},
         arrows: {...GAME_KEY_DEFAULTS}
     };
     if (!presets[preset]) return;
@@ -1707,7 +1707,7 @@ function applyGameKeyPreset(preset) {
     gameKeyCapture = null;
     try { localStorage.setItem('flade-game-keybinds', JSON.stringify(gameKeybinds)); } catch(e) {}
     renderGameKeybinds();
-    showToast('Раскладка применена', preset === 'wasd' ? 'W A S D · End · Пробел' : preset === 'pages' ? 'Page Up / Down · A / D · End' : 'Стрелки · Esc · Пробел', '⌨️');
+    showToast('Раскладка применена', preset === 'wasd' ? 'W A S D · End · Пробел' : preset === 'pages' ? 'Page Up / Down · A / D · End · Home' : 'Стрелки · Esc · Пробел', '⌨️');
 }
 function resetGameKeybinds(){
     gameKeybinds={...GAME_KEY_DEFAULTS};gameKeyCapture=null;
