@@ -1670,7 +1670,7 @@ const GAME_KEY_LABELS = {up:'Вверх',down:'Вниз',left:'Влево',right
 let gameKeybinds = (()=>{ try { return {...GAME_KEY_DEFAULTS,...JSON.parse(localStorage.getItem('flade-game-keybinds')||'{}')}; } catch(e) { return {...GAME_KEY_DEFAULTS}; } })();
 let gameKeyCapture = null;
 function gameKeyCodeLabel(code) {
-    const names={ArrowUp:'↑',ArrowDown:'↓',ArrowLeft:'←',ArrowRight:'→',Space:'Пробел',Escape:'Esc',Enter:'Enter',Backspace:'Backspace',ShiftLeft:'Левый Shift',ShiftRight:'Правый Shift',ControlLeft:'Левый Ctrl',ControlRight:'Правый Ctrl'};
+    const names={ArrowUp:'↑',ArrowDown:'↓',ArrowLeft:'←',ArrowRight:'→',Space:'Пробел',Escape:'Esc',Enter:'Enter',Backspace:'Backspace',PageUp:'Page Up',PageDown:'Page Down',End:'End',ShiftLeft:'Левый Shift',ShiftRight:'Правый Shift',ControlLeft:'Левый Ctrl',ControlRight:'Правый Ctrl'};
     if(names[code]) return names[code];
     if(/^Key[A-Z]$/.test(code)) return code.slice(3);
     if(/^Digit[0-9]$/.test(code)) return code.slice(5);
@@ -1707,6 +1707,7 @@ function gameBoundAction(event) {
     return null;
 }
 // Keyboard navigation for turn-based and menu-driven games without dedicated key handlers.
+// Uses the same remappable controls as the arcade games (WASD, PageUp/PageDown, End, etc.).
 const GAME_FOCUS_NAV = new Set(['ttt','puzzle15','poker','durak','koz','blackjack','checkers']);
 function gamePanelKeyboardNavigation(event) {
     if(!GAME_FOCUS_NAV.has(activeGame) || gameKeyCapture) return;
@@ -1716,11 +1717,12 @@ function gamePanelKeyboardNavigation(event) {
     const controls=[...panel.querySelectorAll('button:not(:disabled),[role="button"]:not([aria-disabled="true"]),input:not(:disabled)')].filter(el=>el.getClientRects().length);
     if(!controls.length) return;
     const current=controls.indexOf(document.activeElement);
-    if(['ArrowRight','ArrowDown','ArrowLeft','ArrowUp'].includes(event.key)){
+    const action=gameBoundAction(event);
+    const direction=action==='right'||action==='down'?1:action==='left'||action==='up'?-1:0;
+    if(direction){
         event.preventDefault();
-        const step=(event.key==='ArrowRight'||event.key==='ArrowDown')?1:-1;
-        controls[(current<0?(step>0?0:controls.length-1):(current+step+controls.length)%controls.length)].focus();
-    } else if((event.key==='Enter'||event.code==='Space') && current>=0){
+        controls[(current<0?(direction>0?0:controls.length-1):(current+direction+controls.length)%controls.length)].focus();
+    } else if((action==='action'||event.key==='Enter') && current>=0){
         event.preventDefault(); controls[current].click();
     }
 }
