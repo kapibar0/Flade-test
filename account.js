@@ -52,7 +52,8 @@
       refresh_token: session.refresh_token,
       token_type: session.token_type || 'bearer',
       expires_at: session.expires_at || null,
-      expires_in: session.expires_in || null
+      expires_in: session.expires_in || null,
+      profile_snapshot: (existing.find(x => x.user_id === id) || {}).profile_snapshot || null
     });
     writeAccountVault(list.slice(0, 5));
     return true;
@@ -60,6 +61,28 @@
   function removeAccountSession(id) {
     const next = readAccountVault().filter(x => x.user_id !== id);
     writeAccountVault(next);
+  }
+  function saveLocalProfileSnapshot(id) {
+    if (!id) return;
+    try {
+      if (typeof origSave === 'function') origSave();
+      const raw = ls.get('flade-profile-v350');
+      const items = readAccountVault();
+      const index = items.findIndex(x => x.user_id === id);
+      if (index >= 0 && raw) {
+        items[index].profile_snapshot = raw;
+        writeAccountVault(items);
+      }
+    } catch (e) { console.warn('Local account backup error:', e); }
+  }
+  function restoreLocalProfileSnapshot(id) {
+    const item = readAccountVault().find(x => x.user_id === id);
+    if (item && typeof item.profile_snapshot === 'string' && item.profile_snapshot) {
+      ls.set('flade-profile-v350', item.profile_snapshot);
+    } else {
+      ls.del('flade-profile-v350');
+    }
+    ls.del('flade-profile-v340');
   }
   function accountLimit() { return profile && profile.premium ? 5 : 3; }
 
@@ -279,11 +302,13 @@
     try {
       // Сначала сохраняем актуальную сессию текущего аккаунта и его облачный профиль.
       const { data: current } = await sb.auth.getSession();
-      if (current.session) saveAccountSession(current.session, account);
-      if (cloudReady && !(await pushCloud())) {
-        showToast('Не удалось сохранить', 'Проверь соединение и попробуй снова', '⚠️');
-        return;
+      if (current.session) {
+        saveAccountSession(current.session, account);
+        // Keep a device-local copy so a temporary cloud/network error cannot block
+        // switching or discard the current account's latest profile.
+        saveLocalProfileSnapshot(current.session.user.id);
       }
+      if (cloudReady) await pushCloud();
 
       switchingAccount = true;
 
@@ -313,7 +338,10 @@
       if (!saveAccountSession(session, target.username, target)) {
         throw new Error('Could not update saved account session');
       }
-      ['flade-profile-v350','flade-profile-v340','flade-account','flade-dev','flade-verified','flade-scores-synced'].forEach(k => ls.del(k));
+      // Restore the target account's local snapshot as an offline fallback.
+      // A successful cloud pull on startup will still replace it with newer data.
+      restoreLocalProfileSnapshot(target.user_id);
+      ['flade-account','flade-dev','flade-verified','flade-scores-synced'].forEach(k => ls.del(k));
       location.reload();
     } catch (e) {
       switchingAccount = false;
