@@ -1755,6 +1755,13 @@ function gamePanelKeyboardNavigation(event) {
     }
 }
 document.addEventListener('keydown',gamePanelKeyboardNavigation);
+document.addEventListener('keydown', event => {
+    if (!activeGame || gameKeyCapture) return;
+    const target=event.target;
+    if (target && target.matches('input,textarea,select,[contenteditable="true"]')) return;
+    const action=gameBoundAction(event);
+    if (action && ['Space','Backspace','PageUp','PageDown','Home','End','ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(event.code)) event.preventDefault();
+});
 function gameControlHintText() {
     const key = action => gameKeyCodeLabel(gameKeybinds[action]);
     return 'Клавиатура: '+key('up')+' '+key('left')+' '+key('down')+' '+key('right')+' — навигация · '+key('action')+' — выбрать · '+key('pause')+' — пауза/назад. Мышь: нажимай на элементы игры.';
@@ -1764,7 +1771,8 @@ function ensureGameControlHint() {
     if(!panel || panel.style.display==='none' || !activeGame) return;
     let hint=panel.querySelector(':scope > .desktop-controls-hint');
     if(!hint){hint=document.createElement('div');hint.className='desktop-controls-hint';hint.setAttribute('role','note');panel.appendChild(hint);}
-    hint.textContent=gameControlHintText();
+    const nextText=gameControlHintText();
+    if(hint.textContent!==nextText) hint.textContent=nextText;
 }
 const gamePanelHintObserver = new MutationObserver(() => {
     if(activeGame) requestAnimationFrame(ensureGameControlHint);
@@ -3686,9 +3694,9 @@ function renderCheckers() {
         const sel = st.selected && st.selected[0] === r && st.selected[1] === c;
         const isCombo = st.combo && st.combo.r === r && st.combo.c === c;
         const canPick = p && p.color === 'white' && st.turn === 'white';
-        cells += `<div class="checkers-cell ${dark ? 'dark' : 'light'} ${sel || isCombo ? 'selected' : ''} ${canPick ? 'pickable' : ''}" onclick="checkersClick(${r},${c})">`
+        cells += `<button type="button" class="checkers-cell ${dark ? 'dark' : 'light'} ${sel || isCombo ? 'selected' : ''} ${canPick ? 'pickable' : ''}" aria-label="Клетка ${r + 1}, ${c + 1}${p ? (p.color === 'white' ? ', твоя шашка' : ', шашка соперника') : ''}" onclick="checkersClick(${r},${c})">`
             + (p ? `<div class="checkers-piece ${p.color} ${p.king ? 'king' : ''}"></div>` : '')
-            + `</div>`;
+            + `</button>`;
     }
 
     panel.innerHTML = `
