@@ -1,0 +1,374 @@
+name: Build APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main ]
+
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    outputs:
+      msg_id: ${{ steps.start.outputs.msg_id }}
+      commit_msg_id: ${{ steps.commit.outputs.msg_id }}
+      ver: ${{ steps.v.outputs.ver }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+
+      - name: Read version
+        id: v
+        run: |
+          echo "ver=$(grep -oP "APP_VERSION = '\K[^']+" game.js)" >> "$GITHUB_OUTPUT"
+
+      - name: Commit message
+        id: commit
+        continue-on-error: true
+        env:
+          TG_TOKEN: ${{ secrets.TG_TOKEN }}
+          TG_CHAT_ID: ${{ secrets.TG_CHAT_ID }}
+        run: |
+          SHA=$(git rev-parse --short HEAD)
+          SUBJECT=$(git log -1 --pretty=%s)
+          AUTHOR=$(git log -1 --pretty=%an)
+          FILES=$(git diff --name-only HEAD~1 HEAD 2>/dev/null | head -20)
+          COUNT=$(git diff --name-only HEAD~1 HEAD 2>/dev/null | wc -l)
+          TEXT=$(SUBJECT="$SUBJECT" SHA="$SHA" AUTHOR="$AUTHOR" COUNT="$COUNT" FILES="$FILES" python3 - <<'PY'
+          import html, os
+          files = [f for f in os.environ["FILES"].splitlines() if f]
+          lines = [
+              "📝 <b>Коммит " + html.escape(os.environ["SHA"]) + "</b>",
+              html.escape(os.environ["SUBJECT"]),
+              "Автор: " + html.escape(os.environ["AUTHOR"]),
+              "Файлов изменено: " + os.environ["COUNT"],
+          ]
+          lines += ["• " + html.escape(f) for f in files]
+          if os.environ["COUNT"].strip() not in ("", "0") and int(os.environ["COUNT"]) > len(files):
+              lines.append("… и ещё " + str(int(os.environ["COUNT"]) - len(files)))
+          print("\n".join(lines))
+          PY
+          )
+          bash .github/tg.sh "$TEXT"
+
+      - name: Start message
+        id: start
+        continue-on-error: true
+        env:
+          TG_TOKEN: ${{ secrets.TG_TOKEN }}
+          TG_CHAT_ID: ${{ secrets.TG_CHAT_ID }}
+          VER: ${{ steps.v.outputs.ver }}
+        run: |
+          nl=$'\n'
+          repo="${GITHUB_REPOSITORY#*/}"
+          url="${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}"
+          bash .github/tg.sh "🛠 Сборка APK и EXE началась:${nl}⏳ Андроид (.APK)${nl}⏳ Виндоус (.exe)${nl}<a href=\"${url}\">${repo}</a>${nl}Версия ${VER}"
+
+  apk:
+    needs: notify
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        id: sa1
+
+      - uses: actions/setup-node@v4
+        id: sa2
+        with:
+          node-version: '20'
+
+      - uses: actions/setup-java@v4
+        id: sa3
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Collect web files
+        id: sa5
+        run: |
+          mkdir -p www
+          rsync -a --exclude='.git' --exclude='.github' --exclude='www' --exclude='node_modules' --exclude='android' --exclude='README.md' ./ www/
+
+      - name: Create Capacitor project
+        id: sa6
+        run: |
+          npm init -y
+          npm install @capacitor/core@6.1.2 @capacitor/cli@6.1.2 @capacitor/android@6.1.2
+          cat > capacitor.config.json <<'JSON'
+          {
+            "appId": "com.fladegames.app",
+            "appName": "Flade Games",
+            "webDir": "www"
+          }
+          JSON
+          npx cap add android
+          npx cap sync android
+          # Убираем иконку на системном экране запуска: сразу видна web-загрузка Flade Games
+          mkdir -p android/app/src/main/res/drawable
+          cat > android/app/src/main/res/drawable/splash_empty.xml <<'XML'
+          <?xml version="1.0" encoding="utf-8"?>
+          <layer-list xmlns:android="http://schemas.android.com/apk/res/android"/>
+          XML
+          python3 - <<'PY2'
+          import re, glob
+          done = False
+          for f in glob.glob('android/app/src/main/res/values*/styles.xml'):
+              t = open(f, encoding='utf-8').read()
+              m = re.search(r'<style name="AppTheme\.NoActionBarLaunch"[^>]*>', t)
+              if not m:
+                  continue
+              head = m.group(0)
+              body_start = m.end()
+              end = t.index('</style>', body_start)
+              body = re.sub(r'<item name="android:background">[^<]*</item>', '', t[body_start:end])
+              body += ('<item name="android:windowSplashScreenBackground">#0d0a1a</item>'
+                       '<item name="android:windowSplashScreenAnimatedIcon">@drawable/splash_empty</item>'
+                       '<item name="android:windowSplashScreenAnimationDuration">0</item>'
+                       '<item name="android:background">@null</item>')
+              t = t[:m.start()] + head + body + t[end:]
+              open(f, 'w', encoding='utf-8').write(t)
+              done = True
+              print('patched', f)
+          if not done:
+              print('::warning::AppTheme.NoActionBarLaunch не найден, иконка осталась')
+          PY2
+          VER=$(grep -oP "APP_VERSION = '\K[^']+" game.js)
+          test -n "$VER"
+          sed -i "s/versionName \"[^\"]*\"/versionName \"$VER\"/" android/app/build.gradle
+          grep -n 'versionName' android/app/build.gradle
+
+      - name: App icon from game icon
+        id: sa7
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq imagemagick
+          rm -rf android/app/src/main/res/mipmap-anydpi-v26
+          declare -A SIZES=( [mdpi]=48 [hdpi]=72 [xhdpi]=96 [xxhdpi]=144 [xxxhdpi]=192 )
+          for d in "${!SIZES[@]}"; do
+            dir=android/app/src/main/res/mipmap-$d
+            mkdir -p "$dir"
+            magick icon-512.png -resize "${SIZES[$d]}x${SIZES[$d]}" "$dir/ic_launcher.png"
+            cp "$dir/ic_launcher.png" "$dir/ic_launcher_round.png"
+          done
+
+      - name: Use fixed signing key
+        id: sa8
+        env:
+          DEBUG_KEYSTORE_B64: ${{ secrets.DEBUG_KEYSTORE_B64 }}
+        run: |
+          if [ -z "$DEBUG_KEYSTORE_B64" ]; then
+            echo "::error::Секрет DEBUG_KEYSTORE_B64 пустой. Без него каждая сборка подписывается новым ключом."
+            exit 1
+          fi
+          mkdir -p "$RUNNER_TEMP/.android"
+          printf '%s' "$DEBUG_KEYSTORE_B64" | base64 -d > "$RUNNER_TEMP/.android/debug.keystore"
+          echo "keystore bytes: $(wc -c < "$RUNNER_TEMP/.android/debug.keystore")"
+
+      - name: Build debug APK
+        id: sa9
+        working-directory: android
+        env:
+          ANDROID_USER_HOME: ${{ runner.temp }}/.android
+        run: |
+          chmod +x gradlew
+          # Зависимости Gradle иногда не скачиваются с первого раза, пробуем до 3 раз
+          for i in 1 2 3; do
+            ./gradlew assembleDebug --refresh-dependencies && break
+            echo "Попытка $i не удалась, повтор через 30 с"
+            sleep 30
+            [ "$i" = 3 ] && exit 1
+          done
+
+      - name: Print APK signing fingerprint
+        run: |
+          echo "=== Отпечаток подписи APK (сравни между сборками) ==="
+          keytool -printcert -jarfile android/app/build/outputs/apk/debug/app-debug.apk | grep -i "SHA256" || echo "не удалось прочитать подпись"
+
+      - name: Name APK by game version
+        id: name
+        run: |
+          version=$(grep -oP "APP_VERSION = '\K[^']+" game.js)
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          mkdir -p out
+          cp android/app/build/outputs/apk/debug/app-debug.apk "out/flade-$version.apk"
+
+      - uses: actions/upload-artifact@v4
+        id: sa11
+        with:
+          name: flade-${{ steps.name.outputs.version }}
+          path: out/flade-${{ steps.name.outputs.version }}.apk
+
+  exe:
+    needs: notify
+    runs-on: windows-latest
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+        id: se1
+
+      - name: Read version
+        id: v
+        run: |
+          ver=$(grep -oP "APP_VERSION = '\K[^']+" game.js)
+          echo "ver=$ver" >> "$GITHUB_OUTPUT"
+
+      - name: Prepare Electron app
+        id: se4
+        run: |
+          mkdir -p electron/app
+          for f in *; do
+            case "$f" in android|www|node_modules|README.md|electron) continue ;; esac
+            cp -r "$f" electron/app/
+          done
+
+      - name: Write Electron project
+        id: se5
+        run: |
+          ver="${{ steps.v.outputs.ver }}"
+          cat > electron/main.js <<'JS'
+          const { app, BrowserWindow } = require('electron');
+          const path = require('path');
+
+          function createWindow() {
+            const win = new BrowserWindow({
+              width: 1280,
+              height: 800,
+              autoHideMenuBar: true,
+              backgroundColor: '#07081a',
+              webPreferences: { contextIsolation: true }
+            });
+            win.maximize();
+            win.loadFile(path.join(__dirname, 'app', 'index.html'));
+          }
+
+          app.whenReady().then(() => {
+            createWindow();
+            app.on('activate', () => {
+              if (BrowserWindow.getAllWindows().length === 0) createWindow();
+            });
+          });
+
+          app.on('window-all-closed', () => {
+            if (process.platform !== 'darwin') app.quit();
+          });
+          JS
+          cat > electron/package.json <<EOF
+          {
+            "name": "flade-games",
+            "version": "${ver}",
+            "description": "Flade Games",
+            "main": "main.js",
+            "license": "UNLICENSED",
+            "devDependencies": {
+              "electron": "31.7.7",
+              "electron-builder": "25.1.8"
+            },
+            "build": {
+              "appId": "com.fladegames.app",
+              "productName": "Flade Games",
+              "artifactName": "flade-${ver}.exe",
+              "files": ["**/*"],
+              "directories": { "output": "dist" },
+              "win": { "target": ["portable"] }
+            }
+          }
+          EOF
+
+      - name: Install Electron
+        id: se6
+        run: |
+          cd electron
+          npm install --no-audit --no-fund
+
+      - name: Build exe
+        id: se7
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: "false"
+        run: |
+          cd electron
+          npx electron-builder --win portable --publish never
+
+      - name: Upload exe
+        id: se8
+        uses: actions/upload-artifact@v4
+        with:
+          name: flade-${{ steps.v.outputs.ver }}-windows
+          path: electron/dist/flade-${{ steps.v.outputs.ver }}.exe
+          if-no-files-found: error
+
+  summary:
+    needs: [notify, apk, exe]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - name: Final message
+        continue-on-error: true
+        env:
+          TG_TOKEN: ${{ secrets.TG_TOKEN }}
+          TG_CHAT_ID: ${{ secrets.TG_CHAT_ID }}
+          MSG_ID: ${{ needs.notify.outputs.msg_id }}
+          CMSG: ${{ needs.notify.outputs.commit_msg_id }}
+          VER: ${{ needs.notify.outputs.ver }}
+          APK: ${{ needs.apk.result }}
+          EXE: ${{ needs.exe.result }}
+        run: |
+          nl=$'\n'
+          repo="${GITHUB_REPOSITORY#*/}"
+          url="${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}"
+          logs="${url}/actions/runs/${GITHUB_RUN_ID}"
+          mark() {
+            case "$1" in
+              success) echo "✅ готов" ;;
+              failure) echo "❌ ошибка" ;;
+              cancelled) echo "⏹ отменено" ;;
+              *) echo "❓ $1" ;;
+            esac
+          }
+          text="🛠 Сборка APK и EXE закончилась:${nl}Андроид (.APK): $(mark "$APK")${nl}Виндоус (.exe): $(mark "$EXE")${nl}<a href=\"${logs}\">Логи</a> · <a href=\"${url}\">${repo}</a>${nl}Версия ${VER}"
+          bash .github/tg.sh edit "$MSG_ID" "$text"
+
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+
+      - name: Mark commit message
+        continue-on-error: true
+        env:
+          TG_TOKEN: ${{ secrets.TG_TOKEN }}
+          TG_CHAT_ID: ${{ secrets.TG_CHAT_ID }}
+          CMSG: ${{ needs.notify.outputs.commit_msg_id }}
+          APK: ${{ needs.apk.result }}
+          EXE: ${{ needs.exe.result }}
+        run: |
+          if [ -z "$CMSG" ]; then exit 0; fi
+          if [ "$APK" = "success" ] && [ "$EXE" = "success" ]; then
+            status="✅ Готов"
+          else
+            status="❌ Сборка не прошла"
+          fi
+          SHA=$(git rev-parse --short HEAD)
+          SUBJECT=$(git log -1 --pretty=%s)
+          AUTHOR=$(git log -1 --pretty=%an)
+          FILES=$(git diff --name-only HEAD~1 HEAD 2>/dev/null | head -20)
+          COUNT=$(git diff --name-only HEAD~1 HEAD 2>/dev/null | wc -l)
+          TEXT=$(SUBJECT="$SUBJECT" SHA="$SHA" AUTHOR="$AUTHOR" COUNT="$COUNT" FILES="$FILES" STATUS="$status" python3 - <<'PY'
+          import html, os
+          files = [f for f in os.environ["FILES"].splitlines() if f]
+          lines = [
+              "📝 <b>Коммит " + html.escape(os.environ["SHA"]) + "</b>",
+              html.escape(os.environ["SUBJECT"]),
+              "Автор: " + html.escape(os.environ["AUTHOR"]),
+              "Файлов изменено: " + os.environ["COUNT"],
+          ]
+          lines += ["• " + html.escape(f) for f in files]
+          if os.environ["COUNT"].strip() not in ("", "0") and int(os.environ["COUNT"]) > len(files):
+              lines.append("… и ещё " + str(int(os.environ["COUNT"]) - len(files)))
+          lines.append("<b>" + os.environ["STATUS"] + "</b>")
+          print("\n".join(lines))
+          PY
+          )
+          bash .github/tg.sh edit "$CMSG" "$TEXT"
