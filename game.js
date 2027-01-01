@@ -1698,7 +1698,7 @@ function finishGameKeyCapture(event) {
 document.addEventListener('keydown',finishGameKeyCapture,true);
 function applyGameKeyPreset(preset) {
     const presets = {
-        wasd: {up:'KeyW',down:'KeyS',left:'KeyA',right:'KeyD',pause:'End',action:'Space'},
+        wasd: {up:'KeyW',down:'KeyS',left:'KeyA',right:'KeyD',pause:'Escape',action:'Space'},
         pages: {up:'PageUp',down:'PageDown',left:'Home',right:'End',pause:'Escape',action:'Space'},
         ijkl: {up:'KeyI',down:'KeyK',left:'KeyJ',right:'KeyL',pause:'Escape',action:'Space'},
         arrows: {...GAME_KEY_DEFAULTS}
@@ -1708,7 +1708,7 @@ function applyGameKeyPreset(preset) {
     gameKeyCapture = null;
     try { localStorage.setItem('flade-game-keybinds', JSON.stringify(gameKeybinds)); } catch(e) {}
     renderGameKeybinds();
-    showToast('Раскладка применена', preset === 'wasd' ? 'W A S D · End · Пробел' : preset === 'pages' ? 'Page Up / Down · Home / End · Esc · Пробел' : preset === 'ijkl' ? 'I / J / K / L · Esc · Пробел' : 'Стрелки · Esc · Пробел', '⌨️');
+    showToast('Раскладка применена', preset === 'wasd' ? 'W A S D · Esc · Пробел' : preset === 'pages' ? 'Page Up / Down · Home / End · Esc · Пробел' : preset === 'ijkl' ? 'I / J / K / L · Esc · Пробел' : 'Стрелки · Esc · Пробел', '⌨️');
 }
 function resetGameKeybinds(){
     gameKeybinds={...GAME_KEY_DEFAULTS};gameKeyCapture=null;
