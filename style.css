@@ -2638,3 +2638,52 @@ body.glass:not(.perf) :is(.btn.secondary, .control-btn, .icon-btn, .acc-row, .re
   -webkit-backdrop-filter: none !important;
   backdrop-filter: none !important;
 }
+
+
+/* Responsive loading layout: keep the app mark clear of the progress content on every viewport. */
+#loadingScreen::before {
+  display: none !important;
+  content: none !important;
+}
+#loadingScreen .loading-icon {
+  top: 50%;
+  width: clamp(104px, 18vw, 176px);
+  max-width: 42vw;
+  height: auto;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  transition: top .8s cubic-bezier(.6, 0, .2, 1), transform .8s cubic-bezier(.6, 0, .2, 1);
+}
+#loadingScreen.shown .loading-icon {
+  top: clamp(22px, 6vh, 58px);
+  transform: translate(-50%, 0);
+}
+#loadingScreen .loading-rest {
+  top: 50%;
+  left: 50%;
+  right: auto;
+  width: min( min(88vw, 680px), calc(100vw - 32px));
+  height: auto;
+  min-height: 0;
+  padding: 0 8px;
+  gap: clamp(10px, 1.8vh, 20px);
+  transform: translate(-50%, -50%);
+}
+#loadingScreen.shown .loading-rest {
+  transform: translate(-50%, -50%);
+}
+#loadingScreen .loading-bar-wrap {
+  border: 0 !important;
+  outline: 0 !important;
+  box-shadow: none;
+}
+@media (max-height: 700px) {
+  #loadingScreen .loading-icon { width: clamp(88px, 15vh, 132px); }
+  #loadingScreen.shown .loading-icon { top: max(14px, env(safe-area-inset-top, 0px)); }
+  #loadingScreen .loading-rest { top: 56%; gap: 9px; }
+  #loadingScreen .loading-logo { font-size: clamp(28px, 6vw, 46px); }
+}
+@media (min-width: 900px) {
+  #loadingScreen .loading-icon { width: clamp(140px, 15vw, 190px); }
+  #loadingScreen .loading-rest { width: min(680px, 72vw); }
+}
