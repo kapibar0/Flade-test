@@ -3838,11 +3838,13 @@ function startDodge() {
 function toggleDodgePause() { if (dodgeOver) return; dodgePaused=!dodgePaused; if (dodgePaused) cancelAnimationFrame(dodgeAnimation); else { dodgeLastTime=0; dodgeAnimation=requestAnimationFrame(dodgeLoop); } const b=$('dodgePauseBtn'); if (b) b.textContent = dodgePaused?t('resume'):t('pause'); drawDodge(); Haptic.light(); }
 function setDodgeDirection(direction,pressed){ dodgeKeys[direction] = pressed; }
 function dodgeKeyDown(event){
-    if (event.key==='p'||event.key==='P'||event.key==='Escape'){ event.preventDefault(); toggleDodgePause(); return; }
-    const map = {ArrowLeft:'left',a:'left',A:'left',ArrowRight:'right',d:'right',D:'right'};
-    if (map[event.key]) { event.preventDefault(); dodgeKeys[map[event.key]] = true; }
+    const action=gameBoundAction(event);
+    if(action==='pause'){event.preventDefault();toggleDodgePause();return;}
+    const map={left:'left',right:'right'};
+    const direction=map[action]||({ArrowLeft:'left',a:'left',A:'left',ArrowRight:'right',d:'right',D:'right'})[event.key];
+    if(direction){event.preventDefault();dodgeKeys[direction]=true;}
 }
-function dodgeKeyUp(event){ const map = {ArrowLeft:'left',a:'left',A:'left',ArrowRight:'right',d:'right',D:'right'}; if (map[event.key]) dodgeKeys[map[event.key]] = false; }
+function dodgeKeyUp(event){const action=gameBoundAction(event);const map={left:'left',right:'right'};const direction=map[action]||({ArrowLeft:'left',a:'left',A:'left',ArrowRight:'right',d:'right',D:'right'})[event.key];if(direction)dodgeKeys[direction]=false;}
 function dodgeLoop(time) {
     if (activeGame !== 'dodge' || dodgeOver || dodgePaused) return;
     if (!dodgeLastTime) dodgeLastTime = time;
@@ -3900,8 +3902,9 @@ function startFlappy() {
 function toggleFlappyPause() { if (flappyOver) return; if (!flappyStarted) return; flappyPaused=!flappyPaused; if (flappyPaused) cancelAnimationFrame(flappyAnimation); else { flappyLastTime=0; flappyAnimation=requestAnimationFrame(flappyLoop); } const b=$('flappyPauseBtn'); if (b) b.textContent = flappyPaused?t('resume'):t('pause'); drawFlappy(); Haptic.light(); }
 function flappyPointerHandler(event){ event.preventDefault(); flappyAction(); }
 function flappyKeyHandler(event){
-    if (event.key==='p'||event.key==='P'||event.key==='Escape'){ event.preventDefault(); toggleFlappyPause(); return; }
-    if (event.code==='Space'||event.key==='ArrowUp') { event.preventDefault(); if (activeGame==='flappy') flappyAction(); }
+    const action=gameBoundAction(event);
+    if(action==='pause'){event.preventDefault();toggleFlappyPause();return;}
+    if(action==='action'||action==='up'||event.key==='ArrowUp'){event.preventDefault();if(activeGame==='flappy')flappyAction();}
 }
 function flappyAction() {
     if (activeGame !== 'flappy' || flappyOver) return;
@@ -4115,8 +4118,8 @@ function makeDoodlePlatform(y) {
     return {x:Math.random()*(DOODLE_W-70), y, w:70, h:12, type, dir: Math.random()<.5?-1:1, speed:.8+Math.random()*.9, broken:false, breakTimer:0, used:false, hasSpring, hasPropeller, propellerTaken:false};
 }
 function setDoodleKey(k,pressed){ doodleKeys[k] = pressed; }
-function doodleKeyDown(e){ if (e.key==='p'||e.key==='P'||e.key==='Escape'){ e.preventDefault(); toggleDoodlePause(); return; } const m={ArrowLeft:'left',a:'left',A:'left',ArrowRight:'right',d:'right',D:'right'}; if (m[e.key]) { e.preventDefault(); doodleKeys[m[e.key]]=true; } }
-function doodleKeyUp(e){ const m={ArrowLeft:'left',a:'left',A:'left',ArrowRight:'right',d:'right',D:'right'}; if (m[e.key]) doodleKeys[m[e.key]]=false; }
+function doodleKeyDown(e){const action=gameBoundAction(e);if(action==='pause'){e.preventDefault();toggleDoodlePause();return;}const m={left:'left',right:'right'};const dir=m[action]||({ArrowLeft:'left',a:'left',A:'left',ArrowRight:'right',d:'right',D:'right'})[e.key];if(dir){e.preventDefault();doodleKeys[dir]=true;}}
+function doodleKeyUp(e){const action=gameBoundAction(e);const m={left:'left',right:'right'};const dir=m[action]||({ArrowLeft:'left',a:'left',A:'left',ArrowRight:'right',d:'right',D:'right'})[e.key];if(dir)doodleKeys[dir]=false;}
 function doodleLoop(time) {
     if (activeGame !== 'doodle' || doodleOver || doodlePaused) return;
     if (!doodleLastTime) doodleLastTime = time;
@@ -4262,11 +4265,12 @@ function updatePongInvertBtn() { const b=$('pongInvertBtn'); if (b) b.textConten
 function togglePongInvert() { pongInvert = !pongInvert; try { localStorage.setItem('flade-pong-invert', pongInvert?'1':'0'); } catch(e){} pongKeys={}; updatePongInvertBtn(); Sound.click(); Haptic.light(); }
 function setPongKey(k,pressed){ pongKeys[k]=pressed; }
 function pongKeyDown(e){
-    if (e.key==='p'||e.key==='P'||e.key==='Escape'){ e.preventDefault(); togglePongPause(); return; }
-    const m = pongInvert ? {ArrowUp:'down',w:'down',W:'down',ArrowDown:'up',s:'up',S:'up'} : {ArrowUp:'up',w:'up',W:'up',ArrowDown:'down',s:'down',S:'down'};
-    if (m[e.key]) { e.preventDefault(); pongKeys[m[e.key]] = true; }
+    const action=gameBoundAction(e);
+    if(action==='pause'){e.preventDefault();togglePongPause();return;}
+    const raw=({up:'up',down:'down'})[action]||({ArrowUp:'up',w:'up',W:'up',ArrowDown:'down',s:'down',S:'down'})[e.key];
+    if(raw){e.preventDefault();pongKeys[pongInvert?(raw==='up'?'down':'up'):raw]=true;}
 }
-function pongKeyUp(e){ const m = pongInvert ? {ArrowUp:'down',w:'down',W:'down',ArrowDown:'up',s:'up',S:'up'} : {ArrowUp:'up',w:'up',W:'up',ArrowDown:'down',s:'down',S:'down'}; if (m[e.key]) pongKeys[m[e.key]] = false; }
+function pongKeyUp(e){const action=gameBoundAction(e);const raw=({up:'up',down:'down'})[action]||({ArrowUp:'up',w:'up',W:'up',ArrowDown:'down',s:'down',S:'down'})[e.key];if(raw)pongKeys[pongInvert?(raw==='up'?'down':'up'):raw]=false;}
 function pongLoop(time) {
     if (activeGame !== 'pong' || pongOver || pongPaused) return;
     if (!pongLastTime) pongLastTime = time;
@@ -4354,12 +4358,13 @@ function buildBreakoutBricks() {
 }
 function setBreakoutKey(k,pressed){ breakoutKeys[k]=pressed; }
 function breakoutKeyDown(e) {
-    if (e.key==='p'||e.key==='P'||e.key==='Escape'){ e.preventDefault(); toggleBreakoutPause(); return; }
-    const m = {ArrowLeft:'left',a:'left',A:'left',ArrowRight:'right',d:'right',D:'right'};
-    if (m[e.key]) { e.preventDefault(); breakoutKeys[m[e.key]] = true; }
-    if (e.code==='Space' || e.key===' ') { e.preventDefault(); if (!breakoutStarted && !breakoutOver && !breakoutPaused && activeGame==='breakout') breakoutStarted = true; }
+    const action=gameBoundAction(e);
+    if(action==='pause'){e.preventDefault();toggleBreakoutPause();return;}
+    const dir=({left:'left',right:'right'})[action]||({ArrowLeft:'left',a:'left',A:'left',ArrowRight:'right',d:'right',D:'right'})[e.key];
+    if(dir){e.preventDefault();breakoutKeys[dir]=true;}
+    if(action==='action'||e.code==='Space'||e.key===' '){e.preventDefault();if(!breakoutStarted&&!breakoutOver&&!breakoutPaused&&activeGame==='breakout')breakoutStarted=true;}
 }
-function breakoutKeyUp(e){ const m = {ArrowLeft:'left',a:'left',A:'left',ArrowRight:'right',d:'right',D:'right'}; if (m[e.key]) breakoutKeys[m[e.key]] = false; }
+function breakoutKeyUp(e){const action=gameBoundAction(e);const dir=({left:'left',right:'right'})[action]||({ArrowLeft:'left',a:'left',A:'left',ArrowRight:'right',d:'right',D:'right'})[e.key];if(dir)breakoutKeys[dir]=false;}
 function breakoutLoop(time) {
     if (activeGame !== 'breakout' || breakoutOver || breakoutPaused) return;
     if (!breakoutLastTime) breakoutLastTime = time;
