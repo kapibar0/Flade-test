@@ -630,15 +630,16 @@ document.body.dataset.theme=t;}catch(e){}})();
         </ul>
         <section class="keyboard-settings" aria-label="Настройка управления">
             <h3>⌨️ Управление с клавиатуры</h3>
-            <p class="keyboard-settings-note">Настрой клавиши для игр. Нажми «Изменить», затем нужную клавишу.</p>
+            <p class="keyboard-settings-note">Выбери готовую раскладку или нажми на клавишу действия и назначь любую доступную кнопку. F1–F12 не требуются.</p>
             <div id="gameKeybindList" class="game-keybind-list"></div>
             <div class="keyboard-preset-actions">
                 <button class="btn secondary" type="button" onclick="applyGameKeyPreset('wasd')">WASD</button>
-                <button class="btn secondary" type="button" onclick="applyGameKeyPreset('pages')">Page Up / Down</button>
+                <button class="btn secondary" type="button" onclick="applyGameKeyPreset('pages')">Page Up / Down · Home / End</button>
+                <button class="btn secondary" type="button" onclick="applyGameKeyPreset('ijkl')">I / J / K / L</button>
                 <button class="btn secondary" type="button" onclick="applyGameKeyPreset('arrows')">Стрелки</button>
                 <button class="btn secondary" type="button" onclick="resetGameKeybinds()">Сбросить</button>
             </div>
-            <p class="keyboard-settings-note">Можно назначить любую удобную клавишу. Для перемещения по игровому полю используй направления, для выбора — «Действие».</p>
+            <p class="keyboard-settings-note">Раскладки не используют F1–F12. Page Up / Page Down / Home / End работают как четыре направления; Esc — пауза/назад, Пробел — действие. Настройки сохраняются на этом устройстве.</p>
         </section>
         <p><b>Version:</b> <span id="aboutVersion">4.5.0</span></p>
         <button class="btn" onclick="hideAbout()">Закрыть</button>
