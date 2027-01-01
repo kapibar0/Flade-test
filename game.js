@@ -2563,7 +2563,9 @@ function treeDialog(opts) {
 window.gameConfirm = function (msg) {
     return new Promise(resolve => {
         const back = document.createElement('div');
-        back.className = 'tree-dlg-back';
+        back.className = 'tree-dlg-back tree-confirm-back';
+        // Confirmation dialogs must sit above every app screen/modal, including the profile modal.
+        back.style.cssText = 'position:fixed;inset:0;z-index:2147483647;isolation:isolate;';
         back.innerHTML = '<div class="tree-dlg"><div class="tree-dlg-title">Подтверждение</div><div class="tree-dlg-text"></div><div class="tree-dlg-btns"><button class="btn secondary tree-dlg-cancel">Отмена</button><button class="btn tree-dlg-ok">Да</button></div></div>';
         back.querySelector('.tree-dlg-text').textContent = msg;
         const done = (v) => { back.remove(); resolve(v); };
