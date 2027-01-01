@@ -1665,7 +1665,48 @@ async function resetProfile() {
 /* ============================================================
    THEMES / ABOUT / VOLUME
    ============================================================ */
-function showAbout(){ const m = $('aboutModal'); if(m) m.style.display='flex'; Haptic.light(); }
+const GAME_KEY_DEFAULTS = {up:'ArrowUp',down:'ArrowDown',left:'ArrowLeft',right:'ArrowRight',pause:'Escape',action:'Space'};
+const GAME_KEY_LABELS = {up:'Вверх',down:'Вниз',left:'Влево',right:'Вправо',pause:'Пауза / назад',action:'Действие / прыжок'};
+let gameKeybinds = (()=>{ try { return {...GAME_KEY_DEFAULTS,...JSON.parse(localStorage.getItem('flade-game-keybinds')||'{}')}; } catch(e) { return {...GAME_KEY_DEFAULTS}; } })();
+let gameKeyCapture = null;
+function gameKeyCodeLabel(code) {
+    const names={ArrowUp:'↑',ArrowDown:'↓',ArrowLeft:'←',ArrowRight:'→',Space:'Пробел',Escape:'Esc',Enter:'Enter',Backspace:'Backspace',ShiftLeft:'Левый Shift',ShiftRight:'Правый Shift',ControlLeft:'Левый Ctrl',ControlRight:'Правый Ctrl'};
+    if(names[code]) return names[code];
+    if(/^Key[A-Z]$/.test(code)) return code.slice(3);
+    if(/^Digit[0-9]$/.test(code)) return code.slice(5);
+    return code || '—';
+}
+function renderGameKeybinds() {
+    const host=$('gameKeybindList'); if(!host) return;
+    host.innerHTML=Object.keys(GAME_KEY_DEFAULTS).map(action=>'<div class="game-keybind-row"><span>'+GAME_KEY_LABELS[action]+'</span><button type="button" class="btn secondary game-keybind-button" data-key-action="'+action+'" onclick="startGameKeyCapture(\''+action+'\')">'+gameKeyCodeLabel(gameKeybinds[action])+'</button></div>').join('');
+}
+function startGameKeyCapture(action) {
+    gameKeyCapture=action; renderGameKeybinds();
+    const b=document.querySelector('[data-key-action="'+action+'"]');
+    if(b){b.textContent='Нажми клавишу…';b.classList.add('is-listening');}
+}
+function finishGameKeyCapture(event) {
+    if(!gameKeyCapture) return;
+    if(['ControlLeft','ControlRight','AltLeft','AltRight','ShiftLeft','ShiftRight','MetaLeft','MetaRight'].includes(event.code)) return;
+    event.preventDefault(); event.stopPropagation();
+    const duplicate=Object.keys(gameKeybinds).find(k=>k!==gameKeyCapture&&gameKeybinds[k]===event.code);
+    if(duplicate){showToast('Клавиша уже назначена',GAME_KEY_LABELS[duplicate],'⌨️');gameKeyCapture=null;renderGameKeybinds();return;}
+    gameKeybinds[gameKeyCapture]=event.code; gameKeyCapture=null;
+    try{localStorage.setItem('flade-game-keybinds',JSON.stringify(gameKeybinds));}catch(e){}
+    renderGameKeybinds(); showToast('Клавиша изменена','Настройка сохранена','⌨️');
+}
+document.addEventListener('keydown',finishGameKeyCapture,true);
+function resetGameKeybinds(){
+    gameKeybinds={...GAME_KEY_DEFAULTS};gameKeyCapture=null;
+    try{localStorage.removeItem('flade-game-keybinds');}catch(e){}
+    renderGameKeybinds();showToast('Управление сброшено','','⌨️');
+}
+function gameBoundAction(event) {
+    const code=event.code||'';
+    for(const action of Object.keys(gameKeybinds)) if(gameKeybinds[action]===code) return action;
+    return null;
+}
+function showAbout(){ const m = $('aboutModal'); if(m){m.style.display='flex';renderGameKeybinds();} Haptic.light(); }
 function hideAbout(){ const m = $('aboutModal'); if(m) m.style.display='none'; }
 
 const themeSelect = $('themeSelect');
@@ -3628,9 +3669,11 @@ function toggleSnakePause() {
     Haptic.light();
 }
 function snakeKeyHandler(event) {
-    if (event.key==='p'||event.key==='P'||event.key==='Escape'){ event.preventDefault(); toggleSnakePause(); return; }
-    const keys = {ArrowUp:[0,-1],w:[0,-1],W:[0,-1],ArrowDown:[0,1],s:[0,1],S:[0,1],ArrowLeft:[-1,0],a:[-1,0],A:[-1,0],ArrowRight:[1,0],d:[1,0],D:[1,0]};
-    if (keys[event.key]) { event.preventDefault(); changeSnakeDir(...keys[event.key]); }
+    const action=gameBoundAction(event);
+    if(action==='pause'){event.preventDefault();toggleSnakePause();return;}
+    const keys={up:[0,-1],down:[0,1],left:[-1,0],right:[1,0]};
+    const dir=keys[action] || ({w:[0,-1],W:[0,-1],s:[0,1],S:[0,1],a:[-1,0],A:[-1,0],d:[1,0],D:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0]})[event.key];
+    if(dir){event.preventDefault();changeSnakeDir(...dir);}
 }
 function changeSnakeDir(x,y){ if (x === -snakeDir.x && y === -snakeDir.y) return; snakeNextDir = {x,y}; }
 function placeSnakeFood(){ do { snakeFood = {x:Math.floor(Math.random()*SNAKE_SIZE),y:Math.floor(Math.random()*SNAKE_SIZE)}; } while (snake.some(p => p.x===snakeFood.x && p.y===snakeFood.y)); }
@@ -3693,9 +3736,11 @@ function toggle2048Pause() { grid2048Paused=!grid2048Paused; const b=$('2048Paus
 function addTile2048() { const e=[]; for(let r=0;r<4;r++)for(let c=0;c<4;c++) if(grid2048[r][c]===0) e.push([r,c]); if(!e.length)return; const [r,c]=e[Math.floor(Math.random()*e.length)]; grid2048[r][c]=Math.random()<.9?2:4; }
 function render2048() { const b=$('board2048'); if(!b)return; b.innerHTML=''; grid2048.flat().forEach(v=>{ const tile=document.createElement('div'); tile.className='tile2048'; tile.textContent=v||''; if(v)tile.dataset.v=v; b.appendChild(tile); }); const sc=$('score2048'); if (sc) sc.textContent = score2048; }
 function key2048(event) {
-    if (event.key==='p'||event.key==='P'||event.key==='Escape'){ event.preventDefault(); toggle2048Pause(); return; }
-    const map = {ArrowUp:'up',ArrowDown:'down',ArrowLeft:'left',ArrowRight:'right'};
-    if (map[event.key]) { event.preventDefault(); move2048(map[event.key]); }
+    const action=gameBoundAction(event);
+    if(action==='pause'){event.preventDefault();toggle2048Pause();return;}
+    if(['up','down','left','right'].includes(action)){event.preventDefault();move2048(action);return;}
+    const map={ArrowUp:'up',ArrowDown:'down',ArrowLeft:'left',ArrowRight:'right'};
+    if(map[event.key]){event.preventDefault();move2048(map[event.key]);}
 }
 function move2048(dir) {
     if (gameOver2048 || grid2048Paused) return;
@@ -4021,12 +4066,13 @@ function tetrisLoop(time) {
 function tetrisKeyHandler(event) {
     if (activeGame !== 'tetris') return;
     if (['ArrowLeft','ArrowRight','ArrowDown','ArrowUp',' '].includes(event.key) || event.code==='Space') event.preventDefault();
-    if (event.key==='ArrowLeft') moveTetris(-1);
-    if (event.key==='ArrowRight') moveTetris(1);
-    if (event.key==='ArrowDown') softDropTetris();
-    if (event.key==='ArrowUp') rotateTetris();
-    if (event.code==='Space') hardDropTetris();
-    if (event.key==='p'||event.key==='P'||event.key==='Escape') toggleTetrisPause();
+    const action=gameBoundAction(event);
+    if(action==='left') moveTetris(-1);
+    if(action==='right') moveTetris(1);
+    if(action==='down') softDropTetris();
+    if(action==='up') rotateTetris();
+    if(action==='action') hardDropTetris();
+    if(action==='pause') toggleTetrisPause();
 }
 function toggleTetrisPause() { if (tetrisOver) return; tetrisPaused = !tetrisPaused; const b=$('tetrisPause'); if (b) b.textContent = tetrisPaused?t('resume'):t('pause'); drawTetris(); Haptic.light(); }
 

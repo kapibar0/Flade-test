@@ -628,6 +628,12 @@ document.body.dataset.theme=t;}catch(e){}})();
             <li>Покер (Холдем)</li><li>Дурак</li><li>Козёл</li>
             <li>Блэкджек</li><li>Вордли</li><li>Шашки</li>
         </ul>
+        <section class="keyboard-settings" aria-label="Настройка управления">
+            <h3>⌨️ Управление с клавиатуры</h3>
+            <p class="keyboard-settings-note">Настрой клавиши для игр. Нажми «Изменить», затем нужную клавишу.</p>
+            <div id="gameKeybindList" class="game-keybind-list"></div>
+            <div class="keyboard-settings-actions"><button class="btn secondary" type="button" onclick="resetGameKeybinds()">Сбросить</button></div>
+        </section>
         <p><b>Version:</b> <span id="aboutVersion">4.5.0</span></p>
         <button class="btn" onclick="hideAbout()">Закрыть</button>
         <div id="adminSecretTrigger" style="margin-top:16px;font-size:10px;color:var(--muted);opacity:.35;cursor:pointer;user-select:none;">•••</div>

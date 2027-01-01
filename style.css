@@ -2687,3 +2687,14 @@ body.glass:not(.perf) :is(.btn.secondary, .control-btn, .icon-btn, .acc-row, .re
   #loadingScreen .loading-icon { width: clamp(140px, 15vw, 190px); }
   #loadingScreen .loading-rest { width: min(680px, 72vw); }
 }
+
+/* Keyboard remapping panel inside About */
+#aboutModal .keyboard-settings{margin:18px 0 12px;padding:16px;border:1px solid var(--line);border-radius:18px;background:color-mix(in srgb,var(--panel) 72%,transparent);text-align:left}
+#aboutModal .keyboard-settings h3{margin:0 0 6px;font-size:18px}
+#aboutModal .keyboard-settings-note{margin:0 0 12px;color:var(--muted);font-size:13px}
+#aboutModal .game-keybind-list{display:grid;gap:8px}
+#aboutModal .game-keybind-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--line)}
+#aboutModal .game-keybind-row:last-child{border-bottom:0}
+#aboutModal .game-keybind-button{min-width:112px;padding:8px 12px;font-weight:800}
+#aboutModal .game-keybind-button.is-listening{border-color:var(--accent)!important;box-shadow:0 0 0 2px color-mix(in srgb,var(--accent) 25%,transparent)}
+#aboutModal .keyboard-settings-actions{display:flex;justify-content:flex-end;margin-top:10px}
