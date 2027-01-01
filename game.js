@@ -1706,6 +1706,30 @@ function gameBoundAction(event) {
     for(const action of Object.keys(gameKeybinds)) if(gameKeybinds[action]===code) return action;
     return null;
 }
+// Keyboard navigation for turn-based and menu-driven games without dedicated key handlers.
+const GAME_FOCUS_NAV = new Set(['ttt','puzzle15','poker','durak','koz','blackjack','checkers']);
+function gamePanelKeyboardNavigation(event) {
+    if(!GAME_FOCUS_NAV.has(activeGame) || gameKeyCapture) return;
+    const target=event.target;
+    if(target && (target.matches('input,textarea,select,[contenteditable="true"]') || target.closest('.modal,.popup,.keyboard-settings'))) return;
+    const panel=$('gamePanel'); if(!panel) return;
+    const controls=[...panel.querySelectorAll('button:not(:disabled),[role="button"]:not([aria-disabled="true"]),input:not(:disabled)')].filter(el=>el.getClientRects().length);
+    if(!controls.length) return;
+    const current=controls.indexOf(document.activeElement);
+    if(['ArrowRight','ArrowDown','ArrowLeft','ArrowUp'].includes(event.key)){
+        event.preventDefault();
+        const step=(event.key==='ArrowRight'||event.key==='ArrowDown')?1:-1;
+        controls[(current<0?(step>0?0:controls.length-1):(current+step+controls.length)%controls.length)].focus();
+    } else if((event.key==='Enter'||event.code==='Space') && current>=0){
+        event.preventDefault(); controls[current].click();
+    }
+}
+document.addEventListener('keydown',gamePanelKeyboardNavigation);
+
+    const code=event.code||'';
+    for(const action of Object.keys(gameKeybinds)) if(gameKeybinds[action]===code) return action;
+    return null;
+}
 function showAbout(){ const m = $('aboutModal'); if(m){m.style.display='flex';renderGameKeybinds();} Haptic.light(); }
 function hideAbout(){ const m = $('aboutModal'); if(m) m.style.display='none'; }
 
