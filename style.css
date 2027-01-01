@@ -2755,3 +2755,68 @@ body.glass:not(.perf) :is(.btn.secondary, .control-btn, .icon-btn, .acc-row, .re
 @media (min-width:760px) {
   #aboutModal .keyboard-settings { max-width:760px; margin-left:auto; margin-right:auto; }
 }
+
+/* Final visual polish: keyboard controls */
+#aboutModal .keyboard-settings {
+  margin:20px 0 14px; padding:clamp(14px,2.2vw,22px);
+  border:1px solid color-mix(in srgb,var(--accent) 22%,var(--line));
+  border-radius:20px;
+  background:linear-gradient(145deg,color-mix(in srgb,var(--panel) 94%,transparent),color-mix(in srgb,var(--card) 78%,transparent));
+  box-shadow:0 12px 34px rgba(0,0,0,.10);
+}
+#aboutModal .keyboard-settings h3 { display:flex; align-items:center; gap:9px; letter-spacing:-.02em; }
+#aboutModal .keyboard-settings-note { font-size:13px; line-height:1.55; }
+#aboutModal .game-keybind-list { gap:7px; }
+#aboutModal .game-keybind-row {
+  min-height:48px; padding:7px 10px; border:1px solid var(--line);
+  border-radius:12px; background:color-mix(in srgb,var(--card) 78%,transparent);
+}
+#aboutModal .game-keybind-row > span { font-size:13px; font-weight:650; }
+#aboutModal .game-keybind-button {
+  min-width:116px; min-height:36px; border-radius:10px;
+  font-variant-numeric:tabular-nums; letter-spacing:.01em;
+}
+#aboutModal .game-keybind-button.is-listening {
+  background:color-mix(in srgb,var(--accent) 16%,var(--panel)) !important;
+  color:var(--text) !important;
+}
+#aboutModal .keyboard-preset-actions { grid-template-columns:repeat(2,minmax(0,1fr)); gap:9px; }
+#aboutModal .keyboard-preset-actions .btn {
+  min-height:46px; border-radius:12px; font-size:13px; font-weight:700;
+  border:1px solid var(--line); transition:background .16s ease,border-color .16s ease,transform .16s ease;
+}
+#aboutModal .keyboard-preset-actions .btn.is-selected {
+  border:1.5px solid var(--accent) !important;
+  background:color-mix(in srgb,var(--accent) 17%,var(--panel)) !important;
+  color:var(--text) !important;
+  box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--accent) 22%,transparent),0 3px 12px color-mix(in srgb,var(--accent) 14%,transparent);
+}
+#aboutModal .keyboard-preset-actions .btn.is-selected::after { content:' ✓'; color:var(--accent); }
+#aboutModal .keyboard-preset-actions .btn:focus-visible,
+#aboutModal .game-keybind-button:focus-visible {
+  outline:3px solid var(--accent); outline-offset:3px;
+}
+#gamePanel .desktop-controls-hint {
+  display:flex; align-items:center; justify-content:center; gap:7px;
+  width:fit-content; max-width:min(100%,900px); margin:16px auto 5px;
+  padding:10px 15px; border-radius:14px;
+  border:1px solid color-mix(in srgb,var(--accent) 22%,var(--line));
+  background:color-mix(in srgb,var(--panel) 90%,transparent);
+  box-shadow:0 5px 18px rgba(0,0,0,.07);
+  font-size:12px; line-height:1.5; font-weight:550;
+}
+#gamePanel :is(button,[role="button"],.checkers-cell):focus-visible {
+  outline:3px solid var(--accent) !important; outline-offset:3px;
+}
+@media (min-width:760px) {
+  #aboutModal .keyboard-settings { max-width:780px; margin:22px auto 16px; }
+  #aboutModal .keyboard-preset-actions { grid-template-columns:repeat(4,minmax(0,1fr)); }
+}
+@media (max-width:420px) {
+  #aboutModal .keyboard-preset-actions { grid-template-columns:1fr 1fr; }
+  #aboutModal .keyboard-preset-actions .btn { font-size:12px; padding:9px 7px; }
+  #aboutModal .game-keybind-button { min-width:100px; }
+}
+@media (prefers-reduced-motion:reduce) {
+  #aboutModal .keyboard-preset-actions .btn { transition:none; }
+}

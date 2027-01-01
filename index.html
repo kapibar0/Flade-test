@@ -633,10 +633,10 @@ document.body.dataset.theme=t;}catch(e){}})();
             <p class="keyboard-settings-note">Выбери готовую раскладку или нажми на клавишу действия и назначь любую доступную кнопку. F1–F12 не требуются.</p>
             <div id="gameKeybindList" class="game-keybind-list"></div>
             <div class="keyboard-preset-actions">
-                <button class="btn secondary" type="button" onclick="applyGameKeyPreset('wasd')">WASD</button>
-                <button class="btn secondary" type="button" onclick="applyGameKeyPreset('pages')">Page Up / Down · Home / End</button>
-                <button class="btn secondary" type="button" onclick="applyGameKeyPreset('ijkl')">I / J / K / L</button>
-                <button class="btn secondary" type="button" onclick="applyGameKeyPreset('arrows')">Стрелки</button>
+                <button class="btn secondary" type="button" data-key-preset="wasd" onclick="applyGameKeyPreset('wasd')">WASD</button>
+                <button class="btn secondary" type="button" data-key-preset="pages" onclick="applyGameKeyPreset('pages')">Page Up / Down · Home / End</button>
+                <button class="btn secondary" type="button" data-key-preset="ijkl" onclick="applyGameKeyPreset('ijkl')">I / J / K / L</button>
+                <button class="btn secondary" type="button" data-key-preset="arrows" onclick="applyGameKeyPreset('arrows')">Стрелки</button>
                 <button class="btn secondary" type="button" onclick="resetGameKeybinds()">Сбросить</button>
             </div>
             <p class="keyboard-settings-note">Раскладки не используют F1–F12. Page Up / Page Down / Home / End работают как четыре направления; Esc — пауза/назад, Пробел — действие. Настройки сохраняются на этом устройстве.</p>

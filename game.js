@@ -1679,6 +1679,13 @@ function gameKeyCodeLabel(code) {
 function renderGameKeybinds() {
     const host=$('gameKeybindList'); if(!host) return;
     host.innerHTML=Object.keys(GAME_KEY_DEFAULTS).map(action=>'<div class="game-keybind-row"><span>'+GAME_KEY_LABELS[action]+'</span><button type="button" class="btn secondary game-keybind-button" data-key-action="'+action+'" onclick="startGameKeyCapture(\''+action+'\')">'+gameKeyCodeLabel(gameKeybinds[action])+'</button></div>').join('');
+    const presets={wasd:{up:'KeyW',down:'KeyS',left:'KeyA',right:'KeyD',pause:'Escape',action:'Space'},pages:{up:'PageUp',down:'PageDown',left:'Home',right:'End',pause:'Escape',action:'Space'},ijkl:{up:'KeyI',down:'KeyK',left:'KeyJ',right:'KeyL',pause:'Escape',action:'Space'},arrows:{...GAME_KEY_DEFAULTS}};
+    document.querySelectorAll('#aboutModal [data-key-preset]').forEach(button=>{
+        const keys=presets[button.dataset.keyPreset];
+        const selected=!!keys && Object.keys(GAME_KEY_DEFAULTS).every(key=>gameKeybinds[key]===keys[key]);
+        button.classList.toggle('is-selected',selected);
+        button.setAttribute('aria-pressed',selected?'true':'false');
+    });
 }
 function startGameKeyCapture(action) {
     gameKeyCapture=action; renderGameKeybinds();
