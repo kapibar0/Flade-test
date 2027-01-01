@@ -1696,6 +1696,19 @@ function finishGameKeyCapture(event) {
     renderGameKeybinds(); showToast('Клавиша изменена','Настройка сохранена','⌨️');
 }
 document.addEventListener('keydown',finishGameKeyCapture,true);
+function applyGameKeyPreset(preset) {
+    const presets = {
+        wasd: {up:'KeyW',down:'KeyS',left:'KeyA',right:'KeyD',pause:'End',action:'Space'},
+        pages: {up:'PageUp',down:'PageDown',left:'KeyA',right:'KeyD',pause:'End',action:'Backspace'},
+        arrows: {...GAME_KEY_DEFAULTS}
+    };
+    if (!presets[preset]) return;
+    gameKeybinds = {...presets[preset]};
+    gameKeyCapture = null;
+    try { localStorage.setItem('flade-game-keybinds', JSON.stringify(gameKeybinds)); } catch(e) {}
+    renderGameKeybinds();
+    showToast('Раскладка применена', preset === 'wasd' ? 'W A S D · End · Пробел' : preset === 'pages' ? 'Page Up / Down · A / D · End' : 'Стрелки · Esc · Пробел', '⌨️');
+}
 function resetGameKeybinds(){
     gameKeybinds={...GAME_KEY_DEFAULTS};gameKeyCapture=null;
     try{localStorage.removeItem('flade-game-keybinds');}catch(e){}
@@ -1706,27 +1719,59 @@ function gameBoundAction(event) {
     for(const action of Object.keys(gameKeybinds)) if(gameKeybinds[action]===code) return action;
     return null;
 }
-// Keyboard navigation for turn-based and menu-driven games without dedicated key handlers.
-// Uses the same remappable controls as the arcade games (WASD, PageUp/PageDown, End, etc.).
+// Spatial keyboard navigation for turn-based games. Directional keys move to the
+// nearest control in that direction instead of walking a fragile DOM-order list.
 const GAME_FOCUS_NAV = new Set(['ttt','puzzle15','poker','durak','koz','blackjack','checkers']);
 function gamePanelKeyboardNavigation(event) {
-    if(!GAME_FOCUS_NAV.has(activeGame) || gameKeyCapture) return;
+    if(!GAME_FOCUS_NAV.has(activeGame) || gameKeyCapture || event.defaultPrevented) return;
     const target=event.target;
     if(target && (target.matches('input,textarea,select,[contenteditable="true"]') || target.closest('.modal,.popup,.keyboard-settings'))) return;
     const panel=$('gamePanel'); if(!panel) return;
-    const controls=[...panel.querySelectorAll('button:not(:disabled),[role="button"]:not([aria-disabled="true"]),input:not(:disabled)')].filter(el=>el.getClientRects().length);
+    const controls=[...panel.querySelectorAll('button:not(:disabled),[role="button"]:not([aria-disabled="true"]),.checkers-cell')].filter(el=>el.getClientRects().length && getComputedStyle(el).visibility!=='hidden');
     if(!controls.length) return;
-    const current=controls.indexOf(document.activeElement);
     const action=gameBoundAction(event);
-    const direction=action==='right'||action==='down'?1:action==='left'||action==='up'?-1:0;
-    if(direction){
+    const vectors={up:[0,-1],down:[0,1],left:[-1,0],right:[1,0]};
+    if(vectors[action]){
         event.preventDefault();
-        controls[(current<0?(direction>0?0:controls.length-1):(current+direction+controls.length)%controls.length)].focus();
-    } else if((action==='action'||event.key==='Enter') && current>=0){
-        event.preventDefault(); controls[current].click();
+        const current=document.activeElement;
+        if(!controls.includes(current)){ controls[0].focus(); return; }
+        const a=current.getBoundingClientRect(), ax=a.left+a.width/2, ay=a.top+a.height/2;
+        const [vx,vy]=vectors[action];
+        let best=null, bestScore=Infinity;
+        for(const el of controls){
+            if(el===current) continue;
+            const r=el.getBoundingClientRect(), dx=r.left+r.width/2-ax, dy=r.top+r.height/2-ay;
+            const primary=dx*vx+dy*vy, cross=Math.abs(dx*vy-dy*vx);
+            if(primary<=2) continue;
+            const score=primary+cross*2.4;
+            if(score<bestScore){bestScore=score;best=el;}
+        }
+        if(best) best.focus();
+        return;
+    }
+    if(action==='action' || event.key==='Enter'){
+        const current=document.activeElement;
+        if(controls.includes(current)){event.preventDefault();current.click();}
     }
 }
 document.addEventListener('keydown',gamePanelKeyboardNavigation);
+function gameControlHintText() {
+    const key = action => gameKeyCodeLabel(gameKeybinds[action]);
+    return 'Клавиатура: '+key('up')+' '+key('left')+' '+key('down')+' '+key('right')+' — навигация · '+key('action')+' — выбрать · '+key('pause')+' — пауза/назад. Мышь: нажимай на элементы игры.';
+}
+function ensureGameControlHint() {
+    const panel=$('gamePanel');
+    if(!panel || panel.style.display==='none' || !activeGame) return;
+    let hint=panel.querySelector(':scope > .desktop-controls-hint');
+    if(!hint){hint=document.createElement('div');hint.className='desktop-controls-hint';hint.setAttribute('role','note');panel.appendChild(hint);}
+    hint.textContent=gameControlHintText();
+}
+const gamePanelHintObserver = new MutationObserver(() => {
+    if(activeGame) requestAnimationFrame(ensureGameControlHint);
+});
+const gamePanelForHints = $('gamePanel');
+if(gamePanelForHints) gamePanelHintObserver.observe(gamePanelForHints,{childList:true});
+
 
     const code=event.code||'';
     for(const action of Object.keys(gameKeybinds)) if(gameKeybinds[action]===code) return action;

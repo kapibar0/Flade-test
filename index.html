@@ -632,7 +632,13 @@ document.body.dataset.theme=t;}catch(e){}})();
             <h3>⌨️ Управление с клавиатуры</h3>
             <p class="keyboard-settings-note">Настрой клавиши для игр. Нажми «Изменить», затем нужную клавишу.</p>
             <div id="gameKeybindList" class="game-keybind-list"></div>
-            <div class="keyboard-settings-actions"><button class="btn secondary" type="button" onclick="resetGameKeybinds()">Сбросить</button></div>
+            <div class="keyboard-preset-actions">
+                <button class="btn secondary" type="button" onclick="applyGameKeyPreset('wasd')">WASD</button>
+                <button class="btn secondary" type="button" onclick="applyGameKeyPreset('pages')">Page Up / Down</button>
+                <button class="btn secondary" type="button" onclick="applyGameKeyPreset('arrows')">Стрелки</button>
+                <button class="btn secondary" type="button" onclick="resetGameKeybinds()">Сбросить</button>
+            </div>
+            <p class="keyboard-settings-note">Можно назначить любую удобную клавишу. Для перемещения по игровому полю используй направления, для выбора — «Действие».</p>
         </section>
         <p><b>Version:</b> <span id="aboutVersion">4.5.0</span></p>
         <button class="btn" onclick="hideAbout()">Закрыть</button>

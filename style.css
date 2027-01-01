@@ -2698,3 +2698,40 @@ body.glass:not(.perf) :is(.btn.secondary, .control-btn, .icon-btn, .acc-row, .re
 #aboutModal .game-keybind-button{min-width:112px;padding:8px 12px;font-weight:800}
 #aboutModal .game-keybind-button.is-listening{border-color:var(--accent)!important;box-shadow:0 0 0 2px color-mix(in srgb,var(--accent) 25%,transparent)}
 #aboutModal .keyboard-settings-actions{display:flex;justify-content:flex-end;margin-top:10px}
+
+
+/* Desktop + tablet input polish */
+#aboutModal .keyboard-preset-actions {
+  display:flex; flex-wrap:wrap; gap:8px; margin-top:12px;
+}
+#aboutModal .keyboard-preset-actions .btn { flex:1 1 120px; min-height:40px; }
+#gamePanel .desktop-controls-hint {
+  width:fit-content; max-width:min(100%,900px); margin:14px auto 4px;
+  padding:9px 13px; border:1px solid var(--line); border-radius:12px;
+  background:color-mix(in srgb,var(--panel) 76%,transparent);
+  color:var(--muted); font-size:12px; line-height:1.5; text-align:center;
+  user-select:none;
+}
+#gamePanel :is(button,[role="button"],.checkers-cell):focus-visible {
+  outline:3px solid var(--accent) !important; outline-offset:3px;
+  position:relative; z-index:2;
+}
+#gamePanel .checkers-cell { cursor:pointer; }
+#gamePanel canvas { touch-action:pan-y; }
+@media (min-width:760px) {
+  #gamePanel { max-width:1120px; margin-left:auto; margin-right:auto; }
+  #gamePanel .gamehead { margin-bottom:22px; }
+  #gamePanel .desktop-controls-hint { font-size:13px; }
+  #gamePanel .cards-table { max-width:980px; margin-left:auto; margin-right:auto; }
+}
+@media (min-width:1000px) and (pointer:fine) {
+  #gamePanel .control-btn, #gamePanel .game-action-btn { transition:transform .14s ease,filter .14s ease; }
+  #gamePanel .control-btn:hover, #gamePanel .game-action-btn:hover { transform:translateY(-2px); filter:brightness(1.08); }
+}
+@media (max-width:700px), (pointer:coarse) {
+  #gamePanel .desktop-controls-hint { font-size:11px; padding:8px 10px; }
+  #aboutModal .keyboard-preset-actions .btn { flex-basis:calc(50% - 8px); }
+}
+@media (prefers-reduced-motion:reduce) {
+  #gamePanel :is(button,[role="button"]) { transition:none !important; }
+}
