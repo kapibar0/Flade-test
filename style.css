@@ -1,0 +1,2640 @@
+/* ============================================================
+   FLADE GAMES — style.css (v4.5.5)
+   ============================================================ */
+
+:root {
+  color-scheme: dark;
+  --bg: #071321;
+  --panel: rgba(15, 35, 54, .88);
+  --card: rgba(20, 45, 67, .82);
+  --text: #edf6ff;
+  --muted: #9db2c5;
+  --line: rgba(255, 255, 255, .12);
+  --accent: #55d6c2;
+  --accent2: #5da9ff;
+  --shadow: 0 15px 40px rgba(0, 0, 0, .25);
+}
+
+body[data-theme="dark"] {
+  --bg: #101018;
+  --panel: rgba(30, 30, 42, .92);
+  --card: rgba(35, 35, 49, .9);
+  --text: #f2f2f7;
+  --muted: #a4a4b5;
+  --line: rgba(255, 255, 255, .1);
+  --accent: #a78bfa;
+  --accent2: #60a5fa;
+  background: radial-gradient(circle at 50% 0%, rgba(167, 139, 250, .1), transparent 60%), #101018;
+}
+
+body[data-theme="light"] {
+  color-scheme: light;
+  --bg: #edf2f8;
+  --panel: rgba(255, 255, 255, .94);
+  --card: rgba(255, 255, 255, .9);
+  --text: #182333;
+  --muted: #65758a;
+  --line: rgba(20, 40, 60, .13);
+  --accent: #168b9a;
+  --accent2: #3978d6;
+  --shadow: 0 15px 40px rgba(30, 50, 80, .1);
+  background: radial-gradient(circle at 50% -20%, #ffffff 0%, transparent 70%), #edf2f8;
+}
+
+body[data-theme="purple"] {
+  --bg: #170f29;
+  --panel: rgba(39, 25, 62, .92);
+  --card: rgba(48, 31, 76, .88);
+  --text: #f6efff;
+  --muted: #c1afd9;
+  --line: rgba(255, 255, 255, .12);
+  --accent: #d49aff;
+  --accent2: #9b8cff;
+  background: radial-gradient(circle at 10% 20%, rgba(212, 154, 255, .15), transparent 50%), radial-gradient(circle at 90% 80%, rgba(155, 140, 255, .15), transparent 50%), #170f29;
+}
+
+body[data-theme="ocean"] {
+  --bg: #061b29;
+  --panel: rgba(8, 43, 59, .92);
+  --card: rgba(10, 55, 72, .88);
+  --text: #e7fbff;
+  --muted: #9cc9d4;
+  --line: rgba(255, 255, 255, .12);
+  --accent: #43d9d0;
+  --accent2: #389cff;
+  background: radial-gradient(circle at 20% 80%, rgba(56, 156, 255, .15), transparent 60%), radial-gradient(circle at 80% 20%, rgba(67, 217, 208, .15), transparent 60%), #061b29;
+}
+
+body[data-theme="cyberpunk"] {
+  --bg: #0a0014;
+  --panel: rgba(20, 0, 40, .92);
+  --card: rgba(30, 5, 55, .9);
+  --text: #f0e6ff;
+  --muted: #b8a3d9;
+  --line: rgba(255, 0, 255, .25);
+  --accent: #ff00ff;
+  --accent2: #00ffff;
+  background: radial-gradient(circle at 0% 0%, rgba(255, 0, 255, .15), transparent 50%), radial-gradient(circle at 100% 100%, rgba(0, 255, 255, .15), transparent 50%), #0a0014;
+}
+
+body[data-theme="retro"] {
+  --bg: #1a1a2e;
+  --panel: rgba(22, 33, 62, .92);
+  --card: rgba(22, 33, 62, .9);
+  --text: #e8f0ff;
+  --muted: #9db2c5;
+  --line: rgba(255, 255, 255, .15);
+  --accent: #f4d35e;
+  --accent2: #ee964b;
+  background: radial-gradient(circle at 50% 0%, rgba(244, 211, 94, .1), transparent 60%), #1a1a2e;
+}
+
+body[data-theme="forest"] {
+  --bg: #0d1f17;
+  --panel: rgba(20, 40, 30, .92);
+  --card: rgba(25, 50, 35, .9);
+  --text: #e7f5ec;
+  --muted: #9cc9b0;
+  --line: rgba(255, 255, 255, .12);
+  --accent: #70d68a;
+  --accent2: #5da9ff;
+  background: radial-gradient(circle at 50% 0%, rgba(112, 214, 138, .1), transparent 60%), #0d1f17;
+}
+
+body.nytheme-off {
+  background: radial-gradient(ellipse at 50% -20%, #17486a 0%, transparent 65%), linear-gradient(145deg, #071321, #0b2031 55%, #102b3c);
+}
+
+body[data-theme="toxic"] {
+  --bg: #071a08;
+  --panel: rgba(12, 42, 14, .92);
+  --card: rgba(16, 56, 18, .88);
+  --text: #eaffea;
+  --muted: #9fd49f;
+  --line: rgba(120, 255, 120, .18);
+  --accent: #7dff3a;
+  --accent2: #3affb0;
+  background:
+    radial-gradient(circle at 20% 10%, rgba(125, 255, 58, .18), transparent 55%),
+    radial-gradient(circle at 85% 90%, rgba(58, 255, 176, .14), transparent 55%),
+    #071a08;
+}
+body[data-theme="toxic"]::before {
+  background-image: linear-gradient(rgba(125,255,58,.12) 1px, transparent 1px),
+                    linear-gradient(90deg, rgba(125,255,58,.12) 1px, transparent 1px);
+  background-size: 28px 28px;
+  opacity: .55;
+}
+
+body[data-theme="dracula"] {
+  --bg: #17121f;
+  --panel: rgba(34, 26, 48, .92);
+  --card: rgba(43, 33, 60, .9);
+  --text: #f3e9ff;
+  --muted: #b9a7cf;
+  --line: rgba(200, 160, 255, .16);
+  --accent: #c86bff;
+  --accent2: #ff5d8f;
+  background:
+    radial-gradient(circle at 15% 15%, rgba(200, 107, 255, .16), transparent 55%),
+    radial-gradient(circle at 85% 85%, rgba(255, 93, 143, .14), transparent 55%),
+    #17121f;
+}
+body[data-theme="dracula"]::before {
+  background-image: radial-gradient(circle, #c86bff55 1.5px, transparent 1.5px);
+  background-size: 34px 34px;
+  opacity: .35;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: .15;
+  background-repeat: repeat;
+}
+
+body.nytheme-off::before {
+  background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><path d="M50 10 L50 90 M10 50 L90 50 M22 22 L78 78 M22 78 L78 22" stroke="%23ffffff" stroke-width="2" stroke-linecap="round"/></svg>');
+  background-size: 80px 80px;
+  opacity: .08;
+}
+body[data-theme="forest"]::before {
+  background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><path d="M50 10 L30 40 L40 40 L20 70 L80 70 L60 40 L70 40 Z" fill="%2370d68a"/></svg>');
+  background-size: 60px 60px;
+  opacity: .1;
+}
+body[data-theme="cyberpunk"]::before {
+  background-image: linear-gradient(rgba(0, 255, 255, .15) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 0, 255, .15) 1px, transparent 1px);
+  background-size: 40px 40px;
+  opacity: .5;
+}
+body[data-theme="ocean"]::before {
+  background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="40" viewBox="0 0 100 40"><path d="M0 20 Q 25 0 50 20 T 100 20" fill="none" stroke="%2343d9d0" stroke-width="2"/></svg>');
+  background-size: 100px 40px;
+  opacity: .15;
+}
+body[data-theme="retro"]::before {
+  background-image: linear-gradient(rgba(244, 211, 94, .1) 2px, transparent 2px), linear-gradient(90deg, rgba(244, 211, 94, .1) 2px, transparent 2px);
+  background-size: 20px 20px;
+  opacity: .6;
+}
+body[data-theme="purple"]::before {
+  background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 40 40"><circle cx="20" cy="20" r="1.5" fill="%23d49aff"/></svg>');
+  background-size: 40px 40px;
+  opacity: .3;
+}
+body[data-theme="dark"]::before {
+  background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 40 40"><circle cx="20" cy="20" r="1" fill="%23a78bfa"/></svg>');
+  background-size: 40px 40px;
+  opacity: .2;
+}
+body[data-theme="light"]::before { display: none; }
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--text);
+  font-family: Arial, Helvetica, sans-serif;
+  transition: background .25s, color .25s;
+  overflow-x: hidden;
+}
+
+button, select, input, textarea { font: inherit; }
+
+button {
+  -webkit-tap-highlight-color: transparent;
+  position: relative;
+  overflow: hidden;
+  transform: translateZ(0);
+}
+
+button:focus-visible, select:focus-visible, input:focus-visible, textarea:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.btn, .control-btn, .category-card, .memory-card, .ttt-cell {
+  transition: transform .1s ease, background .2s, border-color .2s;
+}
+.btn:active, .control-btn:active, .memory-card:active, .ttt-cell:active {
+  transform: scale(.95) !important;
+}
+
+.ripple {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, .4);
+  transform: scale(0);
+  animation: ripple-anim .6s linear;
+  pointer-events: none;
+}
+@keyframes ripple-anim { to { transform: scale(4); opacity: 0; } }
+
+.screen-anim { animation: screenFadeIn .35s ease-out forwards; }
+@keyframes screenFadeIn { from { opacity: 0; transform: translateY(15px) scale(.98); } to { opacity: 1; transform: translateY(0) scale(1); } }
+.screen-exit { animation: screenFadeOut .25s ease-in forwards; pointer-events: none; }
+@keyframes screenFadeOut { from { opacity: 1; transform: translateY(0) scale(1); } to { opacity: 0; transform: translateY(-10px) scale(.98); } }
+
+.snow {
+  position: fixed;
+  inset: -20px 0 0;
+  pointer-events: none;
+  z-index: 5;
+  opacity: .7;
+  background-image:
+    radial-gradient(3px 3px at 40px 60px, #fff 50%, transparent),
+    radial-gradient(2px 2px at 120px 180px, #fff 50%, transparent),
+    radial-gradient(3px 3px at 220px 90px, #fff 50%, transparent),
+    radial-gradient(2px 2px at 300px 240px, #fff 50%, transparent),
+    radial-gradient(2px 2px at 380px 130px, #fff 50%, transparent);
+  background-size: 420px 300px;
+  animation: snowfall 12s linear infinite;
+  display: block;
+}
+.snow.hidden { display: none !important; }
+@keyframes snowfall { from { background-position: 0 -300px; } to { background-position: 0 300px; } }
+
+.newyear-decor { display: none; }
+body.nytheme-off .newyear-decor { display: block; }
+.garland { height: 13px; margin: 0 auto; width: min(850px, 95%); border-top: 2px solid rgba(255, 255, 255, .35); border-radius: 50%; position: relative; }
+.garland::before { content: ""; position: absolute; inset: -4px 0 auto; height: 10px; background: radial-gradient(circle, #ffdb70 0 3px, transparent 4px) 0 0 / 52px 10px repeat-x; filter: drop-shadow(0 0 5px #ffdb70); }
+.newyear-greeting { text-align: center; color: #f8d98b; font-size: 12px; font-weight: 800; letter-spacing: 3px; margin: 4px 0 0; }
+
+.wrap { width: min(1100px, calc(100% - 32px)); margin: auto; position: relative; z-index: 2; }
+
+header { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 18px 0; flex-wrap: wrap; }
+.logo { font-size: 23px; font-weight: 900; letter-spacing: 1px; flex-shrink: 0; }
+.logo span { color: var(--accent); }
+.header-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 6px; box-shadow: var(--shadow); }
+.icon-btn { width: 38px; height: 38px; border-radius: 10px; border: 1px solid transparent; background: transparent; color: var(--text); display: grid; place-items: center; cursor: pointer; font-size: 17px; padding: 0; transition: background .2s, border-color .2s; }
+.icon-btn:hover { background: rgba(255, 255, 255, .08); border-color: var(--line); }
+.icon-btn.active { background: linear-gradient(120deg, var(--accent), var(--accent2)); color: #071321; }
+
+.coin-badge { display: flex; align-items: center; gap: 4px; padding: 6px 12px; border-radius: 10px; background: linear-gradient(135deg, rgba(244, 211, 94, .2), rgba(238, 150, 75, .2)); border: 1px solid rgba(244, 211, 94, .5); color: #f4d35e; font-weight: 900; font-size: 14px; cursor: pointer; transition: transform .15s; }
+.coin-badge:active { transform: scale(.95); }
+
+.profile-button { width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--line); background: transparent; color: var(--text); display: grid; place-items: center; cursor: pointer; padding: 0; overflow: hidden; flex-shrink: 0; font-size: 19px; }
+.profile-button svg { width: 21px; height: 21px; opacity: .85; }
+.profile-button span { width: 100%; height: 100%; display: grid; place-items: center; font-size: 15px; font-weight: 900; color: var(--accent); }
+
+.select-compact { background: transparent; border: 1px solid var(--line); color: var(--text); border-radius: 10px; padding: 8px 8px; cursor: pointer; font-size: 13px; font-weight: 700; min-width: 96px; text-align: left; }
+.select-compact option { background: var(--bg); color: var(--text); }
+.divider-v { width: 1px; height: 24px; background: var(--line); margin: 0 2px; }
+
+@media(max-width:600px) {
+  .header-actions { gap: 6px; padding: 5px; }
+  .icon-btn { width: 34px; height: 34px; font-size: 15px; }
+  .profile-button { width: 34px; height: 34px; }
+  .select-compact { padding: 7px 6px; font-size: 12px; min-width: 84px; }
+}
+
+.hero { text-align: center; padding: 58px 12px 42px; transition: opacity .3s; }
+.eyebrow { color: var(--accent); font-size: 12px; font-weight: 800; letter-spacing: 4px; margin-bottom: 15px; }
+.hero h1 { font-size: clamp(38px, 8vw, 68px); margin: 0; letter-spacing: -2px; font-weight: 900; }
+.hero h1 span { color: var(--accent); }
+.hero p { color: var(--muted); font-size: 16px; margin: 15px 0 0; }
+
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 23px; box-shadow: var(--shadow); backdrop-filter: blur(12px); }
+.game-card { transition: transform .2s, border-color .2s; }
+.game-card:hover { transform: translateY(-4px); border-color: var(--accent); }
+.emoji { font-size: 36px; margin-bottom: 15px; }
+.card h2 { margin: 0 0 9px; font-size: 22px; }
+.card p { color: var(--muted); line-height: 1.5; min-height: 42px; margin: 0 0 18px; }
+
+.btn { border: 0; background: linear-gradient(120deg, var(--accent), var(--accent2)); color: #071321; font-weight: 800; border-radius: 12px; padding: 12px 19px; cursor: pointer; transition: transform .15s, opacity .15s; }
+.btn.secondary { background: var(--panel); color: var(--text); border: 1px solid var(--line); }
+.btn.danger { background: rgba(255, 100, 124, .12); color: #ff647c; border: 1px solid rgba(255, 100, 124, .4); }
+.btn:disabled { opacity: .45; cursor: not-allowed; }
+
+#gamePanel { display: none; margin: 15px 0 35px; }
+.gamehead { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 20px; }
+.gamehead h2 { margin: 0; }
+.center { text-align: center; }
+.hint { color: var(--muted); font-size: 14px; line-height: 1.5; margin: 14px 0; }
+.score { color: var(--accent); font-weight: 900; }
+
+canvas { display: block; max-width: 100%; margin: 15px auto; border: 1px solid var(--line); border-radius: 14px; background: rgba(0, 0, 0, .18); touch-action: none; }
+.controls { display: flex; justify-content: center; flex-wrap: wrap; gap: 9px; margin: 15px auto; }
+.control-btn { min-width: 54px; min-height: 45px; border: 1px solid var(--line); border-radius: 12px; color: var(--text); background: var(--panel); font-size: 19px; cursor: pointer; touch-action: none; }
+.control-btn:active { background: var(--accent); color: #071321; }
+
+#snakeCanvas { width: min(100%, 400px); aspect-ratio: 1; }
+.snake-score { font-size: 18px; margin: 10px; }
+
+.board2048 { width: min(100%, 380px); aspect-ratio: 1; display: grid; grid-template-columns: repeat(4, 1fr); gap: 9px; padding: 10px; margin: 18px auto; border-radius: 17px; background: rgba(0, 0, 0, .18); touch-action: none; }
+.tile2048 { display: grid; place-items: center; border-radius: 11px; background: rgba(255, 255, 255, .09); font-size: clamp(18px, 5vw, 29px); font-weight: 900; }
+.tile2048[data-v="2"] { background: #b9d8d5; color: #18333a; }
+.tile2048[data-v="4"] { background: #91c7c7; color: #18333a; }
+.tile2048[data-v="8"] { background: #64b7ba; color: #102c32; }
+.tile2048[data-v="16"] { background: #4e9ec4; color: #fff; }
+.tile2048[data-v="32"] { background: #397fc1; color: #fff; }
+.tile2048[data-v="64"] { background: #4265b2; color: #fff; }
+.tile2048[data-v="128"] { background: #8066c5; color: #fff; }
+.tile2048[data-v="256"] { background: #9b63c2; color: #fff; }
+.tile2048[data-v="512"] { background: #bd66b6; color: #fff; }
+.tile2048[data-v="1024"] { background: #d46b9c; color: #fff; }
+.tile2048[data-v="2048"] { background: #e9a34e; color: #33200c; }
+
+.memory-info { display: flex; justify-content: center; flex-wrap: wrap; gap: 18px; margin: 12px 0 18px; font-size: 14px; }
+.memory-levels { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; margin: 12px 0 18px; }
+.memory-levels .btn { padding: 9px 14px; }
+.memory-board { width: min(100%, 460px); margin: auto; display: grid; grid-template-columns: repeat(4, 1fr); gap: 9px; }
+.memory-board.level-6 { grid-template-columns: repeat(6, 1fr); gap: 7px; }
+.memory-board.level-8 { grid-template-columns: repeat(8, 1fr); gap: 5px; }
+.memory-card { aspect-ratio: 1; min-width: 0; border: 1px solid var(--line); border-radius: 14px; background: rgba(255, 255, 255, .09); color: #fff; font-size: clamp(20px, 6vw, 35px); font-weight: 800; cursor: pointer; transition: background .2s, transform .2s; padding: 0; }
+.memory-board.level-6 .memory-card { border-radius: 10px; font-size: clamp(15px, 4vw, 25px); }
+.memory-board.level-8 .memory-card { border-radius: 7px; font-size: clamp(12px, 3vw, 19px); }
+.memory-card.flipped { background: linear-gradient(135deg, #7054bd, #42cdbb); transform: scale(.97); }
+.memory-card.matched { background: rgba(60, 200, 150, .25); border-color: #54d6a0; cursor: default; }
+.memory-card:disabled { opacity: 1; }
+
+#dodgeCanvas { width: min(100%, 500px); aspect-ratio: 1.5; }
+.dodge-controls { display: flex; justify-content: center; gap: 12px; margin: 14px auto; }
+.dodge-controls .control-btn { width: 76px; }
+#flappyCanvas { width: min(100%, 480px); aspect-ratio: 1.6; }
+.game-stats { display: flex; justify-content: center; gap: 24px; flex-wrap: wrap; margin: 10px 0; }
+
+.tetris-layout { display: flex; justify-content: center; align-items: flex-start; gap: 18px; flex-wrap: wrap; margin-bottom: 0; }
+#tetrisCanvas { width: min(100%, 260px); aspect-ratio: 10/15; margin: 0; }
+.tetris-next-wrap { text-align: center; }
+.tetris-next { width: 100px; height: 100px; border: 1px solid var(--line); border-radius: 12px; background: rgba(0, 0, 0, .16); margin: 0 auto; }
+.tetris-controls { max-width: 320px; margin: 10px auto 8px; }
+.tetris-stats { display: flex; justify-content: center; flex-wrap: wrap; gap: 18px; margin: 8px auto 4px; font-size: 14px; }
+.tetris-stats b { color: var(--accent); font-weight: 900; }
+.tetris-pause { margin-top: 8px; }
+.tetris-newgame { margin-top: 10px; }
+
+#doodleCanvas { width: min(100%, 340px); aspect-ratio: 3/5; }
+
+#tttBoard { width: min(100%, 340px); aspect-ratio: 1; display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; margin: 16px auto; }
+.ttt-cell { aspect-ratio: 1; border: 1px solid var(--line); border-radius: 14px; background: rgba(255, 255, 255, .09); color: var(--text); font-size: clamp(30px, 10vw, 56px); font-weight: 900; cursor: pointer; display: grid; place-items: center; transition: background .2s; }
+.ttt-cell:hover:not(:disabled) { background: rgba(255, 255, 255, .16); }
+.ttt-cell.x { color: var(--accent); }
+.ttt-cell.o { color: var(--accent2); }
+.ttt-cell.win { background: rgba(60, 200, 150, .25); border-color: #54d6a0; }
+.ttt-levels { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
+
+#pongCanvas { width: min(100%, 560px); aspect-ratio: 1.5; }
+.pong-controls { display: flex; justify-content: center; gap: 12px; margin: 14px auto; }
+.pong-controls .control-btn { width: 76px; }
+#breakoutCanvas { width: min(100%, 560px); aspect-ratio: 1.5; cursor: pointer; }
+.breakout-controls { display: flex; justify-content: center; gap: 12px; margin: 14px auto; }
+.breakout-controls .control-btn { width: 76px; }
+
+/* --- XP / LEVELS --- */
+.profile-xp {
+    margin: 10px 0 16px;
+    padding: 12px 14px;
+    background: rgba(0, 0, 0, .13);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+}
+.profile-xp-top {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    color: var(--muted);
+    margin-bottom: 8px;
+    font-weight: 700;
+}
+.profile-xp-top span:first-child { color: var(--accent); font-size: 13px; }
+.profile-xp-bar {
+    width: 100%;
+    height: 10px;
+    background: rgba(255, 255, 255, .08);
+    border-radius: 99px;
+    overflow: hidden;
+}
+#xpBarFill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    border-radius: 99px;
+    transition: width .3s ease;
+    box-shadow: 0 0 10px rgba(85, 214, 194, .5);
+}
+
+.profile-top { display: flex; align-items: center; gap: 16px; margin-bottom: 12px; }
+.profile-avatar { width: 66px; height: 66px; flex: 0 0 66px; border-radius: 50%; display: grid; place-items: center; background: linear-gradient(135deg, var(--accent), var(--accent2)); color: #071321; font-size: 32px; font-weight: 900; overflow: hidden; }
+.profile-name { font-size: 23px; font-weight: 900; overflow-wrap: anywhere; line-height: 1.2; }
+.profile-subtitle { color: var(--muted); font-size: 13px; margin-top: 5px; min-height: 16px; }
+.profile-edit { display: flex; gap: 8px; flex-wrap: wrap; margin: 10px 0; }
+.profile-edit input { flex: 1; min-width: 160px; background: var(--panel); color: var(--text); border: 1px solid var(--line); border-radius: 11px; padding: 12px; }
+.profile-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 18px 0; }
+.stat-box { background: rgba(0, 0, 0, .13); border: 1px solid var(--line); border-radius: 14px; padding: 16px; text-align: center; }
+.stat-number { display: block; font-size: 27px; font-weight: 900; color: var(--accent); }
+.stat-label { color: var(--muted); font-size: 12px; margin-top: 4px; }
+
+.records-list { display: grid; gap: 8px; margin-top: 12px; }
+.record-row { display: flex; justify-content: space-between; gap: 10px; padding: 11px 13px; background: rgba(0, 0, 0, .12); border: 1px solid var(--line); border-radius: 11px; }
+.record-row span:last-child { color: var(--accent); font-weight: 900; }
+.empty-records { color: var(--muted); font-size: 14px; }
+
+.modal { display: none; position: fixed; inset: 0; z-index: 20; background: rgba(0, 0, 0, .7); align-items: center; justify-content: center; padding: 18px; overflow-y: auto; animation: fadeIn .25s ease; }
+.modal[style*="flex"] { display: flex; }
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+.modal-content { width: min(450px, 100%); max-height: min(90vh, 700px); overflow-y: auto; background: var(--panel); border: 1px solid var(--line); border-radius: 20px; padding: 25px; box-shadow: var(--shadow); animation: popIn .3s cubic-bezier(.34, 1.56, .64, 1); }
+@keyframes popIn { from { opacity: 0; transform: scale(.92) translateY(20px); } to { opacity: 1; transform: scale(1) translateY(0); } }
+.modal-content h2 { margin-top: 0; }
+.modal-content p, .modal-content li { color: var(--muted); line-height: 1.6; }
+
+.footer { text-align: center; padding: 25px 10px 30px; color: var(--muted); font-size: 12px; border-top: 1px solid var(--line); margin-top: 15px; }
+
+.categories-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 18px; margin: 25px 0; }
+.category-card { aspect-ratio: 1/1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; background: var(--card); border: 1px solid var(--line); border-radius: 22px; color: var(--text); cursor: pointer; box-shadow: var(--shadow); transition: transform .25s, border-color .25s, box-shadow .25s; padding: 16px; animation: catIn .45s cubic-bezier(.34, 1.56, .64, 1) backwards; }
+.category-card:nth-child(1) { animation-delay: .05s; }
+.category-card:nth-child(2) { animation-delay: .15s; }
+.category-card:nth-child(3) { animation-delay: .25s; }
+.category-card:nth-child(4) { animation-delay: .35s; }
+@keyframes catIn { from { opacity: 0; transform: scale(.85) translateY(20px); } to { opacity: 1; transform: scale(1) translateY(0); } }
+.category-card:hover { transform: translateY(-6px) scale(1.02); border-color: var(--accent); box-shadow: 0 20px 50px rgba(0, 0, 0, .35), 0 0 30px rgba(85, 214, 194, .25); }
+.category-emoji { font-size: 44px; transition: transform .3s; }
+.category-card:hover .category-emoji { transform: scale(1.15) rotate(-5deg); }
+.category-title { font-size: 18px; font-weight: 900; }
+.category-sub { font-size: 12px; color: var(--muted); }
+
+.category-header { display: flex; align-items: center; gap: 12px; margin: 15px 0 5px; flex-wrap: wrap; }
+.category-header h2 { margin: 0; font-size: 22px; }
+.games-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 17px; padding: 17px 0 0; }
+.games-grid.animate-in .stagger-item { animation: cardIn .4s cubic-bezier(.34, 1.56, .64, 1) backwards; }
+@keyframes cardIn { from { opacity: 0; transform: translateY(30px) scale(.95); } to { opacity: 1; transform: translateY(0) scale(1); } }
+
+.profile-volume { margin: 14px 0 22px; padding: 14px; background: rgba(0, 0, 0, .12); border: 1px solid var(--line); border-radius: 14px; }
+.profile-volume label { display: flex; justify-content: space-between; align-items: center; font-size: 13px; color: var(--muted); margin-bottom: 10px; gap: 10px; }
+.profile-volume label b { color: var(--accent); font-size: 14px; }
+.profile-volume input[type=range] { width: 100%; accent-color: var(--accent); cursor: pointer; }
+
+.profile-io { display: flex; gap: 8px; flex-wrap: wrap; margin: 0 0 10px; }
+.profile-io .btn { flex: 1; min-width: 140px; padding: 10px 12px; font-size: 14px; }
+.profile-json { width: 100%; min-height: 80px; margin: 0 0 22px; background: var(--panel); color: var(--text); border: 1px solid var(--line); border-radius: 12px; padding: 10px; font-family: monospace; font-size: 12px; resize: vertical; }
+.profile-reset { margin-top: 20px; padding-top: 18px; border-top: 1px solid var(--line); }
+.profile-reset .btn { width: 100%; }
+
+.toggle-row { display: flex; justify-content: space-between; align-items: center; padding: 12px 16px; background: rgba(0, 0, 0, .12); border: 1px solid var(--line); border-radius: 14px; margin-bottom: 14px; }
+.toggle-label { font-size: 14px; font-weight: 700; }
+.toggle-desc { font-size: 11px; color: var(--muted); margin-top: 2px; }
+.switch { position: relative; display: inline-block; width: 46px; height: 26px; flex-shrink: 0; }
+.switch input { opacity: 0; width: 0; height: 0; }
+.slider { position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0; background-color: var(--line); transition: .4s; border-radius: 26px; }
+.slider:before { position: absolute; content: ""; height: 20px; width: 20px; left: 3px; bottom: 3px; background-color: white; transition: .4s; border-radius: 50%; }
+input:checked + .slider { background-color: var(--accent); }
+input:checked + .slider:before { transform: translateX(20px); }
+
+.cards-table { width: min(100%, 760px); margin: 18px auto; padding: 18px; border-radius: 20px; background: radial-gradient(ellipse at 50% 0%, rgba(85, 214, 194, .12), transparent 60%), rgba(0, 0, 0, .2); border: 1px solid var(--line); position: relative; }
+.cards-table .pot { text-align: center; font-size: 15px; color: var(--muted); margin-bottom: 10px; }
+.cards-table .pot b { color: #f4d35e; font-size: 20px; }
+
+.seat-row { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; margin: 8px 0; flex-wrap: wrap; }
+.seat { flex: 1 1 0; min-width: 120px; background: rgba(0, 0, 0, .18); border: 1px solid var(--line); border-radius: 14px; padding: 10px; text-align: center; transition: border-color .2s, box-shadow .2s; }
+.seat.active { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent) inset; }
+.seat.folded { opacity: .45; }
+.seat-name { font-size: 12px; font-weight: 800; color: var(--muted); margin-bottom: 4px; }
+.seat-stack { font-size: 13px; font-weight: 900; color: #f4d35e; }
+.seat-bet { font-size: 11px; color: var(--accent); margin-top: 2px; min-height: 14px; }
+.seat-cards { display: flex; justify-content: center; gap: 3px; margin-top: 6px; min-height: 52px; }
+
+.playing-card { width: 38px; height: 52px; border-radius: 6px; background: #fff; color: #111; display: flex; flex-direction: column; align-items: center; justify-content: center; font-weight: 900; font-size: 13px; box-shadow: 0 2px 6px rgba(0, 0, 0, .35); position: relative; user-select: none; }
+.playing-card.red { color: #d63c3c; }
+.playing-card.hidden { background: linear-gradient(135deg, #2b4b6f, #1a2d44); color: transparent; border: 1px solid rgba(255, 255, 255, .15); }
+.playing-card.hidden::after { content: "?"; color: rgba(255, 255, 255, .4); font-size: 20px; }
+.playing-card .rank { font-size: 14px; line-height: 1; }
+.playing-card .suit { font-size: 14px; line-height: 1; }
+.playing-card.small { width: 30px; height: 42px; font-size: 11px; }
+.playing-card.small .rank, .playing-card.small .suit { font-size: 12px; }
+
+.community { display: flex; justify-content: center; gap: 6px; margin: 14px 0; min-height: 56px; flex-wrap: wrap; }
+.action-bar { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; margin: 14px 0 4px; }
+.action-bar .btn { min-width: 90px; }
+.hand-label { text-align: center; color: var(--accent); font-weight: 900; font-size: 15px; min-height: 20px; margin-top: 8px; }
+
+.toast { position: fixed; top: 20px; left: 50%; z-index: 50; display: flex; align-items: center; gap: 10px; background: linear-gradient(135deg, rgba(85, 214, 194, .95), rgba(93, 169, 255, .95)); color: #071321; padding: 12px 16px; border-radius: 14px; font-weight: 800; font-size: 14px; box-shadow: 0 10px 30px rgba(0, 0, 0, .4); transform: translate(-50%, -200%); transition: transform .35s cubic-bezier(.34, 1.56, .64, 1); pointer-events: none; max-width: 90vw; width: max-content; text-align: center; }
+.toast.show { transform: translate(-50%, 0); }
+.toast .toast-emoji { font-size: 22px; flex-shrink: 0; }
+.toast .toast-text { display: flex; flex-direction: column; gap: 2px; line-height: 1.2; }
+.toast .toast-text small { font-weight: 600; font-size: 11px; opacity: .8; }
+
+.avatar-frame-0 { border: 3px solid var(--line); }
+.avatar-frame-1 { border: 3px solid #55d6c2; box-shadow: 0 0 8px #55d6c2; }
+.avatar-frame-2 { border: 3px solid #ff647c; box-shadow: 0 0 8px #ff647c; }
+.avatar-frame-3 { border: 3px solid #f4d35e; box-shadow: 0 0 8px #f4d35e; }
+.avatar-frame-4 { border: 3px solid #a78bfa; box-shadow: 0 0 8px #a78bfa; }
+.avatar-frame-5 { border: 3px solid transparent; background: linear-gradient(#071321, #071321) padding-box, linear-gradient(45deg, #ff00ff, #00ffff) border-box; box-shadow: 0 0 10px #ff00ff; }
+.avatar-frame-6 { border: 3px dashed #70d68a; box-shadow: 0 0 8px #70d68a; }
+.avatar-frame-7 { border: 3px double #ee964b; box-shadow: 0 0 6px #ee964b; }
+.avatar-frame-8 { border: 3px dotted #5da9ff; box-shadow: 0 0 8px #5da9ff; }
+.avatar-frame-9 { border: 3px solid #fff; box-shadow: 0 0 0 2px #071321, 0 0 12px rgba(255, 255, 255, .6); }
+.avatar-frame-10 { border: 3px solid #ffdb70; background: linear-gradient(#071321, #071321) padding-box, repeating-linear-gradient(45deg, #ffdb70, #ffdb70 5px, #ff647c 5px, #ff647c 10px) border-box; }
+.avatar-frame-11 { border: 3px solid #ffdb70; box-shadow: 0 0 15px #ffdb70, inset 0 0 10px #ffdb70; background: linear-gradient(135deg, #071321 40%, #1a1505 100%); color: #ffdb70 !important; font-weight: 900; letter-spacing: -1px; }
+.avatar-frame-12 { border: 3px solid transparent; background: linear-gradient(#071321, #071321) padding-box, linear-gradient(135deg, #f4d35e, #ee964b, #ff647c) border-box; box-shadow: 0 0 12px #f4d35e; }
+
+.profile-avatar { background: var(--avatar-bg, linear-gradient(135deg, var(--accent), var(--accent2))); }
+
+.avatar-bg-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(56px, 1fr)); gap: 10px; margin: 12px 0 22px; }
+.avatar-bg-choice { width: 100%; aspect-ratio: 1; border-radius: 14px; border: 2px solid var(--line); background: transparent; cursor: pointer; padding: 0; position: relative; overflow: hidden; transition: transform .15s, border-color .15s, box-shadow .15s; }
+.avatar-bg-choice:hover { transform: scale(1.05); }
+.avatar-bg-choice.selected { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent), 0 0 14px rgba(85, 214, 194, .6); transform: scale(1.06); }
+.avatar-bg-choice span { position: absolute; inset: 0; display: grid; place-items: center; font-size: 20px; font-weight: 900; color: #fff; text-shadow: 0 1px 3px rgba(0, 0, 0, .6); }
+.avatar-bg-choice.auto span { background: linear-gradient(135deg, var(--accent), var(--accent2)); color: #071321; text-shadow: none; }
+
+.bg-grad-1 { background: linear-gradient(135deg, #55d6c2, #5da9ff); }
+.bg-grad-2 { background: linear-gradient(135deg, #a78bfa, #ff647c); }
+.bg-grad-3 { background: linear-gradient(135deg, #f4d35e, #ee964b); }
+.bg-grad-4 { background: linear-gradient(135deg, #70d68a, #43d9d0); }
+.bg-grad-5 { background: linear-gradient(135deg, #1a2d44, #2b4b6f); }
+.bg-pat-1 { background: radial-gradient(circle, #ffffff33 2px, transparent 2px) 0 0 / 12px 12px, linear-gradient(135deg, #071321, #1a2d44); }
+.bg-pat-2 { background: repeating-linear-gradient(45deg, #55d6c2, #55d6c2 6px, #5da9ff 6px, #5da9ff 12px); }
+.bg-pat-3 { background: radial-gradient(circle at 30% 30%, #a78bfa55, transparent 60%), radial-gradient(circle at 70% 70%, #ff647c55, transparent 60%), #071321; }
+
+.avatar-pick-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; margin: 15px 0 25px 0; }
+.avatar-frame-preview { width: 60px; height: 60px; border-radius: 50%; display: grid; place-items: center; font-size: 28px; background: var(--panel); margin: auto; transition: transform .15s, box-shadow .15s; }
+
+.avatar-choice.selected, .avatar-frame-preview.selected {
+  border: 2px solid var(--accent) !important;
+  box-shadow: 0 0 0 2px var(--accent), 0 0 14px rgba(85, 214, 194, .6) !important;
+  transform: scale(1.08);
+}
+
+.profile-title {
+  display: inline-block;
+  margin-top: 4px;
+  padding: 2px 10px;
+  background: linear-gradient(135deg, rgba(255, 219, 112, .2), rgba(255, 100, 124, .2));
+  border: 1px solid #ffdb70;
+  border-radius: 12px;
+  font-size: 10px;
+  font-weight: 900;
+  color: #ffdb70;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  box-shadow: 0 0 8px rgba(255, 219, 112, .4);
+}
+
+.tree-box { margin: 12px 0 22px; }
+.tree-preview { container-type: inline-size; position: relative; width: min(100%, 260px); aspect-ratio: 3/4; margin: 0 auto 12px; background: linear-gradient(#10243d, #1b3a5c); border-radius: 14px; overflow: hidden; border: 1px solid var(--line); display: none; }
+.tree-preview > svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.tree-preview .it { position: absolute; transform: translate(-50%, -50%); width: max-content; font-size: calc(8cqw * var(--s)); line-height: 1; white-space: nowrap; }
+.tree-empty { text-align: center; color: var(--muted); font-size: 14px; margin-bottom: 12px; }
+
+#loadingScreen { position: fixed; inset: 0; z-index: 9999; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 22px; background: radial-gradient(ellipse at 50% 0%, color-mix(in srgb, var(--accent2) 40%, transparent) 0%, transparent 65%), var(--bg); color: var(--text); transition: opacity .5s ease, visibility .5s ease; }
+#loadingScreen.done { opacity: 0; visibility: hidden; pointer-events: none; }
+.loading-logo { font-size: clamp(34px, 9vw, 58px); font-weight: 900; letter-spacing: 2px; text-align: center; animation: logoPulse 1.6s ease-in-out infinite; }
+.loading-logo span { color: var(--accent); }
+@keyframes logoPulse { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.04); opacity: .9; } }
+.loading-tagline { color: var(--muted); font-size: 12px; letter-spacing: 4px; font-weight: 800; text-transform: uppercase; margin-top: -12px; }
+.loading-bar-wrap { width: min(320px, 80vw); height: 8px; background: var(--line); border-radius: 99px; overflow: hidden; border: 1px solid var(--line); }
+#loadingBar { height: 100%; width: 0%; border-radius: 99px; background: linear-gradient(90deg, var(--accent), var(--accent2)); box-shadow: 0 0 12px color-mix(in srgb, var(--accent) 50%, transparent); transition: width .12s linear; will-change: width; }
+.loading-percent { color: var(--accent); font-weight: 900; font-size: 14px; letter-spacing: 2px; min-height: 18px; }
+.loading-stage { color: var(--muted); font-size: 13px; font-weight: 700; min-height: 18px; text-align: center; }
+.loading-meme { color: var(--muted); font-size: 12px; font-style: italic; opacity: .75; min-height: 16px; text-align: center; }
+/* Иконка сначала по центру, потом плавно уходит наверх, а под ней появляется загрузка */
+#loadingScreen .loading-icon { position: absolute; left: 50%; top: 50%; width: 120px; height: 120px; border-radius: 26px; transform: translate(-50%, -50%); box-shadow: 0 10px 40px rgba(0, 0, 0, .45); transition: top .8s cubic-bezier(.6, 0, .2, 1), transform .8s cubic-bezier(.6, 0, .2, 1); animation: loadingIconIn .5s ease both; }
+#loadingScreen.shown .loading-icon { top: max(72px, calc(env(safe-area-inset-top, 0px) + 56px)); transform: translate(-50%, 0); animation: none; }
+#loadingScreen .loading-rest { position: absolute; left: 0; right: 0; top: calc(50% + 80px); display: flex; flex-direction: column; align-items: center; gap: 22px; padding: 0 16px; opacity: 0; transform: translateY(16px); transition: opacity .5s ease, transform .5s ease; }
+#loadingScreen.shown .loading-rest { opacity: 1; transform: none; }
+@keyframes loadingIconIn { from { opacity: 0; transform: translate(-50%, -50%) scale(.7); } to { opacity: 1; transform: translate(-50%, -50%) scale(1); } }
+@media (prefers-reduced-motion: reduce) { #loadingScreen .loading-icon, #loadingScreen .loading-rest { transition: none; animation: none; } }
+
+#onboarding { position: fixed; inset: 0; z-index: 9000; display: none; pointer-events: none; }
+#onboarding.show { display: block; }
+#onboardingBackdrop { position: fixed; inset: 0; background: rgba(0, 0, 0, .65); pointer-events: auto; animation: fadeIn .3s ease; z-index: 9000; }
+.onb-highlight { position: relative; z-index: 9001 !important; box-shadow: 0 0 0 4px var(--accent), 0 0 30px 8px rgba(85, 214, 194, .6) !important; border-radius: 16px !important; transition: box-shadow .3s; }
+#onbPopup { position: fixed; z-index: 9002; width: min(320px, 90vw); background: var(--panel); color: var(--text); border: 1px solid var(--accent); border-radius: 18px; padding: 20px 20px 16px; box-shadow: 0 20px 50px rgba(0, 0, 0, .6); pointer-events: auto; animation: popIn .35s cubic-bezier(.34, 1.56, .64, 1); }
+#onbPopup h3 { margin: 0 0 8px; font-size: 18px; color: var(--accent); }
+#onbPopup p { margin: 0 0 16px; color: var(--muted); font-size: 14px; line-height: 1.5; }
+.onb-step-label { font-size: 11px; color: var(--muted); letter-spacing: 2px; font-weight: 800; margin-bottom: 6px; }
+.onb-actions { display: flex; gap: 8px; }
+.onb-actions .btn { flex: 1; padding: 10px 14px; font-size: 14px; }
+.onb-actions .btn.skip { background: transparent; color: var(--muted); border: 1px solid var(--line); }
+
+.share-btn { width: 38px; height: 38px; border-radius: 10px; border: 1px solid var(--line); background: var(--panel); color: var(--text); display: grid; place-items: center; cursor: pointer; font-size: 17px; padding: 0; transition: background .2s, border-color .2s; }
+.share-btn:hover { background: rgba(255, 255, 255, .08); border-color: var(--accent); color: var(--accent); }
+.share-btn.hidden { display: none; }
+
+.shop-item { background: rgba(0, 0, 0, .15); border: 1px solid var(--line); border-radius: 16px; padding: 14px; text-align: center; transition: transform .2s, border-color .2s; }
+.shop-item:hover { transform: translateY(-3px); border-color: var(--accent); }
+.shop-item .shop-emoji { font-size: 32px; margin-bottom: 8px; }
+.shop-item .shop-name { font-weight: 900; font-size: 13px; margin-bottom: 4px; }
+.shop-item .shop-desc { color: var(--muted); font-size: 11px; margin-bottom: 10px; min-height: 28px; }
+.shop-item .shop-price { color: #f4d35e; font-weight: 900; font-size: 14px; }
+.shop-item.owned { border-color: var(--accent); background: rgba(85, 214, 194, .08); }
+
+.setting-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 12px 0; border-bottom: 1px solid rgba(255, 255, 255, .07); }
+.setting-info { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.setting-info label { font-size: 12px; letter-spacing: 3px; }
+.setting-info span { color: var(--muted); font-size: 10px; letter-spacing: 1px; }
+.setting-control { display: flex; align-items: center; gap: 12px; flex-shrink: 0; }
+
+/* === БАННЕР ПРОФИЛЯ === */
+.profile-banner {
+    position: relative;
+    height: 110px;
+    border-radius: 16px;
+    margin: -4px -4px 12px;
+    overflow: hidden;
+    background: linear-gradient(135deg, #1a2d44, #2b4b6f);
+    background-size: cover;
+    background-position: center;
+}
+.profile-banner::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom, transparent 40%, rgba(7,19,33,.75));
+}
+.profile-banner.banner-1 { background-image: linear-gradient(135deg,#55d6c2,#5da9ff); }
+.profile-banner.banner-2 { background-image: linear-gradient(135deg,#a78bfa,#ff647c); }
+.profile-banner.banner-3 { background-image: linear-gradient(135deg,#f4d35e,#ee964b); }
+.profile-banner.banner-4 { background-image: radial-gradient(circle at 30% 30%,#a78bfa55,transparent 60%),radial-gradient(circle at 70% 70%,#ff647c55,transparent 60%),#071321; }
+.profile-banner.banner-5 { background-image: repeating-linear-gradient(45deg,#55d6c2,#55d6c2 10px,#5da9ff 10px,#5da9ff 20px); }
+.profile-banner.custom { background-size: cover; background-position: center; }
+
+/* === НОВЫЕ ИГРЫ (Блэкджек, Вордли, Шашки) === */
+.bj-table {
+    max-width: 640px;
+    margin: 14px auto;
+    padding: 16px;
+    border-radius: 18px;
+    background: radial-gradient(ellipse at 50% 0%, rgba(85, 214, 194, .12), transparent 60%), rgba(0, 0, 0, .22);
+    border: 1px solid var(--line);
+}
+.bj-row { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; margin: 10px 0; min-height: 56px; }
+.bj-label { text-align: center; font-size: 12px; color: var(--muted); margin-top: 4px; }
+.bj-actions { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+
+.wordle-grid {
+    display: grid;
+    gap: 6px;
+    margin: 16px auto;
+    width: min(100%, 320px);
+}
+.wordle-row { display: grid; grid-template-columns: repeat(var(--len, 5), 1fr); gap: 6px; }
+.wordle-cell {
+    aspect-ratio: 1;
+    border: 2px solid var(--line);
+    border-radius: 8px;
+    display: grid;
+    place-items: center;
+    font-weight: 900;
+    font-size: clamp(16px, 4.5vw, 24px);
+    text-transform: uppercase;
+    background: rgba(255, 255, 255, .05);
+    color: var(--text);
+    transition: background .2s, border-color .2s, transform .15s;
+}
+.wordle-cell.correct { background: #2e9e6b; border-color: #2e9e6b; color: #fff; }
+.wordle-cell.present { background: #c9a227; border-color: #c9a227; color: #fff; }
+.wordle-cell.absent  { background: rgba(120, 120, 120, .35); border-color: rgba(120, 120, 120, .35); color: #fff; }
+.wordle-keyboard {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin: 14px auto;
+    width: 100%;
+    max-width: 100%;
+    padding: 0 4px;
+}
+.wordle-keyboard-row {
+    display: flex;
+    justify-content: center;
+    gap: 4px;
+    width: 100%;
+}
+.wordle-key {
+    flex: 1 1 0;
+    min-width: 0;
+    max-width: 40px;
+    height: 42px;
+    padding: 0;
+    border-radius: 8px;
+    border: 1px solid var(--line);
+    background: var(--panel);
+    color: var(--text);
+    font-weight: 800;
+    font-size: clamp(11px, 3.2vw, 14px);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* === ШАШКИ (новые) === */
+.checkers-board {
+    width: min(100%, 400px);
+    aspect-ratio: 1;
+    display: grid;
+    grid-template-columns: repeat(8, 1fr);
+    margin: 16px auto;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 2px solid var(--line);
+    position: relative;
+    user-select: none;
+    -webkit-user-select: none;
+    touch-action: manipulation;
+}
+.checkers-cell {
+    position: relative;
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    user-select: none;
+    transition: background .15s ease;
+}
+.checkers-cell.light { background: #e8d6b0; }
+.checkers-cell.dark  { background: #6b4a2b; }
+
+/* Доступный ход */
+.checkers-cell.move-hint {
+    box-shadow: inset 0 0 0 3px #4ade80, inset 0 0 14px rgba(74, 222, 128, .7);
+    background-color: rgba(74, 222, 128, .12) !important;
+}
+.checkers-hint {
+    position: absolute;
+    width: 24%;
+    height: 24%;
+    border-radius: 50%;
+    background: #4ade80;
+    box-shadow: 0 0 10px #4ade80, 0 0 4px #fff;
+    pointer-events: none;
+    animation: checkersHintPulse 1.1s ease-in-out infinite;
+}
+@keyframes checkersHintPulse {
+    0%, 100% { transform: scale(1); opacity: .9; }
+    50% { transform: scale(1.25); opacity: .6; }
+}
+
+/* Выбранная фигура */
+.checkers-cell.selected {
+    box-shadow: inset 0 0 0 3px #facc15, inset 0 0 14px rgba(250, 204, 21, .6);
+}
+/* Фигура, которую можно выбрать */
+.checkers-cell.pickable .checkers-piece {
+    box-shadow: 0 0 0 2px rgba(255, 255, 255, .35), 0 4px 10px rgba(0, 0, 0, .5);
+}
+
+.checkers-piece {
+    width: 72%;
+    height: 72%;
+    border-radius: 50%;
+    position: relative;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, .55), inset 0 -3px 6px rgba(0, 0, 0, .35), inset 0 3px 6px rgba(255, 255, 255, .25);
+    transition: transform .15s ease;
+}
+.checkers-piece.white {
+    background: radial-gradient(circle at 35% 30%, #ffffff 0%, #e5e5e5 45%, #b8b8b8 100%);
+    border: 2px solid #ffffff;
+}
+.checkers-piece.black {
+    background: radial-gradient(circle at 35% 30%, #4a4a55 0%, #22222a 45%, #0a0a0e 100%);
+    border: 2px solid #3a3a44;
+}
+.checkers-piece.king {
+    box-shadow: 0 0 0 3px #facc15, 0 0 14px rgba(250, 204, 21, .75), 0 4px 10px rgba(0, 0, 0, .55);
+}
+.checkers-piece.king::after {
+    content: '♛';
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 60%;
+    color: #facc15;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, .8);
+    pointer-events: none;
+}
+.checkers-piece.black.king::after { color: #fde047; }
+
+@media(max-width:600px) {
+  .games-grid { grid-template-columns: 1fr; }
+  .hero { padding: 42px 8px 30px; }
+  .hero p { font-size: 14px; }
+  .gamehead h2 { font-size: 19px; }
+  .card { padding: 19px; }
+  .profile-stats { grid-template-columns: 1fr 1fr; }
+  .categories-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  .playing-card { width: 32px; height: 44px; font-size: 11px; }
+  .playing-card .rank, .playing-card .suit { font-size: 12px; }
+  .seat { min-width: 100px; }
+  .toast { top: 10px; max-width: 95vw; padding: 10px 12px; font-size: 13px; }
+  .share-btn { width: 34px; height: 34px; font-size: 15px; }
+  .avatar-bg-grid { grid-template-columns: repeat(3, 1fr); }
+}
+
+@media(max-width:380px) {
+  .memory-board { gap: 6px; }
+  .memory-card { border-radius: 10px; }
+  .memory-board.level-8 { gap: 3px; }
+  .category-emoji { font-size: 36px; }
+  .category-title { font-size: 15px; }
+  .playing-card { width: 28px; height: 38px; font-size: 10px; }
+}
+
+body.glass .header-actions,
+body.glass .modal-content,
+body.glass .toast {
+    background: rgba(255,255,255,.08) !important;
+    border: 1px solid rgba(255,255,255,.18) !important;
+    backdrop-filter: blur(8px) !important;
+    -webkit-backdrop-filter: blur(8px) !important;
+    box-shadow: 0 8px 32px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.28) !important;
+}
+body.glass .card,
+body.glass .shop-item,
+body.glass .category-card,
+body.glass .seat,
+body.glass .cards-table,
+body.glass .bj-table,
+body.glass .wordle-cell,
+body.glass .checkers-cell {
+    background-color: rgba(255,255,255,.08) !important;
+    border: 1px solid rgba(255,255,255,.18) !important;
+    box-shadow: 0 8px 32px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.28) !important;
+}
+body.glass .btn,
+body.glass .icon-btn,
+body.glass .control-btn,
+body.glass .coin-badge {
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.25), 0 4px 14px rgba(0,0,0,.25);
+}
+body.glass .controls {
+    display: flex;
+    gap: 8px;
+    flex-wrap: nowrap;
+}
+body.glass .controls .btn,
+body.glass .controls .control-btn {
+    flex: 1 1 0;
+    min-width: 0;
+    width: auto;
+    text-align: center;
+    padding-left: 8px;
+    padding-right: 8px;
+}
+body.glass .bj-actions,
+body.glass .action-bar,
+body.glass .profile-io,
+body.glass .memory-levels,
+body.glass .ttt-levels,
+body.glass .pong-controls,
+body.glass .breakout-controls,
+body.glass .dodge-controls {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+body.glass .bj-actions .btn,
+body.glass .action-bar .btn,
+body.glass .profile-io .btn,
+body.glass .memory-levels .btn,
+body.glass .ttt-levels .btn,
+body.glass .pong-controls .control-btn,
+body.glass .breakout-controls .control-btn,
+body.glass .dodge-controls .control-btn {
+    flex: 1 1 0;
+    min-width: 0;
+    width: auto;
+}
+body.glass .modal-content {
+    border-radius: 24px !important;
+}
+body.glass .toast {
+    background: rgba(20,20,30,.65) !important;
+    color: #fff !important;
+}
+body[data-theme="light"].glass .card,
+body[data-theme="light"].glass .header-actions,
+body[data-theme="light"].glass .modal-content {
+    background: var(--card) !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+}
+
+/* ============================================================
+   ЗАПРЕТ ВЫДЕЛЕНИЯ ТЕКСТА ПРИ ТАПАХ/КЛИКАХ
+   ============================================================ */
+body,
+button,
+a,
+#stage,
+.it,
+header,
+.bar,
+.gamehead,
+.hand-label,
+.bj-label,
+.bj-row,
+.checkers-cell,
+.wordle-cell,
+.wordle-key,
+.category-card,
+.card,
+.modal-content,
+.toast {
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
+    -webkit-touch-callout: none;
+}
+
+/* Разрешаем выделение/копирование в полях ввода и текстовых областях */
+input,
+textarea,
+select {
+    -webkit-user-select: text;
+    -moz-user-select: text;
+    -ms-user-select: text;
+    user-select: text;
+    -webkit-touch-callout: default;
+}
+
+#accChoice { display: flex; flex-direction: column; gap: 10px; }
+#accChoice .btn, #accForm .btn { width: 100%; }
+#accForm input { width: 100%; margin-bottom: 8px; background: var(--panel); color: var(--text); border: 1px solid var(--line); border-radius: 11px; padding: 12px; }
+
+/* === Сугробы: одна общая «шапка» над верхним краем, без перекрытия текста и иконок === */
+body.nytheme-off .category-card,
+body.nytheme-off .btn,
+body.nytheme-off #nyCountdown,
+body.nytheme-off #nyStreak {
+    position: relative;
+}
+body.nytheme-off .category-card::before,
+body.nytheme-off .btn::before,
+body.nytheme-off #nyCountdown::before,
+body.nytheme-off #nyStreak::before {
+    content: "";
+    position: absolute;
+    left: 6px;
+    right: 6px;
+    top: -12px;
+    height: 12px;
+    pointer-events: none;
+    z-index: 1;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 12' preserveAspectRatio='none'%3E%3Cpath d='M0 12 L0 8 C4 3 12 2 18 6 C22 1 34 0 40 5 C46 1 58 1 64 6 C70 2 82 2 88 6 C94 1 106 0 112 5 C118 1 130 2 136 6 C142 2 154 1 160 5 C166 1 178 2 184 6 C190 3 196 5 200 8 L200 12 Z' fill='%23ffffff'/%3E%3Cpath d='M0 12 L0 10 C10 7 20 8 30 10 C50 7 70 8 90 10 C110 7 130 8 150 10 C170 7 186 8 200 10 L200 12 Z' fill='%23d6e8fa'/%3E%3C/svg%3E");
+    background-size: 100% 100%;
+    background-repeat: no-repeat;
+    filter: drop-shadow(0 2px 2px rgba(110, 160, 215, .45));
+}
+
+/* Фоны игр: холст прозрачный, фон задаёт панель игры */
+#gamePanel[data-skin] canvas {
+    background-color: transparent !important;
+    background-image: var(--skin-field) !important;
+    background-size: var(--skin-size) !important;
+}
+
+/* Производительность: на телефонах облегчаем тени, но не отключаем Liquid Glass.
+   Размытие отключается только отдельным режимом body.perf. */
+@media (max-width: 600px), (prefers-reduced-motion: reduce) {
+    .card { box-shadow: 0 2px 8px rgba(0,0,0,.2) !important; }
+}
+
+/* Фон игры: текст окна светлый, чтобы читался на тёмном фоне */
+#gamePanel[data-skin] { color: #e8f1ff; }
+#gamePanel[data-skin] h2, #gamePanel[data-skin] p, #gamePanel[data-skin] div { color: inherit; }
+
+/* Светлая тема: шапка, таймер и всплывающие сообщения без тёмных плашек */
+html[data-theme="light"] header, body[data-theme="light"] header,
+html[data-theme="light"] #nyCountdown, body[data-theme="light"] #nyCountdown {
+    background: rgba(255,255,255,.72) !important;
+}
+html[data-theme="light"] .toast, body[data-theme="light"] .toast {
+    background: #ffffff !important;
+    color: #0b1420 !important;
+    border: 1px solid rgba(11,20,32,.12) !important;
+}
+
+/* Светлая тема: окна магазина, монет, награды и плашки без тёмных фонов */
+body[data-theme="light"] .modal { background: rgba(15,23,42,.35) !important; }
+body[data-theme="light"] .modal-content,
+body[data-theme="light"] #dailyModal > div,
+body[data-theme="light"] #coinsModal > div,
+body[data-theme="light"] #shopSubModal > div,
+body[data-theme="light"] #shopModal > div {
+    background: #ffffff !important; color: #0b1420 !important;
+    border: 1px solid rgba(11,20,32,.1) !important;
+}
+body[data-theme="light"] .shop-block {
+    background: #ffffff !important; color: #0b1420 !important;
+    border: 1px solid rgba(11,20,32,.12) !important;
+}
+body[data-theme="light"] #nyStreak { background: rgba(255,255,255,.7) !important; color: #0b1420 !important; }
+body[data-theme="light"] .dtile {
+    background: #eef3f9 !important; color: #0b1420 !important; border: 1px solid rgba(11,20,32,.12) !important;
+}
+body[data-theme="light"] .dtile.dtile-today { background: #d6ecff !important; }
+body[data-theme="light"] .dtile.dtile-missed { background: #f1f1f4 !important; }
+
+body[data-theme="light"] #dailyModal { background: rgba(15,23,42,.35) !important; }
+
+/* Светлая тема + «стекло»: окна монет, магазина и наград — сплошные, текст читается */
+body[data-theme="light"].glass .modal-content,
+body[data-theme="light"] .modal .modal-content {
+    background: #ffffff !important;
+    color: #0b1420 !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+}
+body[data-theme="light"].glass .modal-content .gamehead h2,
+body[data-theme="light"] .modal-content h2 { color: #0b1420 !important; }
+
+/* Фильтры монет: четыре кнопки в один ряд */
+#coinsFilters { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+#coinsFilters .btn { min-width: 0; padding: 10px 4px; font-size: 14px; }
+
+
+/* Фон игры: единый стиль выбора под окном игры */
+.skin-picker { margin-top: 12px; padding: 12px; }
+.skin-picker .skin-title { font-size: 14px; color: var(--muted, #9db2c5); margin-bottom: 8px; }
+.skin-picker .skin-row { display: flex; flex-wrap: wrap; gap: 8px; }
+.skin-picker .skin-row .btn { padding: 8px 12px; font-size: 13px; min-width: 0; }
+
+/* Тёмный фон игры: тёмный текст у светлых фонов, светлые кнопки у светлых фонов */
+#gamePanel[data-skin] { color: #e8f1ff; }
+#gamePanel[data-skin] .btn { background: rgba(10, 18, 32, .82); color: #f4f9ff; border: 1px solid rgba(255,255,255,.22); box-shadow: none; }
+#gamePanel[data-skin] .btn.grad, #gamePanel[data-skin] .btn.primary { color: #07131f; background: linear-gradient(120deg,#55d6c2,#5da9ff); border: none; }
+#gamePanel[data-skin][data-tone="light"] { color: #0b1420; }
+#gamePanel[data-skin][data-tone="light"] .btn { background: rgba(255,255,255,.92); color: #0b1420; border: 1px solid rgba(11,20,32,.18); }
+#gamePanel[data-skin][data-tone="light"] .btn.grad, #gamePanel[data-skin][data-tone="light"] .btn.primary { color: #07131f; background: linear-gradient(120deg,#55d6c2,#5da9ff); border: none; }
+#gamePanel[data-skin][data-tone="light"] h2, #gamePanel[data-skin][data-tone="light"] p, #gamePanel[data-skin][data-tone="light"] div { color: inherit; }
+
+.skin-picker .skin-row .btn.active { outline: 2px solid #8fd3ff; outline-offset: 2px; }
+.skin-picker .skin-more { margin-top: 10px; }
+
+/* Светлая тема: календарь наград читается (цифры и подписи тёмные, пропущенные дни не блёкнут до нуля) */
+body[data-theme="light"] #dailyModal .dtile,
+body[data-theme="light"] #dailyModal .dtile * { color: #0b1420 !important; }
+body[data-theme="light"] #dailyModal .dtile.dtile-missed { opacity: .7; }
+body[data-theme="light"] #dailyModal .dtile.dtile-locked { opacity: .85; }
+body[data-theme="light"] #dailyModal .dtile.dtile-holiday { border-color: #d99a00 !important; }
+
+/* Кнопки в шапке игры не переносят текст на две строки */
+.gamehead .btn { white-space: nowrap; }
+
+/* ===== Light theme: game screens readable ===== */
+body[data-theme="light"] .btn:not(.secondary):not(.danger):not(.skip) { background: linear-gradient(120deg,#0e7c8c,#2f6fd0); color: #fff; border: 0; text-shadow: 0 1px 1px rgba(0,0,0,.25); box-shadow: 0 6px 16px rgba(20,90,140,.22); }
+body[data-theme="light"] .btn.secondary { background: #fff; color: #0b1420; border: 1px solid rgba(11,20,32,.18); box-shadow: 0 2px 6px rgba(11,20,32,.08); }
+body[data-theme="light"] canvas { background: linear-gradient(160deg,#e3f0ff,#c9def5); border-color: rgba(11,20,32,.15); }
+#gamePanel[data-skin][data-tone="light"] .btn.grad, #gamePanel[data-skin][data-tone="light"] .btn.primary { color: #fff; background: linear-gradient(120deg,#0e7c8c,#2f6fd0); border: 0; text-shadow: 0 1px 1px rgba(0,0,0,.25); }
+
+/* Плавный край игрового поля со скином: поле растворяется в цвет окна */
+#gamePanel[data-skin] canvas { box-shadow: inset 0 0 34px 12px var(--panel); }
+
+/* ===== Отклик интерфейса: только transform/opacity, без тяжёлых эффектов ===== */
+.shop-block { transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease; }
+.shop-block:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(0,0,0,.22); border-color: rgba(85,214,194,.55); }
+.shop-block:active { transform: translateY(0) scale(.98); }
+.shop-block-arrow { transition: transform .18s ease; }
+.shop-block:hover .shop-block-arrow { transform: translateX(3px); }
+
+.btn { transition: transform .12s ease, filter .2s ease, box-shadow .2s ease; }
+.btn:not(:disabled):hover { filter: brightness(1.06); }
+.btn:not(:disabled):active { transform: scale(.97); }
+.btn:disabled { opacity: .5; cursor: not-allowed; }
+
+@media (prefers-reduced-motion: reduce) {
+  .shop-block, .shop-block-arrow, .btn { transition: none !important; }
+  .shop-block:hover, .shop-block:active, .btn:active { transform: none !important; }
+}
+
+/* ===== Liquid Glass: настраиваемые переменные (ползунки в настройках) ===== */
+body.glass {
+  --gl-alpha: .08; --gl-blur: 8px; --gl-hi: .28; --gl-shadow: .35;
+}
+body.glass .card,
+body.glass .shop-item,
+body.glass .category-card,
+body.glass .toggle-row,
+body.glass .glass-panel,
+body.glass .controls {
+  background-color: rgba(255,255,255,var(--gl-alpha)) !important;
+  border: 1px solid rgba(255,255,255,calc(var(--gl-hi) * .7)) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,var(--gl-hi)), 0 8px 18px rgba(0,0,0,var(--gl-shadow)) !important;
+  /* Keep the glass tint and highlight here; reserve backdrop blur for the main glass surfaces. */
+}
+body.glass .modal-content,
+body.glass .toast,
+body.glass .header-actions {
+  background-color: rgba(20,24,36,calc(var(--gl-alpha) + .35)) !important;
+  border: 1px solid rgba(255,255,255,calc(var(--gl-hi) * .7)) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,var(--gl-hi)), 0 16px 40px rgba(0,0,0,var(--gl-shadow)) !important;
+  -webkit-backdrop-filter: blur(var(--gl-blur)) saturate(180%);
+          backdrop-filter: blur(var(--gl-blur)) saturate(180%);
+}
+
+/* ===== Строка Liquid Glass: тоггл-блок с раскрывающейся панелью ===== */
+.glass-row { cursor: pointer; user-select: none; -webkit-tap-highlight-color: transparent; }
+.glass-row:focus-visible { outline: 2px solid var(--accent, #4f8cff); outline-offset: 2px; }
+.glass-chev { display: inline-block; margin-left: 6px; opacity: .6; font-size: .9em; }
+.glass-panel {
+  margin-top: 8px; padding: 14px 16px; border-radius: 14px;
+  display: flex; flex-direction: column; gap: 12px;
+}
+.glass-panel[hidden] { display: none !important; }
+.glass-slider { display: grid; grid-template-columns: 96px 1fr; align-items: center; gap: 10px; font-size: 14px; }
+.glass-slider input[type=range] { width: 100%; accent-color: var(--accent, #4f8cff); }
+.glass-actions { display: flex; justify-content: flex-end; }
+.glass-hint { margin: 0; font-size: 12px; opacity: .65; }
+@media (prefers-reduced-motion: reduce) {
+  body.glass * { transition: none !important; }
+}
+
+/* ===== Liquid Glass на все блоки (настраивается ползунками) ===== */
+body.glass .btn.secondary,
+body.glass .category-card,
+body.glass .stat-box,
+body.glass .profile-stats > *,
+body.glass .profile-io,
+body.glass .gamehead,
+body.glass .controls,
+body.glass .control-btn,
+body.glass .setting-row,
+body.glass .game-stats,
+body.glass .record-row,
+body.glass .acc-row,
+body.glass .profile-top,
+body.glass .records-list,
+body.glass #nyCountdown,
+body.glass .icon-btn {
+  background-color: rgba(255,255,255,calc(var(--gl-alpha) + .06)) !important;
+  border: 1px solid rgba(255,255,255,calc(var(--gl-hi) * .7)) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,var(--gl-hi)), 0 8px 18px rgba(0,0,0,var(--gl-shadow)) !important;
+}
+body.glass .btn.danger {
+  background-color: rgba(255,80,90,calc(var(--gl-alpha) + .35)) !important;
+  border: 1px solid rgba(255,255,255,calc(var(--gl-hi) * .7)) !important;
+}
+@media (prefers-reduced-motion: reduce) { body.glass * { transition: none !important; } }
+
+/* ===== Режим производительности: без блюра, анимаций и снега ===== */
+body.perf *, body.perf *::before, body.perf *::after {
+  -webkit-backdrop-filter: none !important; backdrop-filter: none !important;
+  transition: none !important; animation: none !important;
+}
+body.perf.glass .btn.secondary, body.perf.glass .category-card, body.perf.glass .stat-box,
+body.perf.glass .toggle-row, body.perf.glass .gamehead, body.perf.glass .controls,
+body.perf.glass #nyCountdown, body.perf.glass .modal-content, body.perf.glass .toast,
+body.perf.glass .header-actions, body.perf.glass .card {
+  background-color: var(--panel, #1a1f2e) !important;
+}
+body.perf .snow { display: none !important; }
+.glass-switch { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 4px; font-size: 14px; }
+
+/* ===== Скругления везде (кроме аватаров и круглых элементов) ===== */
+input:not([type=range]):not([type=checkbox]):not([type=radio]),
+select, textarea, button,
+.btn, .category-card, .stat-box, .acc-row, .record-row, .records-list,
+.toggle-row, .setting-row, .profile-io, .profile-stats > *, .profile-top,
+.gamehead, .controls, .game-stats, .select-compact, .toast, .modal-content,
+.card, .shop-item, .glass-panel, .glass-switch, #nyCountdown, .icon-btn,
+.modal-content div:not([class*="avatar"]):not([class*="slider"]):not([class*="switch"]):not([class*="dot"]),
+.modal-content input, .modal-content button {
+  border-radius: 16px !important;
+}
+.slider, .switch, .avatar-choice, [class*="avatar"], [class*="-dot"] {
+  border-radius: 999px;
+}
+
+/* ===== Профиль: без двойных рамок, строки со скруглением ===== */
+body.glass #accDetails,
+body.glass #friendsBox,
+body.glass #accDetails > div,
+body.glass #friendsBox > div {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+body.glass #accDetails .acc-row,
+body.glass #friendsBox .acc-row {
+  border-radius: 14px !important;
+  margin-bottom: 8px;
+  padding: 10px 14px !important;
+}
+
+/* ===== Без прямоугольных контейнеров между блоками (Liquid Glass) ===== */
+body.glass .records-list,
+body.glass .profile-stats,
+body.glass .game-stats,
+body.glass .records-wrap,
+body.glass .stats-grid {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+body.glass .records-list > *,
+body.glass .profile-stats > * {
+  margin-bottom: 8px;
+}
+
+/* ===== Кнопки: цвет темы + контрастный цвет надписи ===== */
+body[data-theme="dark"]      { --btn-a:#a78bfa; --btn-b:#60a5fa; --btn-fg:#0b1420; }
+body[data-theme="light"]     { --btn-a:#168b9a; --btn-b:#3978d6; --btn-fg:#ffffff; }
+body.nytheme-off   { --btn-a:#22d3ee; --btn-b:#3b82f6; --btn-fg:#0b1420; }
+body[data-theme="cyberpunk"] { --btn-a:#ff00ff; --btn-b:#00ffff; --btn-fg:#0b0014; }
+body[data-theme="retro"]     { --btn-a:#f4d35e; --btn-b:#ee964b; --btn-fg:#1a1404; }
+body[data-theme="dracula"]   { --btn-a:#c86bff; --btn-b:#ff5d8f; --btn-fg:#0b1420; }
+body[data-theme="forest"]    { --btn-a:#70d68a; --btn-b:#5da9ff; --btn-fg:#052e16; }
+body[data-theme="ocean"]     { --btn-a:#43d9d0; --btn-b:#389cff; --btn-fg:#001b2e; }
+body[data-theme="purple"]    { --btn-a:#d49aff; --btn-b:#9b8cff; --btn-fg:#0b1420; }
+body[data-theme="toxic"]     { --btn-a:#7dff3a; --btn-b:#3affb0; --btn-fg:#052e16; }
+body:not([data-theme]) { --btn-a:#55d6c2; --btn-b:#5da9ff; --btn-fg:#0b1420; }
+body .btn:not(.secondary):not(.danger):not(.skip) {
+  background: linear-gradient(135deg, var(--btn-a), var(--btn-b)) !important;
+  color: var(--btn-fg) !important;
+  text-shadow: none !important;
+}
+body .btn.secondary { color: var(--btn-fg); }
+
+/* ===== Все кнопки (включая вторичные) в цвет темы с контрастным текстом ===== */
+body .btn.secondary,
+body.glass .btn.secondary,
+body .btn:not(.danger):not(.skip),
+body.glass .btn:not(.danger):not(.skip) {
+  background: linear-gradient(135deg, var(--btn-a), var(--btn-b)) !important;
+  color: var(--btn-fg) !important;
+  border: 1px solid rgba(0,0,0,.12) !important;
+  text-shadow: none !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+body .btn.danger, body.glass .btn.danger { color: #fff !important; }
+
+/* ===== Кнопки шапки: без фона; включённые (звук, полный экран) — в цвет темы ===== */
+body .icon-btn:not(.active), body.glass .icon-btn:not(.active) {
+  background: transparent !important;
+  color: inherit !important;
+  border: 1px solid transparent !important;
+  box-shadow: none !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+body .icon-btn:not(.active):hover, body.glass .icon-btn:not(.active):hover { background: rgba(128,128,128,.15) !important; }
+body .icon-btn.active, body.glass .icon-btn.active {
+  background: linear-gradient(135deg, var(--btn-a), var(--btn-b)) !important;
+  color: var(--btn-fg) !important;
+  border: 1px solid rgba(0,0,0,.12) !important;
+}
+body .select-compact, body.glass .select-compact {
+  background-color: transparent !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+
+/* ===== Выбор: все кнопки в цвет темы; невыбранные приглушены, выбранная — со стеклянным бликом ===== */
+body .btn.secondary:not(.danger):not(.skip), body.glass .btn.secondary:not(.danger):not(.skip) {
+  background: linear-gradient(135deg, var(--btn-a), var(--btn-b)) !important;
+  color: var(--btn-fg) !important;
+  border: 1px solid rgba(0,0,0,.12) !important;
+  box-shadow: none !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+body .btn.selected:not(.danger):not(.skip), body .btn.active:not(.danger):not(.skip),
+body.glass .btn.selected:not(.danger):not(.skip), body.glass .btn.active:not(.danger):not(.skip),
+body .btn[aria-pressed="true"], body .btn[aria-selected="true"] {
+  opacity: 1 !important;
+  filter: none !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.7), inset 0 -2px 0 rgba(0,0,0,.18), 0 0 16px color-mix(in srgb, var(--btn-b) 70%, transparent) !important;
+  border: 1px solid rgba(255,255,255,.55) !important;
+  position: relative;
+  overflow: hidden;
+}
+body .btn.selected::after, body .btn.active:not(.icon-btn)::after, body .btn[aria-pressed="true"]::after, body .btn[aria-selected="true"]::after {
+  content: ""; position: absolute; inset: 0 0 50% 0; border-radius: inherit; pointer-events: none;
+  background: linear-gradient(180deg, rgba(255,255,255,.45), rgba(255,255,255,0));
+}
+
+/* ===== Титулы: без фона темы, цветной текст на ссером, выбор — контур ===== */
+.title-choice { height: 40px; width: 100%; padding: 0 10px; border-radius: 14px; border: 2px solid transparent; background: rgba(128,128,128,.16); color: var(--tc, var(--fg)); font-size: 12px; font-weight: 700; cursor: pointer; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; transition: border-color .15s, box-shadow .15s; }
+.title-choice:hover { background: rgba(128,128,128,.26); }
+.title-choice.selected { border-color: var(--tc, var(--fg)); box-shadow: 0 0 0 1px var(--tc, var(--fg)), 0 0 12px rgba(128,128,128,.25); }
+
+/* ===== Аватарки: без фона, эмодзи по центру, подсвечивается только выбранная (контур) ===== */
+body #avatarGrid .avatar-choice, body #premiumAvatarGrid .avatar-choice,
+body.glass #avatarGrid .avatar-choice, body.glass #premiumAvatarGrid .avatar-choice {
+  background: transparent !important; background-image: none !important; box-shadow: none !important;
+  border: 2px solid transparent !important; padding: 0 !important; font-size: 24px !important; line-height: 1;
+  display: grid !important; place-items: center !important; aspect-ratio: 1 / 1; width: 100%; height: auto;
+  border-radius: 16px !important; color: var(--fg); transform: none !important; filter: none !important;
+}
+body #avatarGrid .avatar-choice:hover, body #premiumAvatarGrid .avatar-choice:hover { background: transparent !important; transform: none !important; }
+body #avatarGrid .avatar-choice.selected, body #premiumAvatarGrid .avatar-choice.selected { border-color: var(--accent) !important; }
+
+/* ===== Выбор: все кнопки в цвет темы; невыбранные приглушены, выбранная — со стеклянным бликом ===== */
+body .btn.secondary:not(.danger):not(.skip), body.glass .btn.secondary:not(.danger):not(.skip) {
+  background: linear-gradient(135deg, var(--btn-a), var(--btn-b)) !important;
+  color: var(--btn-fg) !important;
+  border: 1px solid rgba(0,0,0,.12) !important;
+  box-shadow: none !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+body .btn.selected:not(.danger):not(.skip), body .btn.active:not(.danger):not(.skip),
+body.glass .btn.selected:not(.danger):not(.skip), body.glass .btn.active:not(.danger):not(.skip),
+body .btn[aria-pressed="true"], body .btn[aria-selected="true"] {
+  opacity: 1 !important;
+  filter: none !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.7), inset 0 -2px 0 rgba(0,0,0,.18), 0 0 16px color-mix(in srgb, var(--btn-b) 70%, transparent) !important;
+  border: 1px solid rgba(255,255,255,.55) !important;
+  position: relative;
+  overflow: hidden;
+}
+body .btn.selected::after, body .btn.active:not(.icon-btn)::after, body .btn[aria-pressed="true"]::after, body .btn[aria-selected="true"]::after {
+  content: ""; position: absolute; inset: 0 0 50% 0; border-radius: inherit; pointer-events: none;
+  background: linear-gradient(180deg, rgba(255,255,255,.45), rgba(255,255,255,0));
+}
+
+/* ===== Титулы: без фона темы, цветной текст на ссером, выбор — контур ===== */
+.title-choice { height: 40px; width: 100%; padding: 0 10px; border-radius: 14px; border: 2px solid transparent; background: rgba(128,128,128,.16); color: var(--tc, var(--fg)); font-size: 12px; font-weight: 700; cursor: pointer; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; transition: border-color .15s, box-shadow .15s; }
+.title-choice:hover { background: rgba(128,128,128,.26); }
+.title-choice.selected { border-color: var(--tc, var(--fg)); box-shadow: 0 0 0 1px var(--tc, var(--fg)), 0 0 12px rgba(128,128,128,.25); }
+
+/* ===== Аватарки: без фона, эмодзи по центру квадрата, выбор — контур ===== */
+body .avatar-choice, body.glass .avatar-choice {
+  background: transparent !important; background-image: none !important; box-shadow: none !important;
+  border: 2px solid transparent !important; padding: 0 !important; font-size: 34px !important; line-height: 1;
+  display: grid !important; place-items: center !important; aspect-ratio: 1 / 1; width: 100%; height: auto;
+  border-radius: 16px; color: var(--fg);
+}
+body .avatar-choice:hover { background: rgba(128,128,128,.14) !important; }
+body .avatar-choice.selected, body.glass .avatar-choice.selected {
+  border: 2px solid var(--accent) !important; box-shadow: none !important; transform: none !important; background: rgba(128,128,128,.12) !important;
+}
+
+/* ===== Выбор: у выбранного элемента фон убран, остаётся контур (тема не заливает) ===== */
+body .btn.selected:not(.danger):not(.skip), body .btn.active:not(.danger):not(.skip):not(.icon-btn),
+body.glass .btn.selected:not(.danger):not(.skip), body.glass .btn.active:not(.danger):not(.skip):not(.icon-btn) {
+  background: rgba(128,128,128,.14) !important; background-image: none !important; color: var(--fg) !important;
+  border: 2px solid var(--btn-a, var(--accent)) !important; box-shadow: 0 0 0 1px var(--btn-a, var(--accent)) !important;
+}
+/* Невыбранные варианты в блоках выбора — без фона */
+body .avatar-pick-grid .btn.secondary, body.glass .avatar-pick-grid .btn.secondary,
+body #coinsPeriods .btn.secondary, body .period-tabs .btn.secondary {
+  background: rgba(128,128,128,.12) !important; background-image: none !important; color: var(--fg) !important; border: 2px solid transparent !important; box-shadow: none !important;
+}
+
+/* ===== Аватарки: убрать блик-псевдоэлементы глассa (давали «полоску» над эмодзи) ===== */
+body #avatarGrid .avatar-choice::before, body #avatarGrid .avatar-choice::after,
+body #premiumAvatarGrid .avatar-choice::before, body #premiumAvatarGrid .avatar-choice::after,
+body.glass #avatarGrid .avatar-choice::before, body.glass #avatarGrid .avatar-choice::after,
+body.glass #premiumAvatarGrid .avatar-choice::before, body.glass #premiumAvatarGrid .avatar-choice::after {
+  content: none !important; display: none !important;
+}
+
+/* ===== Профиль: стиль как в референсе — баннер уходит в фон, аватар по центру, блоки скруглены ===== */
+#profileModal .profile-banner {
+  height: 170px; margin: -4px -4px 0; border-radius: 16px 16px 0 0;
+  -webkit-mask-image: linear-gradient(to bottom, #000 35%, transparent 100%);
+          mask-image: linear-gradient(to bottom, #000 35%, transparent 100%);
+}
+#profileModal .profile-top {
+  margin-top: -64px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 4px; position: relative;
+}
+#profileModal .profile-avatar {
+  width: 104px; height: 104px; flex: 0 0 104px; font-size: 44px; border: 4px solid var(--panel, #0f1b2d);
+  box-shadow: 0 6px 18px rgba(0,0,0,.35); margin: 0 auto 6px;
+}
+#profileModal .profile-name { font-size: 24px; }
+#profileModal .profile-subtitle { margin-top: 2px; }
+#profileModal .profile-xp, #profileModal .profile-edit, #profileModal .profile-volume, #profileModal .profile-io,
+#profileModal .toggle-row, #profileModal #accDetails {
+  border-radius: 18px; background: rgba(128,128,128,.10); padding: 14px; border: none; box-shadow: none;
+}
+#profileModal .acc-row { flex-direction: column-reverse; align-items: flex-start; gap: 2px; }
+#profileModal .acc-row span { font-size: 12px; }
+#profileModal .acc-row b { font-size: 16px; text-align: left; }
+
+/* ===== Профиль: убрать карточку вокруг аватарки и имени ===== */
+#profileModal .profile-top, body.glass #profileModal .profile-top {
+  background: none !important; border: none !important; box-shadow: none !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important;
+  padding: 0 !important;
+}
+
+
+/* ===== Баннеры: цветные + эмодзи-украшения ===== */
+.profile-banner.banner-4 { background: #22c55e; }
+.profile-banner.banner-5 { background: #facc15; }
+.profile-banner.banner-6 { background: #2563eb; }
+.profile-banner.banner-7 { background: #dc2626; }
+.profile-banner.banner-8 { background: #0b0b0f; }
+.profile-banner.banner-9 { background: linear-gradient(135deg, #0b0b0f, #5a3a1e); }
+.bg-solid-green { background: #22c55e; }
+.bg-solid-yellow { background: #facc15; }
+.bg-solid-blue { background: #2563eb; }
+.bg-solid-red { background: #dc2626; }
+.bg-solid-black { background: #0b0b0f; }
+.bg-black-brown { background: linear-gradient(135deg, #0b0b0f, #5a3a1e); }
+.bdecor { position: absolute; width: 34px; height: 34px; background: var(--bink, #fff);
+  -webkit-mask: var(--m) center / contain no-repeat; mask: var(--m) center / contain no-repeat; opacity: .95; pointer-events: none; }
+.bdecor-0 { right: 16px; top: 16px; width: 44px; height: 44px; }
+.bdecor-1 { left: 18px; top: 18px; width: 30px; height: 30px; }
+.bdecor-2 { right: 70px; top: 70px; width: 26px; height: 26px; }
+
+/* ===== Профиль v2: баннер до строки премиума, круглые кнопки, «О себе», мысль, фото ===== */
+#profileModal .profile-banner { height: 290px; -webkit-mask-image: linear-gradient(to bottom, #000 40%, transparent 100%); mask-image: linear-gradient(to bottom, #000 40%, transparent 100%); position: relative; }
+#profileModal .profile-banner .bdecor { position: absolute; background: var(--bink, #fff); -webkit-mask: var(--m) center / contain no-repeat; mask: var(--m) center / contain no-repeat; opacity: .95; pointer-events: none; }
+#profileModal .profile-top { margin-top: -170px; position: relative; }
+#profileModal .profile-avatar { position: relative; width: 104px; height: 104px; flex: 0 0 104px; font-size: 44px; border: 4px solid var(--panel, #0f1b2d); box-shadow: 0 6px 18px rgba(0,0,0,.35); overflow: hidden; }
+.avphoto { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: 50%; object-fit: cover; }
+.profile-actions { display: flex; gap: 28px; justify-content: center; margin: 14px 0 4px; }
+.pbtn-wrap { display: flex; flex-direction: column; align-items: center; gap: 6px; font-size: 12px; color: var(--muted); }
+.pbtn { width: 58px; height: 58px; border-radius: 50%; border: 2px solid rgba(255,255,255,.22); background: rgba(255,255,255,.08); color: var(--fg); font-size: 22px; display: grid; place-items: center; cursor: pointer; padding: 0; backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); box-shadow: inset 0 1px 0 rgba(255,255,255,.25), 0 6px 14px rgba(0,0,0,.25); transition: transform .15s; }
+.pbtn:active { transform: scale(.94); }
+.status-bubble { position: absolute; left: calc(50% + 40px); top: -62px; max-width: 180px; padding: 8px 12px; border-radius: 16px; background: linear-gradient(135deg, #a78bfa, #7c5cff); color: #fff; font-size: 13px; font-weight: 700; box-shadow: 0 8px 18px rgba(124,92,255,.35); z-index: 2; word-break: break-word; }
+.status-bubble::after { content: ''; position: absolute; left: -10px; bottom: -6px; width: 12px; height: 12px; border-radius: 50%; background: #7c5cff; }
+.about-card { margin: 14px 0; padding: 14px; border-radius: 18px; background: rgba(128,128,128,.10); display: flex; flex-direction: column; gap: 10px; }
+.about-title { font-weight: 800; font-size: 14px; color: var(--accent); }
+.about-card textarea, .about-card input { width: 100%; border-radius: 14px; padding: 10px 12px; background: rgba(0,0,0,.2); border: 1px solid rgba(128,128,128,.25); color: var(--fg); font: inherit; resize: none; box-sizing: border-box; }
+.about-count { font-size: 12px; color: var(--muted); text-align: right; margin-top: -6px; }
+.about-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.about-row .btn { width: auto; }
+.linkbtn { background: none; border: none; color: var(--muted); font-size: 12px; text-decoration: underline; padding: 0; cursor: pointer; }
+.crop-overlay { position: fixed; inset: 0; background: rgba(0,0,0,.6); display: grid; place-items: center; z-index: 300; padding: 16px; }
+.crop-panel { width: min(92vw, 320px); background: var(--panel); border-radius: 22px; padding: 16px; display: flex; flex-direction: column; gap: 12px; align-items: center; }
+.crop-title { font-weight: 800; }
+.crop-stage { position: relative; width: 240px; height: 240px; border-radius: 50%; overflow: hidden; background: #000; touch-action: none; cursor: grab; }
+.crop-stage img { position: absolute; max-width: none; user-select: none; -webkit-user-drag: none; pointer-events: none; }
+.crop-panel input[type=range] { width: 100%; }
+.crop-actions { display: flex; gap: 10px; width: 100%; }
+.crop-actions .btn { flex: 1; }
+
+/* Мысль: приглушённый цвет, не спорит с баннером */
+.status-bubble { background: #334155; color: #e2e8f0; box-shadow: 0 8px 18px rgba(0,0,0,.3); }
+.status-bubble::after { background: #334155; }
+
+/* Профиль друга: та же раскладка, что у своего профиля */
+#friendProfileModal .profile-banner { height: 290px; position: relative; -webkit-mask-image: linear-gradient(to bottom, #000 40%, transparent 100%); mask-image: linear-gradient(to bottom, #000 40%, transparent 100%); }
+#friendProfileModal .profile-banner .bdecor { position: absolute; background: var(--bink, #fff); -webkit-mask: var(--m) center / contain no-repeat; mask: var(--m) center / contain no-repeat; opacity: .95; pointer-events: none; }
+#friendProfileModal .profile-top { margin-top: -170px; display: flex; flex-direction: column; align-items: center; text-align: center; position: relative; }
+#friendProfileModal .profile-avatar { position: relative; width: 104px; height: 104px; flex: 0 0 104px; font-size: 44px; border: 4px solid var(--panel, #0f1b2d); box-shadow: 0 6px 18px rgba(0,0,0,.35); overflow: hidden; margin: 0 auto 6px; }
+#fpAbout[hidden], #fpStatus[hidden] { display: none !important; }
+
+/* Украшения баннера: тень на внешнем слое, маска на внутреннем */
+#profileModal .profile-banner .bdecor, #friendProfileModal .profile-banner .bdecor, .profile-banner .bdecor {
+  position: absolute; -webkit-mask: none; mask: none; background: none; pointer-events: none;
+  filter: drop-shadow(0 3px 5px rgba(0,0,0,.45)); opacity: .95; }
+.profile-banner .bdecor > i { display: block; width: 100%; height: 100%; background: var(--bink, #fff);
+  -webkit-mask: var(--m) center / contain no-repeat; mask: var(--m) center / contain no-repeat; }
+
+/* Баннеры: все фоны — градиенты */
+.profile-banner.banner-4 { background: linear-gradient(135deg, #15803d, #4ade80); }
+.profile-banner.banner-5 { background: linear-gradient(135deg, #ca8a04, #fde047); }
+.profile-banner.banner-6 { background: linear-gradient(135deg, #1e3a8a, #38bdf8); }
+.profile-banner.banner-7 { background: linear-gradient(135deg, #7f1d1d, #f87171); }
+.profile-banner.banner-8 { background: linear-gradient(135deg, #0b0b0f, #3f3f46); }
+.bg-solid-green { background: linear-gradient(135deg, #15803d, #4ade80); }
+.bg-solid-yellow { background: linear-gradient(135deg, #ca8a04, #fde047); }
+.bg-solid-blue { background: linear-gradient(135deg, #1e3a8a, #38bdf8); }
+.bg-solid-red { background: linear-gradient(135deg, #7f1d1d, #f87171); }
+.bg-solid-black { background: linear-gradient(135deg, #0b0b0f, #3f3f46); }
+
+/* Мысль: второй, меньший кружок-хвостик для плавного перехода к аватарке */
+.status-bubble::before { content: ''; position: absolute; left: -24px; bottom: -22px; width: 7px; height: 7px; border-radius: 50%; background: #334155; }
+
+/* Векторные украшения баннера: детали остаются читаемыми на всех цветах. */
+.profile-banner .bdecor { opacity: .84 !important; }
+.profile-banner .bdecor > i { filter: drop-shadow(0 1px 1px rgba(255,255,255,.12)); }
+/* Шапка профиля: запас от краёв, отступы, ник в заголовке */
+#profileModal .gamehead { margin: 8px 10px 0; padding: 8px 10px 8px 18px; }
+#profileModal .gamehead h2 { margin: 0; padding-left: 4px; font-size: 19px; min-width: 0; flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#profileModal .gamehead .btn { margin-right: 8px; flex: 0 0 auto; }
+/* Мысль: облачко и цепочка кружков к аватарке */
+.status-bubble { border-radius: 22px; }
+.status-bubble::after { left: -12px; bottom: -10px; width: 11px; height: 11px; }
+.status-bubble::before { left: -26px; bottom: -24px; width: 6px; height: 6px; }
+
+/* Мысль: компактнее, пузырьки ближе к ней и друг к другу */
+.status-bubble { top: -54px; padding: 6px 10px; }
+.status-bubble::after { left: -8px; bottom: -6px; width: 10px; height: 10px; }
+.status-bubble::before { left: -16px; bottom: -15px; width: 6px; height: 6px; }
+
+/* Профиль: компактнее, баннер с закруглённым низом вокруг аватарки */
+#profileModal .profile-banner { height: 210px; border-radius: 0 0 50% 50% / 0 0 46px 46px; -webkit-mask-image: linear-gradient(to bottom, #000 55%, transparent 100%); mask-image: linear-gradient(to bottom, #000 55%, transparent 100%); }
+#profileModal .profile-top { margin-top: -96px; margin-bottom: 6px; }
+#profileModal .profile-avatar { width: 92px; height: 92px; flex: 0 0 92px; }
+#profileModal .profile-actions { margin: 8px 0 2px; gap: 22px; }
+#profileModal .pbtn { width: 50px; height: 50px; }
+#profileModal .about-card { margin: 8px 0; padding: 10px; gap: 8px; }
+#profileModal .status-bubble { top: -44px; }
+
+/* Профиль: шапка с воздухом по бокам и отступом от баннера; мысль ближе к аватарке */
+#profileModal .gamehead { margin: 14px 18px 0; padding: 8px 10px 8px 18px; }
+#profileModal .gamehead h2 { text-align: center; padding-left: 0; }
+#profileModal .status-bubble { top: -30px; }
+
+/* Профиль: шапка в более широкой рамке с воздухом сверху и по бокам */
+#profileModal .gamehead { margin: 14px 16px 0; padding: 14px 14px 14px 18px; border-radius: 28px; }
+#profileModal .gamehead .btn { margin-right: 0; }
+
+/* Фон игры: без заливки, выбранный подсвечивается контуром */
+.skin-row .btn, .skin-row .btn.secondary { background: transparent !important; box-shadow: none !important; border: 2px solid rgba(128,128,128,.35) !important; }
+.skin-row .btn.active, .skin-row .btn.secondary.active { border-color: var(--accent) !important; box-shadow: 0 0 0 2px var(--accent), 0 0 12px rgba(85,214,194,.45) !important; }
+
+/* Стрелки управления: одинаковый размер, одна стрелка по центру, без растягивания */
+body .controls > .control-btn { width: 76px; min-width: 76px; max-width: 76px; flex: 0 0 76px; min-height: 45px; }
+body .controls { flex-wrap: nowrap; gap: 10px; }
+
+/* Шапка профиля: выше, шире, с зазором до баннера; крестик чуть меньше */
+#profileModal .gamehead { margin: 4px 6px 22px; padding: 10px 10px 10px 16px; border-radius: 28px; }
+#profileModal .gamehead .btn { width: 46px; height: 46px; min-width: 46px; padding: 0; font-size: 18px; }
+
+/* Аккаунт и друзья: блоки снова с подложкой в Liquid Glass (строки внутри остаются без рамок) */
+body.glass #accDetails,
+body.glass #friendsBox {
+  background: rgba(255,255,255,.06) !important;
+  border: 1px solid rgba(255,255,255,.14) !important;
+  border-radius: 22px !important;
+  padding: 12px !important;
+  box-shadow: 0 8px 24px rgba(0,0,0,.25) !important;
+}
+
+/* Новые рамки */
+.avatar-frame-13 { border: 3px dashed #7dd3fc; }
+.avatar-frame-14 { border: 6px double #f5c542; }
+.avatar-frame-15 { border: 3px dotted #f472b6; box-shadow: 0 0 10px rgba(244,114,182,.5); }
+
+/* Кнопки ёлки: две в ряд, удалить на всю ширину, текст не обрезается */
+.tree-box div:has(> #treeDelBtn) { display: flex; flex-wrap: wrap; gap: 10px; }
+.tree-box div:has(> #treeDelBtn) > .btn { flex: 1 1 calc(50% - 5px); min-width: 0; font-size: 14px; padding: 12px 8px; white-space: normal; line-height: 1.2; }
+.tree-box #treeDelBtn { flex-basis: 100%; }
+
+/* Аккаунт в профиле: без пустых отступов между строками */
+#profileModal #accDetails,
+#profileModal #friendsBox { gap: 0 !important; padding-block: 6px !important; }
+#profileModal #accDetails .acc-row,
+#profileModal #friendsBox .acc-row { padding: 0 2px !important; margin: 0 !important; min-height: 0 !important; line-height: 1.25 !important; gap: 0 !important; }
+#profileModal #accDetails .acc-row b,
+#profileModal #friendsBox .acc-row b { line-height: 1.25 !important; }
+
+/* Окно ёлки (импорт/экспорт) в стиле игры */
+.tree-dlg-back { position: fixed; inset: 0; z-index: 9999; background: rgba(2,6,23,.7); backdrop-filter: blur(6px); display: flex; align-items: center; justify-content: center; padding: 16px; box-sizing: border-box; }
+.tree-dlg { width: 100%; max-width: 420px; max-height: 90vh; display: flex; flex-direction: column; gap: 12px; padding: 18px; box-sizing: border-box; background: linear-gradient(160deg,#16213e,#0f172a); border: 1px solid rgba(255,255,255,.14); border-radius: 22px; box-shadow: 0 20px 60px rgba(0,0,0,.5); }
+.tree-dlg-title { font-size: 18px; font-weight: 700; color: #fff; text-align: center; }
+.tree-dlg-input { width: 100%; height: 150px; box-sizing: border-box; resize: none; background: rgba(0,0,0,.35); color: #e2e8f0; border: 1px solid rgba(255,255,255,.14); border-radius: 14px; padding: 10px; font: 12px/1.4 ui-monospace, Menlo, monospace; word-break: break-all; outline: none; }
+.tree-dlg-input:focus { border-color: #5eead4; }
+.tree-dlg-btns { display: flex; gap: 10px; }
+.tree-dlg-btns .btn { flex: 1; }
+
+.tree-dlg-text { font-size: 15px; line-height: 1.45; color: #cbd5e1; text-align: center; padding: 4px 6px; }
+
+/* Новый год: снег, гирлянды и переключатель в главном меню */
+.snow { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 1; display: none; }
+body.nysnow .snow { display: block; }
+.snow span { position: absolute; top: -30px; background: no-repeat center / contain; animation-name: snowFallFl; animation-timing-function: linear; animation-iteration-count: infinite; }
+@keyframes snowFallFl { from { transform: translateY(0) rotate(0deg); } to { transform: translateY(115vh) rotate(360deg); } }
+body.perf .snow { display: none !important; }
+body.nysnow .newyear-decor { display: block; }
+body.nysnow .modal-content { position: relative; }
+body.nysnow .modal-content::before { content: ""; position: absolute; top: -7px; left: 12px; right: 12px; height: 12px; pointer-events: none; background: radial-gradient(circle, #ffdb70 0 3px, transparent 4px) 0 0 / 26px 12px repeat-x; border-top: 2px solid rgba(255,255,255,.35); border-radius: 50%; }
+.snow-switch { width: 40px; height: 40px; border-radius: 50%; border: 2px solid rgba(125,211,252,.55); background: linear-gradient(160deg,#1e3a8a,#0ea5e9); color: #fff; font-size: 18px; cursor: pointer; box-shadow: 0 6px 16px rgba(14,165,233,.35); transition: transform .15s ease, opacity .2s ease, filter .2s ease; }
+.snow-switch:active { transform: scale(.94); }
+.snow-switch[aria-pressed="false"] { filter: grayscale(1); opacity: .55; }
+
+/* ===== Новый год (кнопка ❄️): только декор — снег, сугробы, гирлянды, размытие. Фон и цвета не меняем. ===== */
+.snow { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 0; display: none; background: none; }
+body.nyon .snow { display: block; }
+body.perf .snow { display: none !important; }
+.snow span { position: absolute; top: -30px; background: no-repeat center / contain; animation-name: snowFallFl; animation-timing-function: linear; animation-iteration-count: infinite; }
+@keyframes snowFallFl { from { transform: translateY(0) rotate(0deg); } to { transform: translateY(115vh) rotate(360deg); } }
+body.nyon .newyear-decor { display: block; }
+body.nyon .modal-content { position: relative; }
+body.nyon .modal-content::before { content: ""; position: absolute; top: -7px; left: 12px; right: 12px; height: 12px; pointer-events: none; background: radial-gradient(circle, #ffdb70 0 3px, transparent 4px) 0 0 / 26px 12px repeat-x; border-top: 2px solid rgba(255,255,255,.35); border-radius: 50%; }
+/* Гирлянда-улыбка под таймером */
+body.nyon #nyCountdown { position: relative; overflow: visible; }
+.xmas-string { position: absolute; left: 0; width: 100%; top: calc(100% - 10px); height: 94px; pointer-events: none; z-index: 2; overflow: visible; }
+body:not(.nyon) .xmas-string { display: none; }
+.xmas-string .bulb { animation-name: flBulb; animation-timing-function: ease-in-out; animation-iteration-count: infinite; filter: drop-shadow(0 0 5px currentColor); }
+@keyframes flBulb { 0%, 100% { opacity: .75; } 50% { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .xmas-string .bulb { animation: none; opacity: 1; } }
+/* Кнопка-переключатель снега в меню */
+.snow-switch { width: 40px; height: 40px; border-radius: 50%; border: 2px solid rgba(125,211,252,.55); background: linear-gradient(160deg,#1e3a8a,#0ea5e9); color: #fff; font-size: 18px; cursor: pointer; box-shadow: 0 6px 16px rgba(14,165,233,.35); transition: transform .15s ease, opacity .2s ease, filter .2s ease; }
+.snow-switch:active { transform: scale(.94); }
+.snow-switch[aria-pressed="false"] { filter: grayscale(1); opacity: .55; }
+
+
+/* Новогодний режим: контейнер экрана прозрачный, чтобы снег был виден и размывался под блоками */
+body.nyon .screen { background: transparent !important; }
+
+/* Размытие блоков следует за настройками «Стеклянный стиль» — как у таймера (--gl-blur) */
+body.glass .category-card, body.glass .stat-box, body.glass .tree-box, body.glass #nyStreak, body.glass #nyCountdown {
+  -webkit-backdrop-filter: blur(var(--gl-blur)) saturate(170%) !important;
+          backdrop-filter: blur(var(--gl-blur)) saturate(170%) !important;
+}
+body.glass.perf .category-card, body.glass.perf .stat-box, body.glass.perf .tree-box, body.glass.perf #nyStreak {
+  -webkit-backdrop-filter: none !important; backdrop-filter: none !important;
+}
+
+/* Стекло: карточки категорий без постоянного transform и обрезки — чтобы размытие за ними работало как у таймера */
+body.glass .category-card { transform: none; overflow: visible; animation: none; }
+body.glass .category-card:hover { transform: translateY(-4px); }
+
+/* Снег уходит под все блоки: тогда стекло их размывает */
+body.nyon .snow { z-index: 5 !important; }
+
+/* Стекло: экран без анимации и transform — иначе браузер не размывает блоки внутри него */
+body.glass .screen { animation: none !important; transform: none !important; opacity: 1 !important; }
+body.glass .category-card, body.glass .stat-box, body.glass .tree-box, body.glass #nyStreak, body.glass #nyCountdown { isolation: isolate; }
+
+/* Шапка: квадратная подложка убрана, блок кнопок остаётся со стеклом */
+header {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+body.glass .header-actions,
+body[data-theme] .header-actions,
+body .header-actions {
+  background: var(--glass-bg, rgba(255,255,255,.12)) !important;
+  border: 1px solid var(--glass-line, rgba(255,255,255,.2)) !important;
+  -webkit-backdrop-filter: blur(var(--gl-blur, 8px)) saturate(170%) !important;
+  backdrop-filter: blur(var(--gl-blur, 8px)) saturate(170%) !important;
+}
+
+/* Сугробы на верхних краях блоков (только новогодняя тема, в производительном режиме скрыты) */
+body.nyon :is(.category-card, #boardBtn, #treeBtn, a.btn[href$=".html"], #nyCountdown) {
+  position: relative;
+}
+body.nyon :is(.category-card, #boardBtn, #treeBtn, a.btn[href$=".html"], #nyCountdown)::before {
+  content: "";
+  position: absolute;
+  left: 6%;
+  right: 6%;
+  top: -11px;
+  height: 14px;
+  pointer-events: none;
+  z-index: 3;
+  background:
+    radial-gradient(ellipse 58% 70% at 50% 100%, #ffffff 0 62%, rgba(255,255,255,.92) 70%, rgba(255,255,255,0) 100%) 0 100% / 30px 14px repeat-x;
+  filter: drop-shadow(0 1px 1px rgba(40, 60, 110, .35));
+}
+body.perf.nyon :is(.category-card, #boardBtn, #treeBtn, a.btn[href$=".html"], #nyCountdown)::before { display: none; }
+
+/* Сугробы: сидят над верхним краем блока, без обрезки и без перекрытия */
+body.nyon :is(.category-card, #boardBtn, #treeBtn, a.btn[href$=".html"], #nyCountdown)::before {
+  content: "";
+  position: absolute;
+  left: 4%;
+  right: 4%;
+  top: -12px;
+  height: 12px;
+  background: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 12' preserveAspectRatio='none'><path d='M0 12 L0 9 A15 9 0 0 1 30 9A15 9 0 0 1 30 9A15 9 0 0 1 30 9A15 9 0 0 1 30 9A15 9 0 0 1 30 9A15 9 0 0 1 30 9A15 9 0 0 1 30 9A15 9 0 0 1 30 9A15 9 0 0 1 30 9A15 9 0 0 1 30 9 L300 12 Z' fill='%23ffffff' fill-opacity='.96'/></svg>") center bottom / 100% 100% no-repeat;
+  filter: drop-shadow(0 1px 1px rgba(40, 60, 110, .35));
+  pointer-events: none;
+  z-index: 3;
+}
+
+/* Сугробы разной высоты, отдельными горками над верхним краем блока */
+body.nyon :is(.category-card, #boardBtn, #treeBtn, a.btn[href$=".html"], #nyCountdown)::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -16px;
+  height: 16px;
+  background: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 16' preserveAspectRatio='none'><path d='M14 16 C22.4 11 61.6 11 70 16 Z' fill='%23ffffff' fill-opacity='.96'/><path d='M92 16 C101.0 2 143.0 2 152 16 Z' fill='%23ffffff' fill-opacity='.96'/><path d='M176 16 C182.9 7 215.1 7 222 16 Z' fill='%23ffffff' fill-opacity='.96'/><path d='M240 16 C246.9 12 279.1 12 286 16 Z' fill='%23ffffff' fill-opacity='.96'/></svg>") center bottom / 100% 100% no-repeat;
+  filter: drop-shadow(0 1px 1px rgba(40, 60, 110, .35));
+  pointer-events: none;
+  z-index: 3;
+}
+
+/* Снег лежит на верхнем крае блоков неровной кромкой, как в жизни */
+body.nyon :is(.category-card, #boardBtn, #treeBtn, a.btn[href$=".html"], #nyCountdown)::before {
+  content: "";
+  position: absolute;
+  left: 6%;
+  right: 6%;
+  top: -9px;
+  height: 14px;
+  background: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 14' preserveAspectRatio='none'><path d='M8 14 Q21.0 0 34.0 7 Q47.0 0 60 14 Z' fill='%23dfe9f7'/><path d='M72 14 Q78.5 6 85.0 10 Q91.5 6 98 14 Z' fill='%23dfe9f7'/><path d='M106 14 Q122.0 -4 138.0 5 Q154.0 -4 170 14 Z' fill='%23dfe9f7'/><path d='M182 14 Q188.0 4 194.0 9 Q200.0 4 206 14 Z' fill='%23dfe9f7'/><path d='M218 14 Q230.0 -2 242.0 6 Q254.0 -2 266 14 Z' fill='%23dfe9f7'/><path d='M276 14 Q281.0 6 286.0 10 Q291.0 6 296 14 Z' fill='%23dfe9f7'/><path d='M8 14 Q21.0 0 34.0 7 Q47.0 0 60 14 Z' transform='translate(0 -1)' fill='%23ffffff'/><path d='M72 14 Q78.5 6 85.0 10 Q91.5 6 98 14 Z' transform='translate(0 -1)' fill='%23ffffff'/><path d='M106 14 Q122.0 -4 138.0 5 Q154.0 -4 170 14 Z' transform='translate(0 -1)' fill='%23ffffff'/><path d='M182 14 Q188.0 4 194.0 9 Q200.0 4 206 14 Z' transform='translate(0 -1)' fill='%23ffffff'/><path d='M218 14 Q230.0 -2 242.0 6 Q254.0 -2 266 14 Z' transform='translate(0 -1)' fill='%23ffffff'/><path d='M276 14 Q281.0 6 286.0 10 Q291.0 6 296 14 Z' transform='translate(0 -1)' fill='%23ffffff'/></svg>") center bottom / 100% 100% no-repeat;
+  filter: drop-shadow(0 1px 1px rgba(40, 60, 110, .35));
+  pointer-events: none;
+  z-index: 3;
+}
+
+/* Снег: тонкая неровная шапка по верхнему краю блоков, как в референсе */
+body.nyon :is(.category-card, #boardBtn, #treeBtn, a.btn[href$=".html"], #nyCountdown)::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -7px;
+  height: 12px;
+  background: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 12' preserveAspectRatio='none'><path d='M0 12 Q12.0 4 24 10 Q33.0 6 42 11 Q55.0 -2 68 9 Q75.5 0 83 9 Q91.0 6 99 11 Q107.5 -2 116 9 Q128.5 6 141 11 Q148.5 4 156 10 Q171.0 -4 186 8 Q196.0 -4 206 8 Q213.5 -2 221 9 Q229.0 6 237 11 Q250.5 -2 264 9 Q277.5 -2 291 9 Q295.5 0 300 9 L300 12 Z' fill='%23ffffff' fill-opacity='.97'/></svg>") center bottom / 100% 100% no-repeat;
+  filter: drop-shadow(0 1px 1px rgba(40, 60, 110, .3));
+  pointer-events: none;
+  z-index: 3;
+}
+
+/* Снег: ниже и ровнее, лежит над краем и не заходит на кнопки */
+body.nyon :is(.category-card, #boardBtn, #treeBtn, a.btn[href$=".html"], #nyCountdown)::before {
+  top: -9px;
+  height: 9px;
+  background: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 9' preserveAspectRatio='none'><path d='M0 9 Q23.5 1 47 9 Q76.0 3 105 9 Q133.5 1 162 9 Q184.0 1 206 9 Q231.5 5 257 9 Q278.5 1 300 9 Z' fill='%23ffffff' fill-opacity='.97'/></svg>") center bottom / 100% 100% no-repeat;
+}
+
+/* Три вида снега: мелкие блоки, широкие кнопки, таймер */
+body.nyon .category-card::before {
+  background: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 9' preserveAspectRatio='none'><path d='M0 9 Q9.5 5 19 9 Q29.0 1 39 9 Q48.5 1 58 9 Q67.5 1 77 9 Q87.0 5 97 9 Q107.5 1 118 9 Q125.5 3 133 9 Q140.0 3 147 9 Q157.0 1 167 9 Q176.5 1 186 9 Q197.0 1 208 9 Q218.5 1 229 9 Q236.0 5 243 9 Q249.5 1 256 9 Q265.5 5 275 9 Q283.0 1 291 9 Q295.5 5 300 9 Z' fill='%23ffffff' fill-opacity='.97'/></svg>") center bottom / 100% 100% no-repeat;
+}
+
+body.nyon #boardBtn, #treeBtn, a.btn[href$=".html"]::before {
+  background: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 9' preserveAspectRatio='none'><path d='M0 9 Q24.5 5 49 9 Q68.0 5 87 9 Q107.5 5 128 9 Q153.0 3 178 9 Q201.0 3 224 9 Q239.0 5 254 9 Q276.0 3 298 9 Q299.0 5 300 9 Z' fill='%23ffffff' fill-opacity='.97'/></svg>") center bottom / 100% 100% no-repeat;
+}
+
+body.nyon #nyCountdown::before {
+  background: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 9' preserveAspectRatio='none'><path d='M0 9 Q40.0 1 80 9 Q128.0 1 176 9 Q224.0 3 272 9 Q286.0 1 300 9 Z' fill='%23ffffff' fill-opacity='.97'/></svg>") center bottom / 100% 100% no-repeat;
+}
+
+/* Снег как в референсе: тонкая мягкая кромка по всему верхнему краю блоков */
+body.nyon :is(.category-card, #boardBtn, #treeBtn, a.btn[href$=".html"], #nyCountdown)::before {
+  top: -6px;
+  height: 8px;
+  left: 0;
+  right: 0;
+  background: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 8' preserveAspectRatio='none'><path d='M0 8 Q10.0 6 20 8 Q25.5 2 31 8 Q36.0 2 41 8 Q48.0 2 55 8 Q61.5 2 68 8 Q74.5 4 81 8 Q87.0 6 93 8 Q98.5 4 104 8 Q114.0 2 124 8 Q133.0 4 142 8 Q147.5 6 153 8 Q162.5 6 172 8 Q180.0 2 188 8 Q193.0 4 198 8 Q203.0 4 208 8 Q213.5 4 219 8 Q225.5 6 232 8 Q238.5 6 245 8 Q254.0 4 263 8 Q272.5 6 282 8 Q287.0 6 292 8 Q296.0 4 300 8 Z' fill='%23f4f8ff' fill-opacity='.92'/></svg>") center bottom / 100% 100% no-repeat;
+  filter: drop-shadow(0 0 2px rgba(220, 235, 255, .45));
+}
+
+/* Новогодний снег: мягкие сугробы по верхнему краю блоков, плавное появление */
+body.nyon :is(.category-card, #boardBtn, #treeBtn, a.btn[href$=".html"], #nyCountdown)::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -10px;
+  height: 12px;
+  background: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 12' preserveAspectRatio='none'><defs><linearGradient id='g' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='%23ffffff'/><stop offset='.7' stop-color='%23f1f6ff'/><stop offset='1' stop-color='%23c9dcf2'/></linearGradient></defs><path d='M0 12 L0 7 Q36 5 52.5 5.0 Q69 5 84.0 4.5 Q99 4 112.0 6.5 Q125 9 138.5 6.5 Q152 4 163.0 5.0 Q174 6 190.0 7.0 Q206 8 225.0 6.0 Q244 4 262.0 5.0 Q280 6 290.0 5.0 Q300 4 300 4 L300 12 Z' fill='url(%23g)'/></svg>") center bottom / 100% 100% no-repeat;
+  filter: drop-shadow(0 1px 1px rgba(40, 60, 110, .3));
+  pointer-events: none;
+  z-index: 3;
+  animation: snowIn .7s cubic-bezier(.2, .8, .2, 1) both;
+}
+@keyframes snowIn {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+body.nyon .category-card,
+body.nyon .btn {
+  transition: transform .25s cubic-bezier(.2, .8, .2, 1), box-shadow .25s ease, filter .25s ease;
+}
+@media (prefers-reduced-motion: reduce) {
+  body.nyon :is(.category-card, #boardBtn, #treeBtn, a.btn[href$=".html"], #nyCountdown)::before { animation: none; }
+}
+
+/* Три варианта снега: 1 — категории, 2 — широкие кнопки, 3 — таймер. Без обрезки по краям. */
+body.nyon .category-card::before {
+  left: 10px;
+  right: 10px;
+  top: -13px;
+  height: 14px;
+  background: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 14' preserveAspectRatio='none'><defs><linearGradient id='g' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='%23ffffff'/><stop offset='.7' stop-color='%23f1f6ff'/><stop offset='1' stop-color='%23c9dcf2'/></linearGradient></defs><path d='M0 14 L0 13 Q36 8 52.5 7.0 Q69 6 84.0 6.0 Q99 6 112.0 5.5 Q125 5 138.5 7.5 Q152 10 163.0 7.5 Q174 5 190.0 6.0 Q206 7 225.0 8.0 Q244 9 262.0 7.0 Q280 5 290.0 9.0 Q300 13 300 13 L300 14 Z' fill='url(%23g)'/></svg>") center bottom / 100% 100% no-repeat;
+}
+
+body.nyon #boardBtn, #treeBtn, a.btn[href$=".html"]::before {
+  left: 10px;
+  right: 10px;
+  top: -9px;
+  height: 8px;
+  background: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 8' preserveAspectRatio='none'><defs><linearGradient id='g' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='%23ffffff'/><stop offset='.7' stop-color='%23f1f6ff'/><stop offset='1' stop-color='%23c9dcf2'/></linearGradient></defs><path d='M0 8 L0 7 Q15 4 25.5 4.5 Q36 5 46.0 4.5 Q56 4 63.0 4.0 Q70 4 78.5 4.5 Q87 5 97.5 5.0 Q108 5 117.5 4.5 Q127 4 138.0 5.0 Q149 6 159.5 6.0 Q170 6 176.5 5.0 Q183 4 193.5 5.0 Q204 6 210.0 5.0 Q216 4 225.5 4.5 Q235 5 243.0 4.5 Q251 4 261.0 5.0 Q271 6 278.5 5.0 Q286 4 293.0 5.5 Q300 7 300 7 L300 8 Z' fill='url(%23g)'/></svg>") center bottom / 100% 100% no-repeat;
+}
+
+body.nyon #nyCountdown::before {
+  left: 10px;
+  right: 10px;
+  top: -20px;
+  height: 20px;
+  background: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 20' preserveAspectRatio='none'><defs><linearGradient id='g' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='%23ffffff'/><stop offset='.7' stop-color='%23f1f6ff'/><stop offset='1' stop-color='%23c9dcf2'/></linearGradient></defs><path d='M0 20 L0 19 Q55 9 86.5 8.5 Q118 8 154.0 6.5 Q190 5 221.5 7.5 Q253 10 276.5 14.5 Q300 19 300 19 L300 20 Z' fill='url(%23g)'/></svg>") center bottom / 100% 100% no-repeat;
+}
+
+/* Сугробы как в новогодней теме: белые холмы, растут от нижнего края блока вверх, без обрезки */
+body.nyon :is(.category-card, #boardBtn, #treeBtn, a.btn[href$=".html"], #nyCountdown)::before {
+  left: 0;
+  right: 0;
+  top: -22px;
+  height: 30px;
+  background:
+    radial-gradient(ellipse 18% 100% at 9% 100%, #fff 96%, transparent 100%),
+    radial-gradient(ellipse 22% 80% at 31% 100%, #f4f8ff 96%, transparent 100%),
+    radial-gradient(ellipse 16% 100% at 52% 100%, #fff 96%, transparent 100%),
+    radial-gradient(ellipse 24% 70% at 74% 100%, #f4f8ff 96%, transparent 100%),
+    radial-gradient(ellipse 14% 90% at 92% 100%, #fff 96%, transparent 100%);
+  filter: drop-shadow(0 -1px 4px rgba(255, 255, 255, .25));
+  opacity: .95;
+}
+
+/* Снег также отображается на кнопках таблицы рекордов, ёлки и онлайн-игр. */
+body.nyon :is(#boardBtn, #treeBtn, a.btn[href$=".html"])::before {
+  display: block;
+}
+body.nyon :is(.category-card, #nyCountdown)::before {
+  left: 0;
+  right: 0;
+  top: -12px;
+  height: 14px;
+  background:
+    radial-gradient(ellipse 16% 100% at 12% 100%, #fff 96%, transparent 100%),
+    radial-gradient(ellipse 18% 70% at 34% 100%, #f4f8ff 96%, transparent 100%),
+    radial-gradient(ellipse 14% 100% at 56% 100%, #fff 96%, transparent 100%),
+    radial-gradient(ellipse 18% 62% at 78% 100%, #f4f8ff 96%, transparent 100%),
+    radial-gradient(ellipse 12% 90% at 94% 100%, #fff 96%, transparent 100%);
+  filter: drop-shadow(0 1px 2px rgba(40, 60, 110, .25));
+  opacity: .92;
+}
+
+/* Сугробы: без обрезки по краям, концы плавно растворяются */
+body.nyon :is(.category-card, #nyCountdown)::before {
+  left: 8px;
+  right: 8px;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 12%, #000 88%, transparent 100%);
+          mask-image: linear-gradient(90deg, transparent 0, #000 12%, #000 88%, transparent 100%);
+}
+
+/* Единая форма сугроба для всех видимых снежных блоков:
+   плавный скат к обоим краям с чётким закруглённым окончанием. */
+body.nyon :is(.category-card, #boardBtn, #treeBtn, a.btn[href$=".html"], #nyCountdown)::before {
+  content: "";
+  position: absolute;
+  left: 3%;
+  right: 3%;
+  top: -20px;
+  height: 20px;
+  -webkit-mask-image: none;
+  mask-image: none;
+  background: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 20' preserveAspectRatio='none'><defs><linearGradient id='snow' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='%23ffffff'/><stop offset='.72' stop-color='%23f1f6ff'/><stop offset='1' stop-color='%23dce8f7'/></linearGradient></defs><path d='M0 20 C8 20 10 15 18 13 C28 10 38 8 51 8 C72 8 82 10 99 7 C117 4 128 3 145 6 C163 9 174 11 190 8 C208 4 222 3 239 6 C257 9 270 11 282 13 C291 15 293 20 300 20 Z' fill='url(%23snow)'/></svg>") center bottom / 100% 100% no-repeat;
+}
+
+
+/* Четыре быстрых действия: одна колонка, одинаковая ширина и равные интервалы. */
+#categoriesScreen > .quick-actions {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: stretch;
+  align-items: stretch;
+  row-gap: 12px;
+  column-gap: 0;
+  width: min(100%, 500px);
+  margin: 20px auto;
+  padding: 0;
+  box-sizing: border-box;
+}
+#categoriesScreen > .quick-actions > .btn {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  max-width: none;
+  min-height: 0;
+  margin: 0 !important;
+  justify-self: stretch;
+  align-self: stretch;
+  box-sizing: border-box;
+  text-align: center;
+  white-space: normal;
+}
+/* Снег отключён только на этих четырёх кнопках. */
+body.nyon #categoriesScreen > .quick-actions > .btn::before {
+  display: none !important;
+  content: none !important;
+}
+
+
+/* Liquid Glass не отключается для элементов, которые observer ещё не успел отметить.
+   Полное отключение размытия остаётся только в отдельном режиме производительности. */
+
+/* Спокойное, плавное мерцание лампочек гирлянды */
+.xmas-string .bulb {
+  animation-duration: 2.4s;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+  opacity: 1;
+  filter: drop-shadow(0 0 4px currentColor);
+  will-change: opacity;
+}
+/* Две группы попеременно: красный+жёлтый, затем зелёный+синий, каждые 1.5 с */
+.xmas-string .bulb.g0 { animation-name: flGroupA; }
+.xmas-string .bulb.g1 { animation-name: flGroupB; }
+/* Каждое состояние 1.2 с: горит → плавно гаснет, не до нуля (выключенные видны), и наоборот. */
+@keyframes flGroupA {
+  0%, 45% { opacity: 1; }
+  55%, 95% { opacity: .42; }
+  100% { opacity: 1; }
+}
+@keyframes flGroupB {
+  0%, 45% { opacity: .42; }
+  55%, 95% { opacity: 1; }
+  100% { opacity: .42; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .xmas-string .bulb {
+    animation: none;
+    opacity: 1;
+  }
+}
+
+
+/* Восстановление новогоднего снега поверх интерфейса */
+body.nyon .snow {
+  z-index: 5 !important;
+  opacity: .78;
+  pointer-events: none !important;
+}
+body.nyon #categoriesScreen .quick-actions-redesign > :is(button, a)::before,
+body.nyon #nyStreak::before {
+  content: "";
+  position: absolute;
+  left: 3%;
+  right: 3%;
+  top: -13px;
+  height: 14px;
+  pointer-events: none;
+  z-index: 4;
+  background: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 14' preserveAspectRatio='none'><defs><linearGradient id='snowcap' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='%23ffffff'/><stop offset='.72' stop-color='%23f1f6ff'/><stop offset='1' stop-color='%23dce8f7'/></linearGradient></defs><path d='M0 14 C8 14 10 9 18 7 C28 4 38 3 51 3 C72 3 82 5 99 2 C117 -1 128 -1 145 2 C163 5 174 7 190 4 C208 0 222 0 239 2 C257 5 270 7 282 9 C291 11 293 14 300 14 Z' fill='url(%23snowcap)'/></svg>") center bottom / 100% 100% no-repeat;
+  filter: drop-shadow(0 1px 2px rgba(40,60,110,.25));
+}
+body.nyon #categoriesScreen .quick-actions-redesign > :is(button, a),
+body.nyon #nyStreak {
+  position: relative;
+  overflow: visible;
+}
+body.perf.nyon .snow { display: none !important; }
+
+
+/* Снежные шапки на категориях «Аркады» и «Головоломки» */
+body.nyon #categoriesScreen .category-card[data-cat="arcade"],
+body.nyon #categoriesScreen .category-card[data-cat="puzzle"] {
+  position: relative;
+  overflow: visible !important;
+}
+body.nyon #categoriesScreen .category-card[data-cat="arcade"]::before,
+body.nyon #categoriesScreen .category-card[data-cat="puzzle"]::before {
+  content: "";
+  display: block;
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  top: -13px;
+  height: 14px;
+  z-index: 4;
+  pointer-events: none;
+  background: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 14' preserveAspectRatio='none'><defs><linearGradient id='g' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='%23ffffff'/><stop offset='.7' stop-color='%23f1f6ff'/><stop offset='1' stop-color='%23c9dcf2'/></linearGradient></defs><path d='M0 14 L0 13 Q36 8 52.5 7 Q69 6 84 6 Q99 6 112 5.5 Q125 5 138.5 7.5 Q152 10 163 7.5 Q174 5 190 6 Q206 7 225 8 Q244 9 262 7 Q280 5 290 9 Q300 13 300 13 L300 14 Z' fill='url(%23g)'/></svg>") center bottom / 100% 100% no-repeat;
+  filter: drop-shadow(0 1px 2px rgba(40,60,110,.25));
+}
+
+
+/* Liquid Glass должен работать и на мобильных экранах.
+   Профиль остаётся исключением: для него сохранён непрозрачный Telegram-стиль. */
+body.glass:not(.perf) :is(.card, .shop-item, .category-card, .toggle-row, .glass-panel, .controls,
+  .btn.secondary, .stat-box, .profile-stats > *, .profile-io, .gamehead, .control-btn,
+  .setting-row, .game-stats, .record-row, .acc-row, .records-list,
+  #nyCountdown, .icon-btn, .header-actions, .toast) {
+  -webkit-backdrop-filter: blur(var(--gl-blur, 8px)) saturate(160%) !important;
+  backdrop-filter: blur(var(--gl-blur, 8px)) saturate(160%) !important;
+}
+body[data-theme="light"] #profileModal .about-row .btn {
+  color: #0b1420 !important;
+}
+
+
+/* Единая художественная доводка игровых полей: фактурные поверхности вместо плоских заливок. */
+#gamePanel canvas {
+  background-color: transparent;
+  background-image:
+    radial-gradient(ellipse at 16% 12%, rgba(120,190,220,.13), transparent 42%),
+    radial-gradient(ellipse at 86% 88%, rgba(90,110,190,.10), transparent 46%),
+    linear-gradient(145deg, rgba(7,15,29,.92), rgba(13,28,43,.96) 52%, rgba(7,13,26,.98));
+  border: 1px solid rgba(180,210,235,.22);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.08), inset 0 -24px 48px rgba(0,0,0,.18), 0 12px 30px rgba(0,0,0,.20);
+}
+#gamePanel .board2048 {
+  background:
+    radial-gradient(ellipse at 18% 12%, rgba(255,255,255,.12), transparent 44%),
+    radial-gradient(ellipse at 85% 90%, rgba(20,40,65,.28), transparent 48%),
+    linear-gradient(145deg,#17283b,#243b50 52%,#142438);
+  border:1px solid rgba(190,220,245,.22);
+  box-shadow:inset 0 2px 8px rgba(0,0,0,.3),0 12px 28px rgba(0,0,0,.2);
+}
+#gamePanel .memory-board { padding:8px; border-radius:20px; background:radial-gradient(ellipse at 20% 10%,rgba(180,140,255,.16),transparent 48%),linear-gradient(145deg,#171a30,#292344 55%,#151b2d); border:1px solid rgba(190,170,255,.20); box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 12px 28px rgba(0,0,0,.22); }
+#gamePanel #tttBoard { padding:10px; border-radius:22px; background:radial-gradient(ellipse at 50% 0%,rgba(90,190,210,.18),transparent 55%),linear-gradient(145deg,#102a36,#1a3b48 55%,#10232f); border:1px solid rgba(130,220,230,.22); box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 12px 28px rgba(0,0,0,.22); }
+#gamePanel .checkers-board { border:5px solid #5b3b25; box-shadow:0 12px 28px rgba(0,0,0,.32),inset 0 0 0 1px rgba(255,235,190,.35); }
+#gamePanel .cards-table,#gamePanel .bj-table { background:radial-gradient(ellipse at 50% 0%,rgba(100,220,170,.18),transparent 58%),radial-gradient(ellipse at 12% 100%,rgba(20,100,65,.20),transparent 48%),linear-gradient(145deg,#082d20,#105038 54%,#08291e); border:1px solid rgba(190,225,195,.22); box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 14px 32px rgba(0,0,0,.24); }
+#gamePanel .seat { background:rgba(3,18,14,.34); border-color:rgba(210,235,220,.14); }
+#gamePanel .wordle-grid { padding:10px; border-radius:18px; background:radial-gradient(ellipse at 20% 0%,rgba(110,180,150,.13),transparent 52%),linear-gradient(145deg,#152b28,#203a34 58%,#142622); border:1px solid rgba(170,220,190,.18); }
+#gamePanel .tetris-next { background:radial-gradient(ellipse at 25% 15%,rgba(130,180,255,.16),transparent 52%),linear-gradient(145deg,#121a32,#202b4a); box-shadow:inset 0 2px 8px rgba(0,0,0,.28); }
+body[data-theme="light"] #gamePanel canvas { background-image:radial-gradient(ellipse at 18% 12%,rgba(255,255,255,.9),transparent 44%),radial-gradient(ellipse at 85% 90%,rgba(100,145,190,.14),transparent 48%),linear-gradient(145deg,#dceaf5,#c6d9e9 55%,#d7e5ef); }
+body[data-theme="light"] #gamePanel .board2048 { background:radial-gradient(ellipse at 18% 12%,rgba(255,255,255,.85),transparent 44%),linear-gradient(145deg,#d8e5ee,#c6d8e7 55%,#d2e0eb); }
+body[data-theme="light"] #gamePanel .memory-board { background:radial-gradient(ellipse at 20% 10%,rgba(255,255,255,.9),transparent 48%),linear-gradient(145deg,#e4e0f0,#d6d2e8 55%,#e0e5ef); }
+body[data-theme="light"] #gamePanel #tttBoard { background:radial-gradient(ellipse at 50% 0%,rgba(255,255,255,.9),transparent 55%),linear-gradient(145deg,#d8e9eb,#c7dfe2 55%,#dce9ed); }
+body[data-theme="light"] #gamePanel .cards-table,body[data-theme="light"] #gamePanel .bj-table { background:radial-gradient(ellipse at 50% 0%,rgba(255,255,255,.15),transparent 58%),linear-gradient(145deg,#175b43,#26765a 54%,#174e3b); }
+
+
+/* Акцент счётчика стрика: оттенок берётся из палитры каждой выбранной темы. */
+#nyStreak #nyStreakValue {
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    min-width: 2.1em;
+    margin: 0 3px;
+    padding: 2px 9px;
+    border-radius: 10px;
+    color: var(--accent) !important;
+    background: color-mix(in srgb, var(--accent) 17%, transparent) !important;
+    border: 1px solid color-mix(in srgb, var(--accent) 52%, transparent);
+    box-shadow: 0 0 14px color-mix(in srgb, var(--accent) 22%, transparent),
+                inset 0 1px 0 rgba(255,255,255,.13);
+    font-size: 20px !important;
+    font-weight: 900 !important;
+    line-height: 1.25;
+    letter-spacing: .2px;
+    font-variant-numeric: tabular-nums;
+    vertical-align: middle;
+    text-shadow: 0 1px 10px color-mix(in srgb, var(--accent) 24%, transparent);
+}
+body[data-theme="light"] #nyStreak #nyStreakValue {
+    background: color-mix(in srgb, var(--accent) 13%, white) !important;
+    border-color: color-mix(in srgb, var(--accent) 48%, transparent);
+    box-shadow: 0 2px 9px color-mix(in srgb, var(--accent) 16%, transparent);
+}
+
+
+
+/* =========================================================
+   FLADE THEMES — художественные мотивы и предметные детали
+   У каждой темы свой узнаваемый визуальный язык, не только цвет.
+   ========================================================= */
+body[data-theme]::before {
+  background-repeat: repeat;
+  background-position: center top;
+  background-size: 180px 180px;
+  opacity: .2;
+}
+/* Dark — ночное небо, созвездия и маленькие звёзды. */
+body[data-theme="dark"]::before {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cg fill='none' stroke='%23a78bfa' stroke-width='1.4' opacity='.9'%3E%3Cpath d='M22 30l25 18 18-12 22 25M112 112l19-20 22 12 10 26'/%3E%3C/g%3E%3Cg fill='%23d8ccff'%3E%3Ccircle cx='22' cy='30' r='2'/%3E%3Ccircle cx='47' cy='48' r='2.5'/%3E%3Ccircle cx='65' cy='36' r='1.8'/%3E%3Ccircle cx='87' cy='61' r='2'/%3E%3Ccircle cx='112' cy='112' r='2'/%3E%3Ccircle cx='131' cy='92' r='2.4'/%3E%3Ccircle cx='150' cy='104' r='1.8'/%3E%3C/g%3E%3Cpath d='M145 25v12m-6-6h12M35 118v10m-5-5h10' stroke='%23a78bfa' stroke-width='1.5'/%3E%3C/svg%3E");
+  background-size: 180px 180px; opacity: .24;
+}
+/* Light — лёгкая бумажная фактура с тонкими полями и штампами. */
+body[data-theme="light"]::before {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cg fill='none' stroke='%235b7894' stroke-width='1' opacity='.25'%3E%3Cpath d='M12 18h42M12 24h28M105 118h42M105 124h30'/%3E%3Crect x='103' y='18' width='35' height='25' rx='3'/%3E%3Cpath d='M109 31l7 6 15-15'/%3E%3C/g%3E%3Ccircle cx='31' cy='112' r='9' fill='none' stroke='%235b7894' opacity='.18'/%3E%3C/svg%3E");
+  background-size: 160px 160px; opacity: .28;
+}
+/* Purple — магические созвездия, искры и рунические точки. */
+body[data-theme="purple"]::before {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='190' height='190' viewBox='0 0 190 190'%3E%3Cg fill='none' stroke='%23d49aff' stroke-width='1.5' opacity='.75'%3E%3Cpath d='M25 42l24-17 19 26 26-8M115 125l22-20 25 14'/%3E%3Cpath d='M137 28l5 11 12 2-9 8 2 12-10-6-10 6 2-12-9-8 12-2z'/%3E%3C/g%3E%3Cg fill='%23ead4ff'%3E%3Ccircle cx='25' cy='42' r='2'/%3E%3Ccircle cx='49' cy='25' r='2'/%3E%3Ccircle cx='68' cy='51' r='2'/%3E%3Ccircle cx='94' cy='43' r='2'/%3E%3Ccircle cx='115' cy='125' r='2'/%3E%3Ccircle cx='137' cy='105' r='2'/%3E%3Ccircle cx='162' cy='119' r='2'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 190px 190px; opacity: .23;
+}
+/* Ocean — контуры волн, пузырьки и силуэты ракушек. */
+body[data-theme="ocean"]::before {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='140' viewBox='0 0 180 140'%3E%3Cg fill='none' stroke='%2343d9d0' stroke-width='2' opacity='.8'%3E%3Cpath d='M0 34q22-18 45 0t45 0 45 0 45 0M0 48q22-18 45 0t45 0 45 0 45 0'/%3E%3Ccircle cx='35' cy='94' r='8'/%3E%3Ccircle cx='56' cy='75' r='4'/%3E%3Ccircle cx='139' cy='88' r='6'/%3E%3Cpath d='M102 112q-14-18 0-30 14 12 0 30zm0 0v-30m-10 20 10-10 10 10'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 180px 140px; opacity: .22;
+}
+/* Cyberpunk — дорожки печатной платы, узлы и неоновые соединения. */
+body[data-theme="cyberpunk"]::before {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='150' viewBox='0 0 150 150'%3E%3Cg fill='none' stroke='%2300ffff' stroke-width='2' opacity='.8'%3E%3Cpath d='M8 25h28v18h20v-9h24M142 112h-25V92H93V72H72M12 126h22v-20h20'/%3E%3C/g%3E%3Cg fill='%23ff00ff'%3E%3Ccircle cx='8' cy='25' r='3'/%3E%3Ccircle cx='80' cy='34' r='3'/%3E%3Ccircle cx='72' cy='72' r='3'/%3E%3Ccircle cx='117' cy='112' r='3'/%3E%3Ccircle cx='12' cy='126' r='3'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 150px 150px; opacity: .3;
+}
+/* Retro — пиксельные аркадные символы, кассетные катушки и scanlines. */
+body[data-theme="retro"]::before {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='144' height='144' viewBox='0 0 144 144'%3E%3Cg fill='none' stroke='%23f4d35e' stroke-width='3' opacity='.8'%3E%3Crect x='14' y='18' width='42' height='27' rx='3'/%3E%3Ccircle cx='27' cy='31' r='7'/%3E%3Ccircle cx='43' cy='31' r='7'/%3E%3Cpath d='M20 88h8v-8h8v16h8v-8h8M94 20h8v8h8v8h-8v8h-8v-8h-8v-8h8z'/%3E%3C/g%3E%3Cpath d='M12 116h120M12 122h120' stroke='%23ee964b' stroke-width='2' opacity='.45'/%3E%3C/svg%3E");
+  background-size: 144px 144px; opacity: .25;
+}
+/* Forest — листья, ветви и древесные кольца. */
+body[data-theme="forest"]::before {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='170' height='170' viewBox='0 0 170 170'%3E%3Cg fill='none' stroke='%2370d68a' stroke-width='2' opacity='.8'%3E%3Cpath d='M18 135q30-26 48-72M38 104q-20-2-22-22 20 0 22 22zm10-19q-2-20 18-28 2 20-18 28zm-20 31q-17 5-27-10 17-9 27 10z'/%3E%3Cellipse cx='125' cy='118' rx='25' ry='16'/%3E%3Cellipse cx='125' cy='118' rx='16' ry='9'/%3E%3Cellipse cx='125' cy='118' rx='7' ry='4'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 170px 170px; opacity: .25;
+}
+/* Toxic — предупреждающие знаки, пузырьки и химические формулы. */
+body[data-theme="toxic"]::before {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='150' viewBox='0 0 150 150'%3E%3Cg fill='none' stroke='%237dff3a' stroke-width='2.5' opacity='.8'%3E%3Cpath d='M24 18l18 32H6zM24 29v10m0 5v2'/%3E%3Ccircle cx='105' cy='35' r='13'/%3E%3Ccircle cx='105' cy='35' r='5'/%3E%3Cpath d='M84 102h40m-20-20v40M20 105l8-8 8 8-8 8z'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 150px 150px; opacity: .25;
+}
+/* Dracula — витражные арки, летучие мыши и лунные акценты. */
+body[data-theme="dracula"]::before {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='170' height='170' viewBox='0 0 170 170'%3E%3Cg fill='none' stroke='%23c86bff' stroke-width='2' opacity='.8'%3E%3Cpath d='M18 120V70a34 34 0 0 1 68 0v50M30 120V72a22 22 0 0 1 44 0v48M108 35q8-10 16 0 8-10 16 0l-4 14-12-6-12 6z'/%3E%3C/g%3E%3Cpath d='M118 105q-12-14 0-27 12 13 0 27z' fill='%23ff5d8f' opacity='.65'/%3E%3C/svg%3E");
+  background-size: 170px 170px; opacity: .24;
+}
+
+/* Декоративная отделка поверхностей и элементов интерфейса в цвет темы. */
+body[data-theme="retro"] :is(.category-card, .shop-block, .card, .gamehead) {
+  border-radius: 7px;
+  border-color: color-mix(in srgb, var(--accent) 42%, var(--line));
+  box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--accent) 9%, transparent), 4px 4px 0 rgba(0,0,0,.2);
+}
+body[data-theme="retro"] :is(.category-card, .shop-block)::after {
+  content: "◆";
+  position: absolute;
+  right: 12px;
+  top: 9px;
+  color: var(--accent);
+  opacity: .65;
+  font-size: 12px;
+  pointer-events: none;
+}
+body[data-theme="forest"] :is(.category-card, .shop-block, .card, .gamehead) {
+  border-color: color-mix(in srgb, #70d68a 35%, var(--line));
+  box-shadow: inset 0 1px 0 rgba(190,255,205,.08), 0 8px 24px rgba(0,0,0,.13);
+}
+body[data-theme="dracula"] :is(.category-card, .shop-block, .card, .gamehead) {
+  border-color: color-mix(in srgb, #c86bff 38%, var(--line));
+  box-shadow: inset 0 1px 0 rgba(255,190,230,.08), 0 8px 26px rgba(20,0,30,.2);
+}
+body[data-theme="toxic"] :is(.category-card, .shop-block, .card, .gamehead) {
+  border-color: color-mix(in srgb, #7dff3a 36%, var(--line));
+}
+body[data-theme="cyberpunk"] :is(.category-card, .shop-block, .card, .gamehead) {
+  border-color: color-mix(in srgb, #00ffff 38%, var(--line));
+  box-shadow: inset 0 0 18px rgba(0,255,255,.035), 0 0 16px rgba(255,0,255,.06);
+}
+body[data-theme="ocean"] :is(.category-card, .shop-block, .card, .gamehead) {
+  border-color: color-mix(in srgb, #43d9d0 34%, var(--line));
+}
+body[data-theme="purple"] :is(.category-card, .shop-block, .card, .gamehead) {
+  border-color: color-mix(in srgb, #d49aff 34%, var(--line));
+}
+body[data-theme="light"] :is(.category-card, .shop-block, .card, .gamehead) {
+  border-color: rgba(57,120,214,.22);
+  box-shadow: 0 8px 22px rgba(40,70,105,.08);
+}
+/* В игровых панелях сохраняем читаемость, добавляя только тематическую рамку. */
+body[data-theme="retro"] #gamePanel { border-color: rgba(244,211,94,.42); }
+body[data-theme="forest"] #gamePanel { border-color: rgba(112,214,138,.36); }
+body[data-theme="dracula"] #gamePanel { border-color: rgba(200,107,255,.38); }
+body[data-theme="toxic"] #gamePanel { border-color: rgba(125,255,58,.38); }
+body[data-theme="cyberpunk"] #gamePanel { border-color: rgba(0,255,255,.4); }
+@media (prefers-reduced-motion: reduce) {
+  body[data-theme] :is(.category-card, .shop-block, .card) { transition: none !important; }
+}
+
+
+/* Игровые скины: материальные детали на поле, а не только смена градиента. */
+#gamePanel[data-skin] {
+  position: relative;
+  isolation: isolate;
+  border: 1px solid color-mix(in srgb, var(--skin-accent, #8cc9ff) 38%, transparent);
+}
+#gamePanel[data-skin] .gamehead {
+  padding: 10px 12px;
+  border-radius: 14px;
+  border: 1px solid rgba(255,255,255,.12);
+  background: linear-gradient(110deg,rgba(8,15,28,.32),rgba(255,255,255,.035));
+}
+#gamePanel[data-skin] :is(.board2048,.memory-board,#tttBoard,.checkers-board,.cards-table,.bj-table,.wordle-grid,.tetris-next) {
+  position: relative;
+  overflow: hidden;
+  background-image: var(--skin-field) !important;
+  background-size: var(--skin-size) !important;
+  background-repeat: repeat, repeat, no-repeat !important;
+  background-position: center !important;
+  border: 1px solid rgba(255,255,255,.2);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.12), 0 10px 26px rgba(0,0,0,.2);
+}
+#gamePanel[data-skin] .cards-table,
+#gamePanel[data-skin] .bj-table {
+  border-radius: 22px;
+  box-shadow: inset 0 0 0 5px rgba(255,255,255,.035), inset 0 0 32px rgba(0,0,0,.2), 0 12px 28px rgba(0,0,0,.22);
+}
+#gamePanel[data-skin] .memory-card,
+#gamePanel[data-skin] .ttt-cell,
+#gamePanel[data-skin] .tile2048,
+#gamePanel[data-skin] .wordle-cell {
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.16), 0 2px 6px rgba(0,0,0,.16);
+}
+#gamePanel[data-skin-key="brick"] .gamehead,
+#gamePanel[data-skin-key="brick"] .cards-table { border-color: rgba(224,154,104,.48); }
+#gamePanel[data-skin-key="glass"] .gamehead,
+#gamePanel[data-skin-key="glass"] .cards-table { border-color: rgba(125,220,235,.5); box-shadow: inset 0 0 24px rgba(120,225,245,.08),0 12px 28px rgba(0,0,0,.2); }
+#gamePanel[data-skin-key="neon"] .gamehead,
+#gamePanel[data-skin-key="nebula"] .gamehead,
+#gamePanel[data-skin-key="synth"] .gamehead { border-color: rgba(255,80,210,.48); box-shadow: 0 0 18px rgba(70,220,255,.08); }
+#gamePanel[data-skin-key="forest"] .gamehead,
+#gamePanel[data-skin-key="emerald"] .gamehead,
+#gamePanel[data-skin-key="bamboo"] .gamehead,
+#gamePanel[data-skin-key="village"] .gamehead { border-color: rgba(135,210,145,.42); }
+#gamePanel[data-skin-key="gold"] .gamehead,
+#gamePanel[data-skin-key="goldbj"] .gamehead,
+#gamePanel[data-skin-key="royal"] .gamehead { border-color: rgba(231,195,112,.55); box-shadow: inset 0 1px 0 rgba(255,232,170,.15),0 8px 22px rgba(0,0,0,.2); }
+#gamePanel[data-skin-key="lava"] .gamehead,
+#gamePanel[data-skin-key="fire"] .gamehead,
+#gamePanel[data-skin-key="red"] .gamehead { border-color: rgba(255,130,65,.5); }
+#gamePanel[data-skin-key="ice"] .gamehead,
+#gamePanel[data-skin-key="bluetable"] .gamehead,
+#gamePanel[data-skin-key="aqua"] .gamehead { border-color: rgba(115,220,245,.5); }
+#gamePanel[data-skin-key="paper"] .gamehead,
+#gamePanel[data-skin-key="ivory"] .gamehead { border-color: rgba(218,204,165,.55); }
+#gamePanel[data-skin-key="velvet"] .gamehead,
+#gamePanel[data-skin-key="bordeaux"] .gamehead { border-color: rgba(220,105,135,.5); }
+#gamePanel[data-skin-key="marble"] .gamehead,
+#gamePanel[data-skin-key="chalk"] .gamehead { border-color: rgba(215,230,240,.48); }
+#gamePanel[data-skin-key="court"] .gamehead { border-color: rgba(150,205,130,.48); }
+#gamePanel[data-skin-key="night"] .gamehead,
+#gamePanel[data-skin-key="nightk"] .gamehead { border-color: rgba(145,175,255,.5); }
+#gamePanel[data-skin-key="casino"] .cards-table,
+#gamePanel[data-skin-key="goldbj"] .bj-table,
+#gamePanel[data-skin-key="royal"] .bj-table {
+  box-shadow: inset 0 0 0 5px rgba(225,190,110,.12), inset 0 0 30px rgba(0,0,0,.24), 0 12px 28px rgba(0,0,0,.22);
+}
+#gamePanel[data-skin-key="village"] .cards-table,
+#gamePanel[data-skin-key="antique"] .cards-table {
+  box-shadow: inset 0 0 0 5px rgba(195,155,100,.13), inset 0 0 28px rgba(0,0,0,.22), 0 12px 28px rgba(0,0,0,.22);
+}
+#gamePanel[data-skin-key="bluetable"] .cards-table {
+  box-shadow: inset 0 0 0 5px rgba(100,205,230,.12), inset 0 0 28px rgba(0,0,0,.2), 0 12px 28px rgba(0,0,0,.22);
+}
+#gamePanel[data-skin-key="red"] .cards-table {
+  box-shadow: inset 0 0 0 5px rgba(245,120,125,.12), inset 0 0 28px rgba(0,0,0,.22), 0 12px 28px rgba(0,0,0,.22);
+}
+#gamePanel[data-skin-key="wood"] .checkers-board,
+#gamePanel[data-skin-key="village"] .cards-table { border: 5px solid #795034; }
+#gamePanel[data-skin-key="marble"] .checkers-board { border: 5px solid #9aabba; }
+#gamePanel[data-skin-key="neon"] .checkers-board { border: 5px solid #4b3b85; box-shadow: 0 0 20px rgba(80,220,255,.18); }
+@media (prefers-reduced-motion: reduce) {
+  #gamePanel[data-skin] * { transition-duration: 0s !important; }
+}
+
+/* Тосты всегда поверх модальных окон, включая админ-панель. */
+#toast { position: fixed !important; z-index: 2147483000 !important; pointer-events: none !important; }
+
+/* Значки профиля: размер под высоту ника, галочка → разработчик → ник. */
+.profile-name .name-badges svg.vbadge,
+.profile-name .name-badges svg.dbadge {
+  width: 0.95em !important;
+  height: 0.95em !important;
+  vertical-align: middle !important;
+}
+.profile-name .name-badges { gap: 4px; margin-right: 6px; }
+
+
+/* Loading screen: larger floating logo and a centered, framed progress area. */
+#loadingScreen {
+  overflow: hidden;
+}
+#loadingScreen::before {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  left: 50%;
+  top: 49%;
+  width: min(88vw, 610px);
+  height: min(46vh, 680px);
+  transform: translateX(-50%);
+  border: 1px solid color-mix(in srgb, var(--accent) 42%, var(--line));
+  border-radius: 34px;
+  background: color-mix(in srgb, var(--panel) 30%, transparent);
+  box-shadow: 0 16px 54px rgba(0,0,0,.12), inset 0 1px 0 rgba(255,255,255,.07);
+  pointer-events: none;
+}
+#loadingScreen .loading-icon {
+  z-index: 1;
+  top: 22%;
+  width: clamp(190px, 34vw, 232px);
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: contain;
+  border-radius: 0;
+  mix-blend-mode: screen;
+  box-shadow: none;
+  filter: drop-shadow(0 10px 22px rgba(0,0,0,.18));
+}
+#loadingScreen.shown .loading-icon {
+  top: 22%;
+  transform: translate(-50%, 0);
+}
+#loadingScreen .loading-rest {
+  z-index: 1;
+  top: 51%;
+  left: 50%;
+  right: auto;
+  width: min(88vw, 610px);
+  height: min(43vh, 630px);
+  transform: translate(-50%, 0);
+  justify-content: center;
+  gap: clamp(16px, 2.2vh, 25px);
+  padding: 22px clamp(18px, 5vw, 38px);
+}
+#loadingScreen.shown .loading-rest {
+  transform: translate(-50%, 0);
+}
+#loadingScreen .loading-logo {
+  font-size: clamp(32px, 8.5vw, 58px);
+  letter-spacing: clamp(1px, .4vw, 3px);
+}
+#loadingScreen .loading-tagline {
+  margin-top: -8px;
+  text-align: center;
+}
+#loadingScreen .loading-bar-wrap {
+  width: min(100%, 520px);
+  height: 12px;
+}
+#loadingScreen .loading-percent { font-size: 17px; }
+#loadingScreen .loading-stage { font-size: 15px; }
+#loadingScreen .loading-meme { font-size: 14px; }
+@media (max-height: 700px) {
+  #loadingScreen .loading-icon { top: 12%; width: clamp(150px, 27vh, 190px); }
+  #loadingScreen.shown .loading-icon { top: 12%; }
+  #loadingScreen::before { top: 43%; height: 52vh; }
+  #loadingScreen .loading-rest { top: 44%; height: 50vh; gap: 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #loadingScreen .loading-icon { animation: none !important; }
+}
+
+
+
+/* Постоянная светлая тема: нейтральный мягкий фон с лёгким doodle-узором. */
+body[data-theme="light"] {
+  background:
+    radial-gradient(ellipse at 12% 8%, rgba(205,224,211,.62), transparent 43%),
+    radial-gradient(ellipse at 88% 26%, rgba(207,222,237,.68), transparent 48%),
+    radial-gradient(ellipse at 50% 92%, rgba(226,220,237,.46), transparent 48%),
+    linear-gradient(145deg,#edf4ef 0%,#edf2f5 48%,#f1eff5 100%) !important;
+  background-attachment:fixed !important;
+}
+body[data-theme="light"]::before {
+  display:block !important;
+  z-index:0;
+  opacity:.30 !important;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240' viewBox='0 0 240 240'%3E%3Cg fill='none' stroke='%237b9588' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' opacity='.76'%3E%3Cpath d='M8 48 Q37 18 68 42 T130 49 M68 42 Q55 67 34 78 M68 42 Q91 64 111 68 M174 8 Q148 37 168 67 T203 119 M168 67 Q143 73 128 91 M168 67 Q191 80 212 99 M16 179 Q48 146 78 166 T135 185 M146 211 Q168 178 198 193 T235 210'/%3E%3Cpath d='M34 78 Q15 59 11 79 Q16 96 34 78Z M53 58 Q38 39 33 57 Q39 75 53 58Z M91 59 Q109 41 116 60 Q111 77 91 59Z M128 91 Q109 78 105 97 Q111 113 128 91Z M198 136 Q180 117 173 136 Q180 154 198 136Z M78 166 Q58 148 53 167 Q59 184 78 166Z M189 193 Q171 174 164 192 Q171 211 189 193Z'/%3E%3Cpath d='M25 121c0-9 12-9 12 0 0-9 12-9 12 0 0 9-12 17-12 17s-12-8-12-17Z M145 30c8-12 17-12 24 0-7 12-17 12-24 0Z M145 30l12-15 12 15 M105 137c0-8 10-8 10 0 0-8 10-8 10 0 0 8-10 15-10 15s-10-7-10-15Z M215 34l5 8 9 2-9 3-5 8-3-8-9-3 9-2Z'/%3E%3C/g%3E%3Cg fill='%2389a99a' opacity='.55'%3E%3Ccircle cx='16' cy='18' r='2'/%3E%3Ccircle cx='151' cy='174' r='2'/%3E%3Ccircle cx='205' cy='35' r='2'/%3E%3Ccircle cx='105' cy='205' r='2'/%3E%3C/g%3E%3C/svg%3E");
+  background-size:240px 240px;
+  background-repeat:repeat;
+  pointer-events:none;
+}
+
+
+/* =========================================================
+   LIGHT THEME FINAL CONTRAST PASS — all application surfaces
+   Rule: light surface => dark readable text; dark surface => light text.
+   ========================================================= */
+body[data-theme="light"] {
+  --text:#172b42;
+  --muted:#53677d;
+  --line:rgba(27,55,82,.20);
+  --panel:rgba(255,255,255,.94);
+  --card:rgba(255,255,255,.90);
+}
+body[data-theme="light"] :is(
+  header, main, section, article, nav, .screen, .panel, .card,
+  .category-card, .shop-block, .shop-item, .profile-card, .friend-card,
+  .achievement-card, .record-card, .settings-card, .account-card,
+  .modal-content, .modal-card, .menu-panel, .dropdown-menu,
+  .popover, .tooltip, .calendar, .daily-card, .coins-card
+) {
+  color:#172b42;
+}
+body[data-theme="light"] :is(
+  .screen h1,.screen h2,.screen h3,.screen h4,
+  .modal h1,.modal h2,.modal h3,.modal h4,
+  .card h1,.card h2,.card h3,.card h4,
+  .category-card h1,.category-card h2,.category-card h3,
+  .shop-block-title,.shop-name,.profile-name,.friend-name,
+  .setting-title,.achievement-title,.record-title
+) {
+  color:#172b42 !important;
+  -webkit-text-fill-color:#172b42 !important;
+  opacity:1 !important;
+}
+body[data-theme="light"] :is(
+  .screen p,.screen small,.screen label,.screen .muted,
+  .modal p,.modal small,.modal label,.modal .muted,
+  .shop-desc,.shop-block-sub,.profile-about,.friend-status,
+  .setting-desc,.achievement-desc,.record-desc,.hint,.subtitle
+) {
+  color:#53677d !important;
+  -webkit-text-fill-color:#53677d !important;
+  opacity:1 !important;
+}
+body[data-theme="light"] :is(
+  .card,.category-card,.profile-card,.friend-card,.achievement-card,
+  .record-card,.settings-card,.account-card,.menu-panel,
+  .dropdown-menu,.popover,.tooltip,.calendar,.daily-card,.coins-card,
+  .shop-block,.shop-item
+) {
+  background-color:rgba(255,255,255,.94);
+  border-color:rgba(35,75,112,.20);
+  box-shadow:0 5px 17px rgba(30,60,90,.09);
+}
+body[data-theme="light"] :is(
+  input:not([type="checkbox"]):not([type="radio"]),select,textarea,
+  .search-input,.form-control
+) {
+  color:#172b42 !important;
+  -webkit-text-fill-color:#172b42 !important;
+  background:#fff !important;
+  border:1px solid #b8c9d9 !important;
+  caret-color:#147f91;
+}
+body[data-theme="light"] :is(input,select,textarea)::placeholder {
+  color:#66798d !important;
+  -webkit-text-fill-color:#66798d !important;
+  opacity:1 !important;
+}
+body[data-theme="light"] :is(.modal-content,.modal-card,.menu-panel,.dropdown-menu) {
+  background:linear-gradient(145deg,#fff,#f1f6fc) !important;
+  color:#172b42 !important;
+  border:1px solid #bdcede !important;
+}
+body[data-theme="light"] :is(.modal-content,.modal-card,.menu-panel,.dropdown-menu) :is(h1,h2,h3,h4,p,label,small,span,strong,div) {
+  text-shadow:none;
+}
+body[data-theme="light"] :is(.modal-content,.modal-card,.menu-panel,.dropdown-menu) :is(h1,h2,h3,h4,p,label,small,.muted) {
+  color:#172b42 !important;
+  -webkit-text-fill-color:#172b42 !important;
+}
+/* Keep deliberate dark/colored controls legible with their own foreground. */
+body[data-theme="light"] :is(.btn:not(.secondary),button.primary,.btn.grad,.danger,.skip) {
+  color:#fff;
+  -webkit-text-fill-color:#fff;
+}
+body[data-theme="light"] :is(.btn.secondary,button.secondary) {
+  color:#172b42;
+  -webkit-text-fill-color:#172b42;
+  background:#fff;
+  border:1px solid #b8c9d9;
+}
+/* Premium pricing selector intentionally remains dark; preserve white lettering. */
+body[data-theme="light"] #premiumScreen :is(.premium-plan-card,.premium-plan-selector,.premium-plan-current) {
+  background-color:#302b43;
+  color:#fff !important;
+}
+body[data-theme="light"] #premiumScreen :is(.premium-plan-card,.premium-plan-selector,.premium-plan-current) :is(span,small,strong,b,p,div) {
+  color:#fff !important;
+  -webkit-text-fill-color:#fff !important;
+}
+/* Light Premium benefits: opaque pale cards and strong dark copy. */
+body[data-theme="light"] #premiumScreen :is(.premium-benefit-accordion,.premium-benefit-item,.premium-feature-row) {
+  background:linear-gradient(145deg,#fff,#eef5ff) !important;
+  border:1px solid #bdcede !important;
+  color:#172b42 !important;
+}
+body[data-theme="light"] #premiumScreen :is(.premium-benefit-accordion,.premium-benefit-item,.premium-feature-row) * {
+  color:#172b42 !important;
+  -webkit-text-fill-color:#172b42 !important;
+  opacity:1 !important;
+}
+/* Secondary metadata remains muted, never near-white on a light card. */
+body[data-theme="light"] :is(.shop-desc,.shop-block-sub,.setting-desc,.friend-status,.achievement-desc,.record-desc) {
+  color:#53677d !important;
+  -webkit-text-fill-color:#53677d !important;
+}
+/* Disabled states remain distinguishable without disappearing. */
+body[data-theme="light"] :is(button:disabled,.disabled,[aria-disabled="true"]) {
+  opacity:.62;
+  filter:saturate(.72);
+}
+
+
+
+/* Shop modal must overlay the entire viewport, including the footer, in light theme. */
+body[data-theme="light"] #shopModal,
+body[data-theme="light"] #shopSubModal {
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 10000 !important;
+  width: 100vw !important;
+  height: 100dvh !important;
+  min-height: 100vh !important;
+  overflow-y: auto !important;
+  isolation: isolate !important;
+  align-items: center !important;
+  justify-content: center !important;
+  background: rgba(15,23,42,.48) !important;
+}
+body[data-theme="light"] #shopModal > .modal-content,
+body[data-theme="light"] #shopSubModal > .modal-content {
+  position: relative !important;
+  z-index: 1 !important;
+  max-height: calc(100dvh - 36px) !important;
+  overflow-y: auto !important;
+}
+
+
+
+/* Loading screen visibility/contrast audit for every theme. */
+#loadingScreen .loading-icon {
+  opacity:1 !important;
+  filter:none !important;
+  visibility:visible !important;
+  background:rgba(255,255,255,.96);
+  object-fit:contain;
+  box-shadow:0 10px 36px rgba(0,0,0,.24) !important;
+}
+#loadingScreen .loading-logo {
+  color:var(--text) !important;
+  -webkit-text-fill-color:var(--text) !important;
+  opacity:1 !important;
+  text-shadow:0 2px 12px rgba(0,0,0,.10);
+  animation:logoPulse 1.6s ease-in-out infinite;
+}
+#loadingScreen .loading-logo span {
+  color:var(--accent) !important;
+  -webkit-text-fill-color:var(--accent) !important;
+  opacity:1 !important;
+}
+#loadingScreen .loading-tagline,
+#loadingScreen .loading-percent,
+#loadingScreen .loading-stage,
+#loadingScreen .loading-meme {
+  color:var(--text) !important;
+  -webkit-text-fill-color:var(--text) !important;
+  opacity:1 !important;
+}
+#loadingScreen .loading-bar-wrap { opacity:1 !important; }
+#loadingScreen #loadingBar { opacity:1 !important; }
+body[data-theme="light"] #loadingScreen {
+  color:#172b42 !important;
+  background:radial-gradient(ellipse at 50% 0%,rgba(75,145,205,.18),transparent 65%),#f7faff !important;
+}
+body[data-theme="light"] #loadingScreen .loading-logo {
+  color:#172b42 !important;
+  -webkit-text-fill-color:#172b42 !important;
+  text-shadow:0 2px 12px rgba(23,43,66,.12) !important;
+}
+body[data-theme="light"] #loadingScreen .loading-logo span {
+  color:#147f91 !important;
+  -webkit-text-fill-color:#147f91 !important;
+}
+body[data-theme="light"] #loadingScreen :is(.loading-tagline,.loading-percent,.loading-stage,.loading-meme) {
+  color:#43576d !important;
+  -webkit-text-fill-color:#43576d !important;
+}
+body[data-theme="light"] #loadingScreen .loading-icon {
+  background:#fff !important;
+  border:1px solid #d5e0eb;
+  box-shadow:0 10px 32px rgba(30,55,80,.18) !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  #loadingScreen .loading-logo { animation:none !important; }
+}
+
+/* Loading screen: keep the theme background; black belongs to the app icon only. */
+#loadingScreen {
+  background: radial-gradient(ellipse at 50% 0%, color-mix(in srgb, var(--accent2) 40%, transparent) 0%, transparent 65%), var(--bg) !important;
+  color: var(--text) !important;
+}
+#loadingScreen .loading-icon {
+  opacity: .82 !important;
+  visibility: visible !important;
+  mix-blend-mode: normal !important;
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 26px !important;
+  object-fit: contain !important;
+  box-shadow: 0 10px 40px rgba(0,0,0,.45) !important;
+  filter: none !important;
+}
+#loadingScreen .loading-logo {
+  color: var(--text) !important;
+  -webkit-text-fill-color: var(--text) !important;
+  opacity: 1 !important;
+  animation: loadingLogoSolid 1.6s ease-in-out infinite !important;
+}
+#loadingScreen .loading-logo span {
+  color: var(--accent) !important;
+  -webkit-text-fill-color: var(--accent) !important;
+  opacity: 1 !important;
+}
+#loadingScreen :is(.loading-tagline,.loading-percent,.loading-stage,.loading-meme) {
+  color: var(--text) !important;
+  -webkit-text-fill-color: var(--text) !important;
+  opacity: 1 !important;
+}
+@keyframes loadingLogoSolid {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.035); opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #loadingScreen .loading-logo { animation: none !important; }
+}
+
+
+/* Liquid Glass performance pass: expensive backdrop blur only for visible surfaces. */
+body.glass:not(.perf) .glass-lazy:not(.glass-in-view) {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+body.glass:not(.perf) .glass-lazy.glass-in-view {
+  -webkit-backdrop-filter: blur(min(var(--gl-blur, 8px), 6px)) saturate(135%) !important;
+  backdrop-filter: blur(min(var(--gl-blur, 8px), 6px)) saturate(135%) !important;
+}
+@media (max-width: 700px), (pointer: coarse) {
+  body.glass:not(.perf) .glass-lazy.glass-in-view {
+    -webkit-backdrop-filter: blur(min(var(--gl-blur, 8px), 4px)) saturate(125%) !important;
+    backdrop-filter: blur(min(var(--gl-blur, 8px), 4px)) saturate(125%) !important;
+  }
+}
+/* Small nested controls use the glass tint and highlight without their own blur layer. */
+body.glass:not(.perf) :is(.btn.secondary, .control-btn, .icon-btn, .acc-row, .record-row) {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}

@@ -1,0 +1,49 @@
+name: Bot
+
+on:
+  schedule:
+    - cron: '*/5 * * * *'
+  workflow_dispatch:
+
+concurrency:
+  group: bot-poll
+  cancel-in-progress: false
+
+jobs:
+  poll:
+    runs-on: ubuntu-latest
+    env:
+      API: https://d5dg91s4cb3utdqsb6t5.sive1a5y.apigw.yandexcloud.net
+      KEY: sb_publishable_elRx4Ys0bRNxHJeHjSwbYA_fA7tXng7
+      ADMIN_PASS: ${{ secrets.ADMIN_PASS }}
+      TG_TOKEN: ${{ secrets.TG_TOKEN }}
+      TG_CHAT_ID: ${{ secrets.TG_CHAT_ID }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Commands and notifications
+        run: |
+          nl=$'\n'
+          rpc() {
+            curl -sS -X POST "$API/rest/v1/rpc/$1" \
+              -H "apikey: $KEY" -H "Authorization: Bearer $KEY" \
+              -H "Content-Type: application/json" -d "$2"
+          }
+          pass() { jq -nc --arg p "$ADMIN_PASS" "$@"; }
+
+          # 2. уведомления о новых регистрациях, галочках и значках разработчика
+          ev=$(rpc bot_poll "$(pass '{p_pass:$p}')" 2>/dev/null || echo '{}')
+          lines=$(echo "$ev" | jq -r '
+            ((.users // [])[] | select(. != null) | "👤 Новый игрок: " + .),
+            ((.verified // [])[] | select(. != null) | "✔️ Выдана галочка: " + .),
+            ((.developers // [])[] | select(. != null) | "🧑‍💻 Значок разработчика: " + .)')
+          if [ -n "$lines" ]; then
+            bash .github/tg.sh "$lines"
+          fi
+
+          # 3. напоминания об истекающих промокодах
+          rem=$(rpc bot_promo_remind "$(pass '{p_pass:$p}')" 2>/dev/null || echo '[]')
+          remtxt=$(echo "$rem" | jq -r 'if type == "array" then .[] | "⏰ Промокод " + .code + " истекает до " + .when + " МСК" else empty end')
+          if [ -n "$remtxt" ]; then
+            bash .github/tg.sh "$remtxt"
+          fi

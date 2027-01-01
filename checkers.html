@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<script src="app-mode.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Flade Checkers</title>
+<meta name="apple-mobile-web-app-title" content="Flade Games">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+:root { --bg:#0b0c1a; --fg:#eaf9ff; --teal:#55d6c2; --blue:#5da9ff; --panel:#14162b; }
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html, body { margin:0; background:var(--bg); color:var(--fg); font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+body { display:flex; flex-direction:column; align-items:center; padding:16px; gap:12px; }
+h1 { margin:4px 0 0; font-size:26px; }
+.panel { background:var(--panel); border-radius:16px; padding:16px; width:min(100%, 480px); display:flex; flex-direction:column; gap:10px; }
+.row { display:flex; gap:8px; flex-wrap:wrap; align-items:center; justify-content:space-between; }
+input, button { font:inherit; border-radius:12px; border:1px solid #2a3159; padding:12px 14px; min-height:44px; }
+input { background:#0e1024; color:var(--fg); flex:1; text-transform:uppercase; letter-spacing:3px; min-width:0; }
+button { background:var(--teal); color:#06231f; font-weight:700; cursor:pointer; border:none; }
+button.alt { background:var(--blue); color:#06142b; }
+button:disabled { opacity:.4; cursor:default; }
+#status { color:#9fb6d6; font-size:15px; min-height:22px; }
+.code { font-size:22px; letter-spacing:6px; color:var(--teal); font-weight:800; }
+#board { width:min(100%, 480px); aspect-ratio:1; display:grid; grid-template-columns:repeat(8,1fr); grid-template-rows:repeat(8,1fr); border-radius:12px; overflow:hidden; border:2px solid #22305c; }
+.sq { display:grid; place-items:center; position:relative; min-width:0; min-height:0; overflow:hidden; }
+.sq.dark { background:#2a3a6a; }
+.sq.light { background:#c9d9f2; }
+.sq.sel { outline:3px solid var(--teal); outline-offset:-3px; }
+.sq.hint { box-shadow: inset 0 0 0 4px var(--teal); }
+.piece { position:relative; width:76%; height:auto; aspect-ratio:1; box-sizing:border-box; border-radius:50%; box-shadow: 0 3px 0 rgba(0,0,0,.35); }
+.piece.r { background:#ff7a8a; border:4px solid #ffc1c8; }
+.piece.b { background:#2b2f55; border:4px solid #5da9ff; }
+.piece.k::after { content:"♛"; position:absolute; inset:0; display:grid; place-items:center; font-size:clamp(14px, 4.5vw, 22px); line-height:1; color:#fff; }
+.sq.dark:not(.sel)[data-t] { cursor:pointer; }
+.back { align-self: flex-start; color: var(--teal); font-weight: 700; text-decoration: none; padding: 8px 4px; }
+</style>
+</head>
+<body>
+<a class="back" href="index.html">← Назад</a>
+<h1>Шашки</h1>
+
+<div class="panel" id="lobby">
+  <div class="row"><button id="create" type="button">Создать комнату</button></div>
+  <div class="row">
+    <input id="joinCode" maxlength="4" placeholder="КОД" autocomplete="off">
+    <button id="join" class="alt" type="button">Войти</button>
+  </div>
+  <div id="status">Создайте комнату или введите код друга.</div>
+</div>
+
+<div class="panel" id="roomPanel" hidden>
+  <div class="row">
+    <div>Код: <span class="code" id="roomCode">----</span></div>
+    <button id="leave" class="alt" type="button">Выйти</button>
+  </div>
+  <div id="turnInfo">Ждём соперника...</div>
+</div>
+
+<div id="board" hidden></div>
+
+<script src="supabase.js"></script>
+<script>
+// ЗАМЕНИТЕ на значения из game.js / account.js (publishable key)
+const SB_URL = 'https://d5dg91s4cb3utdqsb6t5.sive1a5y.apigw.yandexcloud.net';
+const SB_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InlvcXhla3Vibml4aHh0dnVxcGl2Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc3MTIxMzMsImV4cCI6MjExMzI4ODEzM30.F5wHWs-pqOyxpMpYo-GkLnjkuCkEghn1HIZpfExyVeo';
+const sb = typeof supabase !== 'undefined' ? supabase.createClient(SB_URL, SB_KEY) : null;
+
+// Фигуры: 0 пусто, 1 красная, 2 синяя, +10 дамка
+// Красные (1) ходят вниз (к row 7), синие (2) вверх. Начинает синий (хост).
+let board = [];
+let myColor = null;      // 1 или 2
+let turn = 2;            // чей ход
+let code = '', selected = null;
+const $ = id => document.getElementById(id);
+
+function initBoard() {
+  board = Array.from({length:8}, () => Array(8).fill(0));
+  for (let r = 0; r < 3; r++) for (let c = 0; c < 8; c++) if ((r+c)%2===1) board[r][c] = 1;
+  for (let r = 5; r < 8; r++) for (let c = 0; c < 8; c++) if ((r+c)%2===1) board[r][c] = 2;
+}
+
+function owner(p) { return p % 10; }
+function isKing(p) { return p >= 10; }
+
+// Возвращает список ходов: { from:[r,c], to:[r,c], cap:[r,c] | null }
+// Простой ход: шашка — вперёд, дамка — во все стороны.
+// Взятие: во все стороны, в том числе назад.
+const ALL_DIRS = [[1,1],[1,-1],[-1,1],[-1,-1]];
+// Турецкий удар: съеденные в этом ходу фигуры остаются на доске до конца хода,
+// через них нельзя перепрыгнуть повторно и нельзя пройти насквозь
+let captured = [];
+function isCaptured(r, c) { return captured.some(q => q[0] === r && q[1] === c); }
+function movesFor(r, c, b = board) {
+  const p = b[r][c]; if (!p) return [];
+  const me = owner(p), king = isKing(p);
+  const forward = me === 1 ? 1 : -1;
+  const out = [];
+  for (const [dr, dc] of ALL_DIRS) {
+    if (king) {
+      // дамка летает по диагонали на любое расстояние
+      let r1 = r+dr, c1 = c+dc;
+      while (inside(r1,c1) && !b[r1][c1]) {
+        out.push({ from:[r,c], to:[r1,c1], cap:null });
+        r1 += dr; c1 += dc;
+      }
+      // взятие: одна чужая фигура, за ней любая свободная клетка по прямой
+      if (inside(r1,c1) && owner(b[r1][c1]) !== me && !isCaptured(r1,c1)) {
+        let r2 = r1+dr, c2 = c1+dc;
+        while (inside(r2,c2) && !b[r2][c2]) {
+          out.push({ from:[r,c], to:[r2,c2], cap:[r1,c1] });
+          r2 += dr; c2 += dc;
+        }
+      }
+    } else {
+      const r1 = r+dr, c1 = c+dc, r2 = r+2*dr, c2 = c+2*dc;
+      if (dr === forward && inside(r1,c1) && !b[r1][c1]) out.push({ from:[r,c], to:[r1,c1], cap:null });
+      // шашка бьёт во все стороны, в том числе назад
+      if (inside(r2,c2) && b[r1][c1] && owner(b[r1][c1]) !== me && !isCaptured(r1,c1) && !b[r2][c2])
+        out.push({ from:[r,c], to:[r2,c2], cap:[r1,c1] });
+    }
+  }
+  return out;
+}
+function inside(r,c) { return r>=0 && r<8 && c>=0 && c<8; }
+
+// Максимальное взятие: нужно брать наибольшее число фигур за ход.
+function cloneState() { return { board: board.map(r => r.slice()), captured: captured.map(q => q.slice()) }; }
+function restoreState(st) { board = st.board; captured = st.captured; }
+// Сколько ещё фигур можно взять из позиции (r,c), если фигура стоит там
+function maxFrom(r, c) {
+  let best = 0;
+  for (const m of movesFor(r, c).filter(x => x.cap)) {
+    const st = cloneState();
+    applyMove(m);
+    best = Math.max(best, 1 + maxFrom(m.to[0], m.to[1]));
+    restoreState(st);
+  }
+  return best;
+}
+// Сколько фигур возьмёт ход m (с продолжением)
+function valueOf(m) {
+  const st = cloneState();
+  applyMove(m);
+  const v = 1 + maxFrom(m.to[0], m.to[1]);
+  restoreState(st);
+  return v;
+}
+// Обязательное взятие с максимальным числом фигур; без взятий — обычные ходы
+function allMovesFor(color) {
+  let all = [];
+  for (let r=0;r<8;r++) for (let c=0;c<8;c++) if (board[r][c] && owner(board[r][c])===color) all.push(...movesFor(r,c));
+  const caps = all.filter(m => m.cap);
+  if (!caps.length) return all;
+  const vals = caps.map(valueOf);
+  const best = Math.max(...vals);
+  return caps.filter((m, i) => vals[i] === best);
+}
+// Ходы фигуры, которая продолжает серию взятий в этом ходу
+function chainMovesFor(r, c) {
+  const caps = movesFor(r, c).filter(x => x.cap);
+  if (!caps.length) return [];
+  const best = maxFrom(r, c);
+  return caps.filter(m => valueOf(m) === best);
+}
+
+function applyMove(m) {
+  const p = board[m.from[0]][m.from[1]];
+  board[m.from[0]][m.from[1]] = 0;
+  if (m.cap) captured.push(m.cap);
+  board[m.to[0]][m.to[1]] = p;
+}
+
+function render() {
+  const el = $('board'); el.innerHTML = '';
+  // свои фигуры всегда внизу: красный (гость) видит доску перевёрнутой
+  const flip = myColor === 1;
+  const hintMoves = selected && myColor
+    ? (chain ? chainMovesFor(selected[0], selected[1]) : allMovesFor(myColor).filter(m => m.from[0]===selected[0] && m.from[1]===selected[1]))
+    : [];
+  for (let vr=0; vr<8; vr++) for (let vc=0; vc<8; vc++) {
+    const r = flip ? 7-vr : vr, c = flip ? 7-vc : vc;
+    const d = document.createElement('div');
+    d.className = 'sq ' + ((r+c)%2 ? 'dark' : 'light');
+    if (selected && selected[0]===r && selected[1]===c) d.classList.add('sel');
+    if (hintMoves.some(m => m.to[0]===r && m.to[1]===c)) {
+      d.classList.add('hint');
+    }
+    const p = board[r][c];
+    if (p) {
+      const pc = document.createElement('div');
+      pc.className = 'piece ' + (owner(p)===1 ? 'r' : 'b') + (isKing(p) ? ' k' : '');
+      d.appendChild(pc);
+    }
+    d.onclick = () => click(r, c);
+    el.appendChild(d);
+  }
+}
+
+let chain = null; // фигура, которая продолжает серию взятий в этом ходу
+
+function click(r, c) {
+  if (gameOver) { // новая партия: доска начинается заново
+    initBoard(); turn = 2; gameOver = false; chain = null; selected = null; captured = [];
+    send(); render(); updateTurn(); return;
+  }
+  if (!myColor || turn !== myColor) return;
+  const p = board[r][c];
+  if (!chain && p && owner(p) === myColor) {
+    const has = allMovesFor(myColor).some(m => m.from[0]===r && m.from[1]===c);
+    selected = has ? [r,c] : null; render(); return;
+  }
+  if (!selected) return;
+  const legal = chain ? chainMovesFor(selected[0], selected[1]) : allMovesFor(myColor);
+  const m = legal.find(x => x.from[0]===selected[0] && x.from[1]===selected[1] && x.to[0]===r && x.to[1]===c);
+  if (!m) return;
+  applyMove(m);
+  // если та же фигура может бить дальше, ход не переходит
+  if (m.cap && movesFor(m.to[0], m.to[1]).some(x => x.cap)) {
+    chain = m.to; selected = m.to;
+    send(); render(); $('turnInfo').textContent = 'Продолжайте взятие';
+    return;
+  }
+  chain = null; selected = null;
+  removeCaptured();
+  promoteKings();
+  turn = myColor === 1 ? 2 : 1;
+  send(); render(); updateTurn();
+}
+
+// Конец хода: убираем съеденные фигуры
+function removeCaptured() {
+  for (const [r, c] of captured) board[r][c] = 0;
+  captured = [];
+}
+
+// Превращение в дамку: только когда ход полностью закончен
+function promoteKings() {
+  for (let c = 0; c < 8; c++) {
+    if (board[7][c] === 1) board[7][c] = 11;
+    if (board[0][c] === 2) board[0][c] = 12;
+  }
+}
+
+let gameOver = false;
+function updateTurn() {
+  const have = allMovesFor(turn).length > 0;
+  if (!have) {
+    gameOver = true;
+    $('turnInfo').textContent = (turn === myColor ? 'Вы проиграли: нет ходов.' : 'Вы выиграли!') + ' Нажмите на доску, чтобы начать заново.';
+    return;
+  }
+  $('turnInfo').textContent = turn === myColor ? 'Ваш ход' : 'Ход соперника';
+}
+
+let seq = 0;          // номер последнего сохранённого хода
+let poll = null;      // таймер опроса
+
+async function send() {
+  if (!sb || !code) return;
+  const next = seq + 1;
+  const { error } = await sb.from('game_rooms')
+    .update({ state: { board, turn, seq: next, joined: true }, updated_at: new Date().toISOString() })
+    .eq('code', code).eq('game', 'checkers')
+    .filter('state->>seq', 'eq', String(seq));
+  if (error) { $('turnInfo').textContent = 'Ход не сохранился, проверьте связь.'; return; }
+  seq = next;
+}
+
+async function pollOnce() {
+  if (!sb || !code) return;
+  const { data, error } = await sb.from('game_rooms').select('state').eq('code', code).eq('game', 'checkers').maybeSingle();
+  if (error || !data) return;
+  const st = data.state || {};
+  if (typeof st.seq !== 'number' || st.seq <= seq) return;
+  board = st.board; turn = st.turn; seq = st.seq; captured = [];
+  selected = null; chain = null; gameOver = false;
+  render(); updateTurn();
+}
+
+async function connect(c, asHost) {
+  if (!sb) { $('status').textContent = 'Не загрузилась библиотека Supabase. Проверьте интернет или VPN.'; return; }
+  code = c;
+  if (asHost) {
+    initBoard(); turn = 2; seq = 0; myColor = 2;
+    const { error } = await sb.from('game_rooms').insert({ code, game: 'checkers', state: { board, turn, seq: 0, joined: false } });
+    if (error) { $('status').textContent = 'Не удалось создать комнату. Попробуйте ещё раз.'; code = ''; return; }
+  } else {
+    const { data, error } = await sb.from('game_rooms').select('state').eq('code', code).eq('game', 'checkers').maybeSingle();
+    if (error || !data) { $('status').textContent = 'Комната не найдена. Проверьте код.'; code = ''; return; }
+    board = data.state.board; turn = data.state.turn; seq = data.state.seq; myColor = 1;
+  }
+  $('roomPanel').hidden = false; $('lobby').hidden = true; $('board').hidden = false;
+  $('roomCode').textContent = code;
+  render();
+  if (asHost) {
+    $('turnInfo').textContent = 'Ждём соперника. Код: ' + code;
+  } else {
+    await send(); // сообщаем хосту, что гость подключился
+    updateTurn();
+  }
+  poll = setInterval(() => { if (!document.hidden) pollOnce(); }, 1000); // не опрашиваем сервер в скрытой вкладке
+}
+
+function randomCode() {
+  const letters = 'ABCDEFGHJKLMNPQRSTUVWXYZ';
+  return Array.from({length:4}, () => letters[Math.floor(Math.random()*letters.length)]).join('');
+}
+$('create').onclick = () => connect(randomCode(), true);
+$('join').onclick = () => {
+  const c = $('joinCode').value.trim().toUpperCase();
+  if (c.length !== 4) { $('status').textContent = 'Код из 4 букв.'; return; }
+  connect(c, false);
+};
+$('leave').onclick = () => {
+  if (poll) clearInterval(poll);
+  poll = null; code = ''; myColor = null; gameOver = false; selected = null; seq = 0;
+  $('roomPanel').hidden = true; $('lobby').hidden = false; $('board').hidden = true;
+  $('status').textContent = 'Вы вышли из комнаты.';
+};
+</script>
+<button id="fsBtn" type="button" aria-label="Полный экран" title="Полный экран" style="position:fixed; top:10px; right:10px; z-index:10; width:44px; height:44px; padding:0; font-size:20px; line-height:1; display:grid; place-items:center; border-radius:12px;">⛶</button>
+<script>
+(function () {
+  var btn = document.getElementById('fsBtn');
+  function isFs() { return !!(document.fullscreenElement || document.webkitFullscreenElement); }
+  function toggle() {
+    try {
+      if (isFs()) {
+        (document.exitFullscreen || document.webkitExitFullscreen).call(document);
+      } else {
+        var el = document.documentElement;
+        (el.requestFullscreen || el.webkitRequestFullscreen).call(el);
+      }
+    } catch (e) {
+      btn.title = 'Полный экран недоступен';
+    }
+  }
+  btn.addEventListener('click', toggle);
+})();
+</script>
+<script src="page-i18n.js"></script>
+</body>
+</html>
