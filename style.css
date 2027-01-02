@@ -2820,3 +2820,18 @@ body.glass:not(.perf) :is(.btn.secondary, .control-btn, .icon-btn, .acc-row, .re
 @media (prefers-reduced-motion:reduce) {
   #aboutModal .keyboard-preset-actions .btn { transition:none; }
 }
+
+
+
+/* Consistent visible keyboard focus across menus, dialogs and game controls. */
+:where(button,a[href],input,select,textarea,[role="button"],[tabindex]):focus-visible {
+    outline: 3px solid var(--accent, #8b7bff) !important;
+    outline-offset: 3px !important;
+    box-shadow: 0 0 0 4px rgba(139,123,255,.18) !important;
+    scroll-margin: 18px;
+}
+.modal :where(button,a[href],input,select,textarea,[role="button"],[tabindex]):focus-visible,
+#dailyModal :where(button,a[href],input,select,textarea,[role="button"],[tabindex]):focus-visible,
+#newYear2027Modal :where(button,a[href],input,select,textarea,[role="button"],[tabindex]):focus-visible {
+    outline-color: #a78bfa !important;
+}

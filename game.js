@@ -1770,6 +1770,154 @@ document.addEventListener('keydown', event => {
     const action=gameBoundAction(event);
     if (action && ['Space','Backspace','PageUp','PageDown','Home','End','ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(event.code)) event.preventDefault();
 });
+// Unified keyboard navigation for the whole app. All four presets use the same
+// semantic actions, so navigation works regardless of the selected key layout.
+let lastKeyboardFocusOutsideModal = null;
+let lastEscapePressAt = 0;
+const ESCAPE_EXIT_WINDOW = 1100;
+const KEYBOARD_FOCUSABLE = 'button:not(:disabled),a[href],input:not(:disabled),select:not(:disabled),textarea:not(:disabled),[role="button"]:not([aria-disabled="true"]),[tabindex]:not([tabindex="-1"])';
+const KEYBOARD_DIALOGS = '.modal,[role="dialog"],#dailyModal,#newYear2027Modal';
+function keyboardElementVisible(el) {
+    if (!el || !el.isConnected || !el.getClientRects().length) return false;
+    if (el.hidden || el.closest('[hidden]')) return false;
+    const style = getComputedStyle(el);
+    return style.display !== 'none' && style.visibility !== 'hidden' && style.visibility !== 'collapse';
+}
+function getTopKeyboardDialog() {
+    const dialogs = [...document.querySelectorAll(KEYBOARD_DIALOGS)].filter(keyboardElementVisible);
+    if (!dialogs.length) return null;
+    return dialogs.reduce((top, item) => {
+        if (!top) return item;
+        const zi = Number.parseInt(getComputedStyle(item).zIndex, 10) || 0;
+        const tz = Number.parseInt(getComputedStyle(top).zIndex, 10) || 0;
+        return zi >= tz ? item : top;
+    }, null);
+}
+function getKeyboardTargets(root) {
+    if (!root) return [];
+    return [...root.querySelectorAll(KEYBOARD_FOCUSABLE)].filter(el =>
+        keyboardElementVisible(el) &&
+        !el.matches('[aria-hidden="true"]') &&
+        !el.closest('[inert]') &&
+        !el.closest('.desktop-controls-hint') &&
+        !el.closest('.keyboard-settings-note')
+    );
+}
+function focusKeyboardTarget(el) {
+    if (!el) return false;
+    try { el.focus({preventScroll:true}); } catch (_) { el.focus(); }
+    el.scrollIntoView({block:'nearest',inline:'nearest',behavior:'smooth'});
+    return document.activeElement === el;
+}
+function moveKeyboardFocus(action, root) {
+    const targets = getKeyboardTargets(root);
+    if (!targets.length) return false;
+    const current = document.activeElement;
+    if (!targets.includes(current)) return focusKeyboardTarget(targets[0]);
+    const vectors = {up:[0,-1],down:[0,1],left:[-1,0],right:[1,0]};
+    const [vx,vy] = vectors[action] || [];
+    if (vx === undefined) return false;
+    const a = current.getBoundingClientRect();
+    const ax = a.left + a.width/2, ay = a.top + a.height/2;
+    let best = null, bestScore = Infinity;
+    for (const el of targets) {
+        if (el === current) continue;
+        const r = el.getBoundingClientRect();
+        const dx = r.left + r.width/2 - ax, dy = r.top + r.height/2 - ay;
+        const primary = dx*vx + dy*vy, cross = Math.abs(dx*vy - dy*vx);
+        if (primary <= 2) continue;
+        const score = primary + cross*2.4;
+        if (score < bestScore) { bestScore = score; best = el; }
+    }
+    if (!best) {
+        const index = targets.indexOf(current);
+        const ordered = action === 'right' || action === 'down' ? targets : [...targets].reverse();
+        best = ordered.find(el => el !== current) || null;
+        if (!best && index >= 0) best = targets[index];
+    }
+    return focusKeyboardTarget(best);
+}
+function closeTopKeyboardDialog(dialog) {
+    if (!dialog) return false;
+    const closeButton = dialog.querySelector(
+        'button[aria-label*="Закры"],button[aria-label*="Close"],button[onclick*="hide"],button[onclick*="close"],.gamehead button'
+    );
+    if (closeButton && keyboardElementVisible(closeButton)) {
+        closeButton.click();
+    } else if (dialog.id === 'dailyModal' || dialog.id === 'newYear2027Modal') {
+        dialog.hidden = true;
+    } else {
+        dialog.style.display = 'none';
+        dialog.setAttribute('aria-hidden','true');
+    }
+    if (lastKeyboardFocusOutsideModal && keyboardElementVisible(lastKeyboardFocusOutsideModal)) {
+        requestAnimationFrame(() => focusKeyboardTarget(lastKeyboardFocusOutsideModal));
+    }
+    return true;
+}
+document.addEventListener('focusin', event => {
+    if (!event.target.closest(KEYBOARD_DIALOGS)) lastKeyboardFocusOutsideModal = event.target;
+}, true);
+function handleGlobalKeyboardNavigation(event) {
+    if (gameKeyCapture || event.defaultPrevented || event.isComposing) return;
+    const target = event.target;
+    if (target && (target.matches('input,textarea,[contenteditable="true"]') ||
+        (target.matches('select') && !['Escape'].includes(event.key)))) return;
+
+    const dialog = getTopKeyboardDialog();
+    if (event.code === 'Escape' || event.key === 'Escape') {
+        event.preventDefault();
+        event.stopImmediatePropagation();
+        if (dialog) {
+            lastEscapePressAt = 0;
+            closeTopKeyboardDialog(dialog);
+            return;
+        }
+        if (activeGame) {
+            const now = performance.now();
+            if (now - lastEscapePressAt <= ESCAPE_EXIT_WINDOW) {
+                lastEscapePressAt = 0;
+                back();
+            } else {
+                lastEscapePressAt = now;
+                showToast('Выход из игры', 'Нажми Esc ещё раз, чтобы вернуться в категорию', '⌨️');
+            }
+            return;
+        }
+        lastEscapePressAt = 0;
+        if (keyboardElementVisible($('premiumScreen'))) {
+            closePremiumPage();
+            return;
+        }
+        if (keyboardElementVisible($('categoryScreen'))) {
+            backToCategories();
+            return;
+        }
+        return;
+    }
+
+    const action = gameBoundAction(event);
+    const root = dialog || (activeGame && GAME_FOCUS_NAV.has(activeGame) ? $('gamePanel') : document);
+    if (['up','down','left','right'].includes(action)) {
+        // During active arcade gameplay the direction keys belong to the game.
+        // On menus, dialogs and turn-based game boards they navigate the interface.
+        if (activeGame && !dialog && !GAME_FOCUS_NAV.has(activeGame)) return;
+        event.preventDefault();
+        event.stopImmediatePropagation();
+        moveKeyboardFocus(action, root);
+        return;
+    }
+    if (action === 'action' || event.key === 'Enter' || event.key === ' ') {
+        const current = document.activeElement;
+        const allowed = root && root.contains(current) && getKeyboardTargets(root).includes(current);
+        if (allowed && !current.matches('input,textarea,select')) {
+            event.preventDefault();
+            event.stopImmediatePropagation();
+            current.click();
+        }
+    }
+}
+document.addEventListener('keydown', handleGlobalKeyboardNavigation, true);
 function gameControlHintText() {
     const key = action => gameKeyCodeLabel(gameKeybinds[action]);
     return 'Клавиатура: '+key('up')+' '+key('left')+' '+key('down')+' '+key('right')+' — навигация · '+key('action')+' — выбрать · '+key('pause')+' — пауза/назад. Мышь: нажимай на элементы игры.';
