@@ -1678,7 +1678,7 @@ function gameKeyCodeLabel(code) {
 }
 function renderGameKeybinds() {
     const host=$('gameKeybindList'); if(!host) return;
-    host.innerHTML=Object.keys(GAME_KEY_DEFAULTS).map(action=>'<div class="game-keybind-row"><span>'+GAME_KEY_LABELS[action]+'</span><button type="button" class="btn secondary game-keybind-button" data-key-action="'+action+'" onclick="startGameKeyCapture(\''+action+'\')">'+gameKeyCodeLabel(gameKeybinds[action])+'</button></div>').join('');
+    host.innerHTML=Object.keys(GAME_KEY_DEFAULTS).map(action=>'<div class="game-keybind-row"><span>'+GAME_KEY_LABELS[action]+'</span><button type="button" class="btn secondary game-keybind-button" data-key-action="'+action+'" onclick="startGameKeyCapture(\\''+action+'\\')">'+gameKeyCodeLabel(gameKeybinds[action])+'</button></div>').join('');
     const presets={wasd:{up:'KeyW',down:'KeyS',left:'KeyA',right:'KeyD',pause:'Escape',action:'Space'},pages:{up:'PageUp',down:'PageDown',left:'Home',right:'End',pause:'Escape',action:'Space'},ijkl:{up:'KeyI',down:'KeyK',left:'KeyJ',right:'KeyL',pause:'Escape',action:'Space'},arrows:{...GAME_KEY_DEFAULTS}};
     document.querySelectorAll('#aboutModal [data-key-preset]').forEach(button=>{
         const keys=presets[button.dataset.keyPreset];
@@ -1686,6 +1686,66 @@ function renderGameKeybinds() {
         button.classList.toggle('is-selected',selected);
         button.setAttribute('aria-pressed',selected?'true':'false');
     });
+    renderSavedGameKeyLayouts();
+}
+const GAME_KEY_LAYOUTS_STORAGE='flade-game-key-layouts';
+let activeCustomGameKeyLayout='';
+function readSavedGameKeyLayouts(){
+    try {
+        const value=JSON.parse(localStorage.getItem(GAME_KEY_LAYOUTS_STORAGE)||'{}');
+        if(!value || typeof value!=='object' || Array.isArray(value)) return {};
+        return Object.fromEntries(Object.entries(value).filter(([name,keys])=>
+            typeof name==='string' && name.length<=28 && keys && typeof keys==='object' &&
+            Object.keys(GAME_KEY_DEFAULTS).every(action=>typeof keys[action]==='string' && keys[action].length>0)
+        ));
+    } catch(e){ return {}; }
+}
+function renderSavedGameKeyLayouts(){
+    const select=$('savedGameKeyLayouts');
+    const remove=$('deleteGameKeyLayout');
+    if(!select) return;
+    const layouts=readSavedGameKeyLayouts();
+    const names=Object.keys(layouts);
+    const safe=name=>name.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+    select.innerHTML='<option value="">Мои раскладки…</option>'+names.map(name=>'<option value="'+safe(name)+'">'+safe(name)+'</option>').join('');
+    select.value=activeCustomGameKeyLayout && layouts[activeCustomGameKeyLayout] ? activeCustomGameKeyLayout : '';
+    if(remove) remove.disabled=!select.value;
+}
+function saveCustomGameKeyLayout(){
+    const input=$('gameKeyLayoutName');
+    const name=(input?.value||'').trim().slice(0,28);
+    if(!name){showToast('Введи название','Например: Моя раскладка','⌨️');input?.focus();return;}
+    const layouts=readSavedGameKeyLayouts();
+    layouts[name]={...gameKeybinds};
+    try{localStorage.setItem(GAME_KEY_LAYOUTS_STORAGE,JSON.stringify(layouts));}
+    catch(e){showToast('Не удалось сохранить','Проверь свободное место в браузере','⚠️');return;}
+    activeCustomGameKeyLayout=name;
+    renderSavedGameKeyLayouts();
+    if(input) input.value='';
+    showToast('Раскладка сохранена',name,'⌨️');
+}
+function loadCustomGameKeyLayout(){
+    const select=$('savedGameKeyLayouts');
+    const name=select?.value||'';
+    const keys=readSavedGameKeyLayouts()[name];
+    if(!keys){activeCustomGameKeyLayout='';renderSavedGameKeyLayouts();return;}
+    gameKeybinds={...keys};
+    gameKeyCapture=null;
+    activeCustomGameKeyLayout=name;
+    try{localStorage.setItem('flade-game-keybinds',JSON.stringify(gameKeybinds));}catch(e){}
+    renderGameKeybinds();
+    showToast('Раскладка применена',name,'⌨️');
+}
+function deleteCustomGameKeyLayout(){
+    const select=$('savedGameKeyLayouts');
+    const name=select?.value||'';
+    if(!name)return;
+    const layouts=readSavedGameKeyLayouts();
+    delete layouts[name];
+    try{localStorage.setItem(GAME_KEY_LAYOUTS_STORAGE,JSON.stringify(layouts));}catch(e){}
+    if(activeCustomGameKeyLayout===name)activeCustomGameKeyLayout='';
+    renderSavedGameKeyLayouts();
+    showToast('Раскладка удалена',name,'⌨️');
 }
 function startGameKeyCapture(action) {
     gameKeyCapture=action; renderGameKeybinds();
@@ -1695,10 +1755,10 @@ function startGameKeyCapture(action) {
 function finishGameKeyCapture(event) {
     if(!gameKeyCapture) return;
     if(['ControlLeft','ControlRight','AltLeft','AltRight','ShiftLeft','ShiftRight','MetaLeft','MetaRight'].includes(event.code)) return;
-    event.preventDefault(); event.stopPropagation();
+    event.preventDefault(); event.stopImmediatePropagation();
     const duplicate=Object.keys(gameKeybinds).find(k=>k!==gameKeyCapture&&gameKeybinds[k]===event.code);
     if(duplicate){showToast('Клавиша уже назначена',GAME_KEY_LABELS[duplicate],'⌨️');gameKeyCapture=null;renderGameKeybinds();return;}
-    gameKeybinds[gameKeyCapture]=event.code; gameKeyCapture=null;
+    gameKeybinds[gameKeyCapture]=event.code; gameKeyCapture=null; activeCustomGameKeyLayout='';
     try{localStorage.setItem('flade-game-keybinds',JSON.stringify(gameKeybinds));}catch(e){}
     renderGameKeybinds(); showToast('Клавиша изменена','Настройка сохранена','⌨️');
 }
@@ -1712,13 +1772,13 @@ function applyGameKeyPreset(preset) {
     };
     if (!presets[preset]) return;
     gameKeybinds = {...presets[preset]};
-    gameKeyCapture = null;
+    gameKeyCapture = null; activeCustomGameKeyLayout='';
     try { localStorage.setItem('flade-game-keybinds', JSON.stringify(gameKeybinds)); } catch(e) {}
     renderGameKeybinds();
     showToast('Раскладка применена', preset === 'wasd' ? 'W A S D · Esc · Пробел' : preset === 'pages' ? 'Page Up / Down · Home / End · Esc · Пробел' : preset === 'ijkl' ? 'I / J / K / L · Esc · Пробел' : 'Стрелки · Esc · Пробел', '⌨️');
 }
 function resetGameKeybinds(){
-    gameKeybinds={...GAME_KEY_DEFAULTS};gameKeyCapture=null;
+    gameKeybinds={...GAME_KEY_DEFAULTS};gameKeyCapture=null;activeCustomGameKeyLayout='';
     try{localStorage.removeItem('flade-game-keybinds');}catch(e){}
     renderGameKeybinds();showToast('Управление сброшено','','⌨️');
 }

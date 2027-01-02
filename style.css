@@ -2835,3 +2835,53 @@ body.glass:not(.perf) :is(.btn.secondary, .control-btn, .icon-btn, .acc-row, .re
 #newYear2027Modal :where(button,a[href],input,select,textarea,[role="button"],[tabindex]):focus-visible {
     outline-color: #a78bfa !important;
 }
+
+
+/* Custom keyboard layout manager */
+#aboutModal .custom-keyboard-layouts {
+    display:grid;
+    gap:8px;
+    margin:14px 0;
+    padding:12px;
+    border:1px solid var(--line);
+    border-radius:14px;
+    background:color-mix(in srgb,var(--panel) 82%,transparent);
+}
+#aboutModal .custom-keyboard-layouts label {
+    color:var(--muted);
+    font-size:12px;
+    font-weight:700;
+}
+#aboutModal .custom-keyboard-save-row {
+    display:flex;
+    align-items:stretch;
+    gap:8px;
+    min-width:0;
+}
+#aboutModal .custom-keyboard-save-row input,
+#aboutModal .custom-keyboard-save-row select {
+    flex:1 1 auto;
+    width:1%;
+    min-width:0;
+    min-height:42px;
+    padding:9px 11px;
+    border:1px solid var(--line);
+    border-radius:10px;
+    color:var(--text);
+    background:var(--card);
+    font:inherit;
+}
+#aboutModal .custom-keyboard-save-row .btn {
+    flex:0 0 auto;
+    min-width:78px;
+    padding:8px 12px;
+}
+#aboutModal #deleteGameKeyLayout:disabled {
+    opacity:.45;
+    cursor:not-allowed;
+}
+@media(max-width:420px) {
+    #aboutModal .custom-keyboard-save-row { flex-wrap:wrap; }
+    #aboutModal .custom-keyboard-save-row input,
+    #aboutModal .custom-keyboard-save-row select { flex-basis:100%; width:100%; }
+}

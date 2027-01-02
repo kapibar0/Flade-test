@@ -630,8 +630,22 @@ document.body.dataset.theme=t;}catch(e){}})();
         </ul>
         <section class="keyboard-settings" aria-label="Настройка управления">
             <h3>⌨️ Управление с клавиатуры</h3>
-            <p class="keyboard-settings-note">Выбери готовую раскладку или нажми на клавишу действия и назначь любую доступную кнопку. F1–F12 не требуются.</p>
+            <p class="keyboard-settings-note">Нажми на клавишу действия, затем на нужную кнопку на клавиатуре. Сохрани свою раскладку под отдельным названием или выбери готовую.</p>
             <div id="gameKeybindList" class="game-keybind-list"></div>
+            <div class="custom-keyboard-layouts">
+                <label for="gameKeyLayoutName">Название своей раскладки</label>
+                <div class="custom-keyboard-save-row">
+                    <input id="gameKeyLayoutName" type="text" maxlength="28" placeholder="Например, Моя раскладка" autocomplete="off">
+                    <button class="btn secondary" type="button" onclick="saveCustomGameKeyLayout()">Сохранить</button>
+                </div>
+                <label for="savedGameKeyLayouts">Сохранённые раскладки</label>
+                <div class="custom-keyboard-save-row">
+                    <select id="savedGameKeyLayouts" onchange="loadCustomGameKeyLayout()">
+                        <option value="">Мои раскладки…</option>
+                    </select>
+                    <button class="btn secondary" id="deleteGameKeyLayout" type="button" onclick="deleteCustomGameKeyLayout()" disabled>Удалить</button>
+                </div>
+            </div>
             <div class="keyboard-preset-actions">
                 <button class="btn secondary" type="button" data-key-preset="wasd" onclick="applyGameKeyPreset('wasd')">WASD</button>
                 <button class="btn secondary" type="button" data-key-preset="pages" onclick="applyGameKeyPreset('pages')">Page Up / Down · Home / End</button>
