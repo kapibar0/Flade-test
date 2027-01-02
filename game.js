@@ -1680,13 +1680,19 @@ function renderGameKeybinds() {
     const host=$('gameKeybindList'); if(!host) return;
     host.innerHTML=Object.keys(GAME_KEY_DEFAULTS).map(action=>'<div class="game-keybind-row"><span>'+GAME_KEY_LABELS[action]+'</span><button type="button" class="btn secondary game-keybind-button" data-key-action="'+action+'">'+gameKeyCodeLabel(gameKeybinds[action])+'</button></div>').join('');
     host.querySelectorAll('[data-key-action]').forEach(button=>button.addEventListener('click',()=>startGameKeyCapture(button.dataset.keyAction)));
-    const presets={wasd:{up:'KeyW',down:'KeyS',left:'KeyA',right:'KeyD',pause:'Escape',action:'Space'},pages:{up:'PageUp',down:'PageDown',left:'Home',right:'End',pause:'Escape',action:'Space'},ijkl:{up:'KeyI',down:'KeyK',left:'KeyJ',right:'KeyL',pause:'Escape',action:'Space'},arrows:{...GAME_KEY_DEFAULTS}};
+    const presets={wasd:{up:'KeyW',down:'KeyS',left:'KeyA',right:'KeyD',pause:'Escape',action:'Space'},pages:{up:'PageUp',down:'PageDown',left:'Home',right:'End',pause:'Escape',action:'Space'},arrows:{...GAME_KEY_DEFAULTS}};
     document.querySelectorAll('#aboutModal [data-key-preset]').forEach(button=>{
         const keys=presets[button.dataset.keyPreset];
         const selected=!!keys && Object.keys(GAME_KEY_DEFAULTS).every(key=>gameKeybinds[key]===keys[key]);
         button.classList.toggle('is-selected',selected);
         button.setAttribute('aria-pressed',selected?'true':'false');
     });
+    const isBuiltIn=Object.values(presets).some(keys=>Object.keys(GAME_KEY_DEFAULTS).every(key=>gameKeybinds[key]===keys[key]));
+    const customButton=document.querySelector('#aboutModal [data-key-preset="custom"]');
+    if(customButton){
+        customButton.classList.toggle('is-selected',!isBuiltIn);
+        customButton.setAttribute('aria-pressed',!isBuiltIn?'true':'false');
+    }
     renderSavedGameKeyLayouts();
 }
 const GAME_KEY_LAYOUTS_STORAGE='flade-game-key-layouts';
@@ -1768,7 +1774,6 @@ function applyGameKeyPreset(preset) {
     const presets = {
         wasd: {up:'KeyW',down:'KeyS',left:'KeyA',right:'KeyD',pause:'Escape',action:'Space'},
         pages: {up:'PageUp',down:'PageDown',left:'Home',right:'End',pause:'Escape',action:'Space'},
-        ijkl: {up:'KeyI',down:'KeyK',left:'KeyJ',right:'KeyL',pause:'Escape',action:'Space'},
         arrows: {...GAME_KEY_DEFAULTS}
     };
     if (!presets[preset]) return;
@@ -1776,7 +1781,13 @@ function applyGameKeyPreset(preset) {
     gameKeyCapture = null; activeCustomGameKeyLayout='';
     try { localStorage.setItem('flade-game-keybinds', JSON.stringify(gameKeybinds)); } catch(e) {}
     renderGameKeybinds();
-    showToast('Раскладка применена', preset === 'wasd' ? 'W A S D · Esc · Пробел' : preset === 'pages' ? 'Page Up / Down · Home / End · Esc · Пробел' : preset === 'ijkl' ? 'I / J / K / L · Esc · Пробел' : 'Стрелки · Esc · Пробел', '⌨️');
+    showToast('Раскладка применена', preset === 'wasd' ? 'W A S D · Esc · Пробел' : preset === 'pages' ? 'Page Up / Down · Home / End · Esc · Пробел' : 'Стрелки · Esc · Пробел', '⌨️');
+}
+function activateCustomGameKeyLayout(){
+    activeCustomGameKeyLayout='';
+    gameKeyCapture=null;
+    renderGameKeybinds();
+    showToast('Кастомная раскладка','Назначь свои клавиши в списке выше','⌨️');
 }
 function resetGameKeybinds(){
     gameKeybinds={...GAME_KEY_DEFAULTS};gameKeyCapture=null;activeCustomGameKeyLayout='';
