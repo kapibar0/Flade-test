@@ -1789,10 +1789,6 @@ const gamePanelForHints = $('gamePanel');
 if(gamePanelForHints) gamePanelHintObserver.observe(gamePanelForHints,{childList:true});
 
 
-    const code=event.code||'';
-    for(const action of Object.keys(gameKeybinds)) if(gameKeybinds[action]===code) return action;
-    return null;
-}
 function showAbout(){ const m = $('aboutModal'); if(m){m.style.display='flex';renderGameKeybinds();} Haptic.light(); }
 function hideAbout(){ const m = $('aboutModal'); if(m) m.style.display='none'; }
 
