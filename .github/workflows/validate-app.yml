@@ -45,3 +45,26 @@ jobs:
               raise SystemExit(1)
           print('All inline scripts passed syntax checks.')
           PY
+
+      - name: Check desktop support essentials
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          html = Path('index.html').read_text(encoding='utf-8')
+          css = Path('style.css').read_text(encoding='utf-8')
+          js = Path('game.js').read_text(encoding='utf-8')
+          checks = {
+              'viewport meta tag': bool(re.search(r'<meta[^>]+name=["\\']viewport["\\'][^>]+width=device-width', html, re.I)),
+              'desktop breakpoint': bool(re.search(r'@media\\s*\\(min-width\\s*:\\s*(?:760|900|1000)px', css)),
+              'coarse-pointer/tablet fallback': bool(re.search(r'pointer\\s*:\\s*coarse', css)),
+              'visible keyboard focus': ':focus-visible' in css,
+              'global keyboard navigation': 'handleGlobalKeyboardNavigation' in js,
+              'custom key layout persistence': 'saveCustomGameKeyLayout' in js and 'flade-game-key-layouts' in js,
+              'Escape navigation': "event.key === 'Escape'" in js or "event.key==='Escape'" in js,
+          }
+          for name, ok in checks.items():
+              print(('PASS' if ok else 'FAIL') + ': ' + name)
+          if not all(checks.values()):
+              raise SystemExit(1)
+          PY
