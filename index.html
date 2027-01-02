@@ -386,6 +386,19 @@ body[data-theme="light"] #premiumScreen .premium-buy-btn:focus-visible {
 }
 </style>
 
+<script>
+// Startup watchdog: never leave the app covered by the splash screen forever.
+(function () {
+  window.addEventListener('load', function () {
+    setTimeout(function () {
+      var screen = document.getElementById('loadingScreen');
+      if (!screen || screen.style.display === 'none' || screen.classList.contains('done')) return;
+      screen.classList.add('shown', 'done');
+      setTimeout(function () { screen.style.display = 'none'; }, 600);
+    }, 18000);
+  }, { once: true });
+})();
+</script>
 </head>
 <body data-theme="dark">
 <script>
