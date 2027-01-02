@@ -1678,7 +1678,8 @@ function gameKeyCodeLabel(code) {
 }
 function renderGameKeybinds() {
     const host=$('gameKeybindList'); if(!host) return;
-    host.innerHTML=Object.keys(GAME_KEY_DEFAULTS).map(action=>'<div class="game-keybind-row"><span>'+GAME_KEY_LABELS[action]+'</span><button type="button" class="btn secondary game-keybind-button" data-key-action="'+action+'" onclick="startGameKeyCapture(\\''+action+'\\')">'+gameKeyCodeLabel(gameKeybinds[action])+'</button></div>').join('');
+    host.innerHTML=Object.keys(GAME_KEY_DEFAULTS).map(action=>'<div class="game-keybind-row"><span>'+GAME_KEY_LABELS[action]+'</span><button type="button" class="btn secondary game-keybind-button" data-key-action="'+action+'">'+gameKeyCodeLabel(gameKeybinds[action])+'</button></div>').join('');
+    host.querySelectorAll('[data-key-action]').forEach(button=>button.addEventListener('click',()=>startGameKeyCapture(button.dataset.keyAction)));
     const presets={wasd:{up:'KeyW',down:'KeyS',left:'KeyA',right:'KeyD',pause:'Escape',action:'Space'},pages:{up:'PageUp',down:'PageDown',left:'Home',right:'End',pause:'Escape',action:'Space'},ijkl:{up:'KeyI',down:'KeyK',left:'KeyJ',right:'KeyL',pause:'Escape',action:'Space'},arrows:{...GAME_KEY_DEFAULTS}};
     document.querySelectorAll('#aboutModal [data-key-preset]').forEach(button=>{
         const keys=presets[button.dataset.keyPreset];
